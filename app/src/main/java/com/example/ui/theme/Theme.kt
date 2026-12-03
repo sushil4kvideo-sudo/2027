@@ -51,6 +51,23 @@ private fun ColorScheme.withAmoledBlack(): ColorScheme = copy(
     surfaceContainerHighest = Color(0xFF202028)
 )
 
+private fun ColorScheme.withStudioDepth(): ColorScheme = copy(
+    background = Color(0xFF0D1526),
+    onBackground = Color(0xFFE8EEF8),
+    surface = Color(0xFF111C30),
+    onSurface = Color(0xFFE8EEF8),
+    onSurfaceVariant = Color(0xFF9AAAC1),
+    surfaceDim = Color(0xFF0A1222),
+    surfaceBright = Color(0xFF2B3A53),
+    surfaceContainerLowest = Color(0xFF080F1D),
+    surfaceContainerLow = Color(0xFF121F34),
+    surfaceContainer = Color(0xFF19273D),
+    surfaceContainerHigh = Color(0xFF202F47),
+    surfaceContainerHighest = Color(0xFF2A3A54),
+    outline = Color(0xFF465672),
+    outlineVariant = Color(0xFF34445E)
+)
+
 @Composable
 fun JeeTrackerTheme(
     settings: UserSettings = UserSettings(),
@@ -71,10 +88,10 @@ fun JeeTrackerTheme(
         else -> buildColorSchemeForPreset(settings.accentPreset, darkTheme)
     }
 
-    val finalColorScheme = if (darkTheme && settings.amoledBlack) {
-        baseColorScheme.withAmoledBlack()
-    } else {
-        baseColorScheme
+    val finalColorScheme = when {
+        darkTheme && settings.amoledBlack -> baseColorScheme.withAmoledBlack()
+        darkTheme -> baseColorScheme.withStudioDepth()
+        else -> baseColorScheme
     }
 
     val view = LocalView.current

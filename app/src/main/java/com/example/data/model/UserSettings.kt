@@ -30,10 +30,10 @@ enum class AccentPreset(val label: String, val previewHex: Long) {
 }
 
 data class UserSettings(
-    val themeMode: ThemeMode = ThemeMode.SYSTEM,
+    val themeMode: ThemeMode = ThemeMode.DARK,
     val amoledBlack: Boolean = false,
-    val dynamicColor: Boolean = true,
-    val accentPreset: AccentPreset = AccentPreset.INDIGO,
+    val dynamicColor: Boolean = false,
+    val accentPreset: AccentPreset = AccentPreset.COBALT,
     val cardCornerRadiusDp: Float = 20f,
     val fontScale: Float = 1.0f,
     val cardDensity: CardDensity = CardDensity.COMFORTABLE,
