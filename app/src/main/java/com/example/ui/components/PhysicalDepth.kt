@@ -4,6 +4,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
@@ -63,11 +64,16 @@ private fun DrawScope.drawPhysicalOutline(
 ) {
     when (outline) {
         is Outline.Generic -> drawPath(outline.path, color, style = style)
-        is Outline.Rectangle -> drawRect(color, topLeft = outline.rect.topLeft, size = outline.rect.size, style = style)
+        is Outline.Rectangle -> drawRect(
+            color,
+            topLeft = outline.rect.topLeft,
+            size = outline.rect.size,
+            style = style
+        )
         is Outline.Rounded -> drawRoundRect(
             color = color,
-            topLeft = outline.roundRect.topLeft,
-            size = outline.roundRect.size,
+            topLeft = Offset(outline.roundRect.left, outline.roundRect.top),
+            size = Size(outline.roundRect.width, outline.roundRect.height),
             cornerRadius = outline.roundRect.topLeftCornerRadius,
             style = style
         )
@@ -81,11 +87,16 @@ private fun DrawScope.drawPhysicalOutline(
 ) {
     when (outline) {
         is Outline.Generic -> drawPath(outline.path, brush, style = style)
-        is Outline.Rectangle -> drawRect(brush, topLeft = outline.rect.topLeft, size = outline.rect.size, style = style)
+        is Outline.Rectangle -> drawRect(
+            brush,
+            topLeft = outline.rect.topLeft,
+            size = outline.rect.size,
+            style = style
+        )
         is Outline.Rounded -> drawRoundRect(
             brush = brush,
-            topLeft = outline.roundRect.topLeft,
-            size = outline.roundRect.size,
+            topLeft = Offset(outline.roundRect.left, outline.roundRect.top),
+            size = Size(outline.roundRect.width, outline.roundRect.height),
             cornerRadius = outline.roundRect.topLeftCornerRadius,
             style = style
         )
