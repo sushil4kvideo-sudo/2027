@@ -38,12 +38,12 @@ class SettingsDataStore(private val context: Context) {
     val settingsFlow: Flow<UserSettings> = context.dataStore.data.map { prefs ->
         UserSettings(
             themeMode = prefs[Keys.THEME_MODE]?.let { runCatching { ThemeMode.valueOf(it) }.getOrNull() }
-                ?: ThemeMode.DARK,
+                ?: ThemeMode.LIGHT,
             amoledBlack = prefs[Keys.AMOLED_BLACK] ?: false,
             dynamicColor = prefs[Keys.DYNAMIC_COLOR] ?: false,
             accentPreset = prefs[Keys.ACCENT_PRESET]?.let { runCatching { AccentPreset.valueOf(it) }.getOrNull() }
                 ?: AccentPreset.COBALT,
-            cardCornerRadiusDp = (prefs[Keys.CARD_CORNER_RADIUS] ?: 20f).coerceIn(8f, 28f),
+            cardCornerRadiusDp = (prefs[Keys.CARD_CORNER_RADIUS] ?: 24f).coerceIn(8f, 28f),
             fontScale = (prefs[Keys.FONT_SCALE] ?: 1.0f).coerceIn(0.85f, 1.25f),
             cardDensity = prefs[Keys.CARD_DENSITY]?.let { runCatching { CardDensity.valueOf(it) }.getOrNull() }
                 ?: CardDensity.COMFORTABLE,
