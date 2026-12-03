@@ -69,6 +69,7 @@ import com.example.data.model.ChapterWithProgress
 import com.example.data.model.StudyStage
 import com.example.data.model.SubjectProgressSummary
 import com.example.ui.components.AnimatedCounterText
+import com.example.ui.components.physicalDepth
 import com.example.ui.components.ChapterInspectorOverlay
 import com.example.ui.components.ImportantChapterBadge
 import com.example.ui.components.MotionTokens
@@ -319,7 +320,9 @@ private fun RevisionSubjectProgressCard(
     val totalRevised = subjectSummaries.sumOf { it.revisionDoneCount }
 
     Surface(
-        modifier = Modifier.fillMaxWidth(),
+        modifier = Modifier
+            .fillMaxWidth()
+            .physicalDepth(RoundedCornerShape(appearance.cardCornerRadius)),
         shape = RoundedCornerShape(appearance.cardCornerRadius),
         color = MaterialTheme.colorScheme.surfaceContainerLow,
         border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f))
@@ -369,7 +372,9 @@ private fun RevisionSubjectProgressCard(
                         label = "rev_bar_${summary.subjectId}"
                     )
                     Surface(
-                        modifier = Modifier.weight(1f),
+                        modifier = Modifier
+                            .weight(1f)
+                            .physicalDepth(RoundedCornerShape(12.dp), depth = 3.dp),
                         shape = RoundedCornerShape(12.dp),
                         color = MaterialTheme.colorScheme.surfaceContainer
                     ) {
@@ -490,6 +495,7 @@ private fun RevisionChapterCard(
         modifier = modifier
             .pressScale(interactionSource)
             .fillMaxWidth()
+            .physicalDepth(RoundedCornerShape(appearance.cardCornerRadius))
             .testTag("revision_card_${chapter.spec.id}"),
         shape = RoundedCornerShape(appearance.cardCornerRadius),
         colors = CardDefaults.cardColors(containerColor = bgColor),
@@ -601,7 +607,9 @@ private fun RevisionChapterCard(
 private fun AllRevisedEmptyCard(subjectLabel: String) {
     val appearance = LocalAppAppearance.current
     Surface(
-        modifier = Modifier.fillMaxWidth(),
+        modifier = Modifier
+            .fillMaxWidth()
+            .physicalDepth(RoundedCornerShape(appearance.cardCornerRadius)),
         shape = RoundedCornerShape(appearance.cardCornerRadius),
         color = StageRevisionColor.copy(alpha = 0.10f),
         border = BorderStroke(1.dp, StageRevisionColor.copy(alpha = 0.4f))
