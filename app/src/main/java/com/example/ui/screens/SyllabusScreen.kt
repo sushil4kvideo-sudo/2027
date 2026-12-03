@@ -23,6 +23,7 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.AutoStories
 import androidx.compose.material3.Card
@@ -44,6 +45,7 @@ import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.example.data.model.AccentPreset
 import com.example.data.model.CardDensity
 import com.example.data.model.SubjectProgressSummary
@@ -98,14 +100,29 @@ fun SyllabusScreen(
 
             item(key = "subjects_header") {
                 StaggeredEntrance(index = 1) {
-                    Text(
-                        text = "Subjects",
+                    Row(
                         modifier = Modifier
                             .fillMaxWidth()
                             .padding(top = 4.dp),
-                        style = MaterialTheme.typography.titleLarge,
-                        color = MaterialTheme.colorScheme.onBackground
-                    )
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(10.dp)
+                    ) {
+                        Box(
+                            modifier = Modifier
+                                .width(5.dp)
+                                .height(22.dp)
+                                .clip(CircleShape)
+                                .background(StageRevisionColor)
+                        )
+                        Text(
+                            text = "SUBJECTS",
+                            style = MaterialTheme.typography.titleLarge.copy(
+                                fontWeight = FontWeight.Bold,
+                                letterSpacing = 3.sp
+                            ),
+                            color = MaterialTheme.colorScheme.onBackground
+                        )
+                    }
                 }
             }
 
@@ -233,9 +250,10 @@ private fun HeroStatChip(
     modifier: Modifier = Modifier
 ) {
     Surface(
-        modifier = modifier,
-        color = MaterialTheme.colorScheme.surface.copy(alpha = 0.72f),
-        shape = RoundedCornerShape(12.dp)
+        modifier = modifier.physicalDepth(RoundedCornerShape(12.dp), depth = 3.dp),
+        color = MaterialTheme.colorScheme.surfaceBright,
+        shape = RoundedCornerShape(12.dp),
+        border = BorderStroke(1.dp, Color.White.copy(alpha = 0.88f))
     ) {
         Column(
             modifier = Modifier.padding(horizontal = 10.dp, vertical = 8.dp),
