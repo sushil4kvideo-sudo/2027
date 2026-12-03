@@ -197,6 +197,7 @@ fun AnimatedProgressRing(
     Box(
         modifier = modifier
             .size(size)
+            .physicalDepth(CircleShape, depth = 3.dp)
             .semantics { contentDescription = "$pct percent complete" },
         contentAlignment = Alignment.Center
     ) {
