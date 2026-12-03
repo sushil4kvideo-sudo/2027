@@ -18,6 +18,17 @@ import androidx.compose.animation.scaleIn
 import androidx.compose.animation.scaleOut
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.background
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
@@ -44,6 +55,11 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
@@ -66,12 +82,14 @@ import com.example.data.local.SyllabusAssetLoader
 import com.example.data.repository.JeeTrackerRepository
 import com.example.ui.JeeTrackerViewModel
 import com.example.ui.components.MotionTokens
+import com.example.ui.components.physicalDepth
 import com.example.ui.screens.RevisionScreen
 import com.example.ui.screens.SettingsScreen
 import com.example.ui.screens.SubjectDetailScreen
 import com.example.ui.screens.SyllabusScreen
 import com.example.ui.screens.TimeCounterScreen
 import com.example.ui.theme.JeeTrackerTheme
+import com.example.ui.theme.StageRevisionColor
 
 object AppRoutes {
     const val SYLLABUS = "syllabus"
@@ -176,9 +194,9 @@ fun JeeTrackerApp(viewModel: JeeTrackerViewModel) {
                 .background(
                     Brush.linearGradient(
                         colors = listOf(
-                            Color(0xFF101B32),
-                            Color(0xFF171A30),
-                            Color(0xFF0D2133)
+                            Color(0xFFE8EEFF),
+                            Color(0xFFE7EDFF),
+                            Color(0xFFF0F3FF)
                         )
                     )
                 ),
@@ -195,84 +213,176 @@ fun JeeTrackerApp(viewModel: JeeTrackerViewModel) {
                             },
                             label = "topbar_title"
                         ) { title ->
-                            Text(
-                                text = title,
-                                style = MaterialTheme.typography.titleLarge
-                            )
+                            val titleShape = RoundedCornerShape(28.dp)
+                            Surface(
+                                modifier = Modifier.physicalDepth(titleShape, depth = 3.dp),
+                                shape = titleShape,
+                                color = MaterialTheme.colorScheme.surfaceBright,
+                                border = BorderStroke(1.dp, Color.White.copy(alpha = 0.92f))
+                            ) {
+                                Row(
+                                    modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
+                                    verticalAlignment = Alignment.CenterVertically
+                                ) {
+                                    Box(
+                                        modifier = Modifier
+                                            .width(5.dp)
+                                            .height(24.dp)
+                                            .clip(CircleShape)
+                                            .background(MaterialTheme.colorScheme.primary)
+                                    )
+                                    Spacer(modifier = Modifier.width(10.dp))
+                                    Text(
+                                        text = title.uppercase(),
+                                        style = MaterialTheme.typography.titleMedium.copy(
+                                            fontWeight = FontWeight.Bold,
+                                            letterSpacing = 1.8.sp
+                                        ),
+                                        color = MaterialTheme.colorScheme.onSurface,
+                                        maxLines = 1
+                                    )
+                                }
+                            }
                         }
                     },
                     navigationIcon = {
                         if (!isTopLevel) {
-                            IconButton(
-                                onClick = { navController.popBackStack() },
-                                modifier = Modifier.testTag("back_button")
+                            val iconShape = RoundedCornerShape(16.dp)
+                            Surface(
+                                modifier = Modifier
+                                    .padding(start = 8.dp)
+                                    .size(48.dp)
+                                    .physicalDepth(iconShape, depth = 3.dp),
+                                shape = iconShape,
+                                color = MaterialTheme.colorScheme.surfaceContainerLow,
+                                border = BorderStroke(1.dp, Color.White.copy(alpha = 0.9f))
                             ) {
-                                Icon(
-                                    imageVector = Icons.AutoMirrored.Rounded.ArrowBack,
-                                    contentDescription = stringResource(R.string.cd_back)
-                                )
+                                IconButton(
+                                    onClick = { navController.popBackStack() },
+                                    modifier = Modifier.testTag("back_button")
+                                ) {
+                                    Icon(
+                                        imageVector = Icons.AutoMirrored.Rounded.ArrowBack,
+                                        contentDescription = stringResource(R.string.cd_back),
+                                        tint = MaterialTheme.colorScheme.onSurface
+                                    )
+                                }
                             }
                         }
                     },
                     actions = {
                         if (currentRoute != AppRoutes.SETTINGS) {
-                            IconButton(
-                                onClick = { navController.navigate(AppRoutes.SETTINGS) },
-                                modifier = Modifier.testTag("settings_button")
+                            val iconShape = RoundedCornerShape(16.dp)
+                            Surface(
+                                modifier = Modifier
+                                    .padding(end = 8.dp)
+                                    .size(48.dp)
+                                    .physicalDepth(iconShape, depth = 3.dp),
+                                shape = iconShape,
+                                color = MaterialTheme.colorScheme.surfaceContainerLow,
+                                border = BorderStroke(1.dp, Color.White.copy(alpha = 0.9f))
                             ) {
-                                Icon(
-                                    imageVector = Icons.Outlined.Settings,
-                                    contentDescription = stringResource(R.string.cd_settings)
-                                )
+                                IconButton(
+                                    onClick = { navController.navigate(AppRoutes.SETTINGS) },
+                                    modifier = Modifier.testTag("settings_button")
+                                ) {
+                                    Icon(
+                                        imageVector = Icons.Outlined.Settings,
+                                        contentDescription = stringResource(R.string.cd_settings),
+                                        tint = MaterialTheme.colorScheme.primary
+                                    )
+                                }
                             }
                         }
                     },
                     colors = TopAppBarDefaults.topAppBarColors(
-                        containerColor = MaterialTheme.colorScheme.surface,
-                        titleContentColor = MaterialTheme.colorScheme.onSurface
+                        containerColor = Color.Transparent,
+                        titleContentColor = MaterialTheme.colorScheme.onSurface,
+                        navigationIconContentColor = MaterialTheme.colorScheme.onSurface,
+                        actionIconContentColor = MaterialTheme.colorScheme.primary
                     )
                 )
             },
             bottomBar = {
                 if (isTopLevel) {
-                    NavigationBar {
-                        TOP_LEVEL_TABS.forEach { tab ->
-                            val selected = currentDestination?.hierarchy?.any {
-                                it.route == tab.route
-                            } == true
-                            val label = stringResource(tab.labelRes)
-                            val iconScale by animateFloatAsState(
-                                targetValue = if (selected) 1.12f else 1f,
-                                animationSpec = spring(
-                                    dampingRatio = 0.55f,
-                                    stiffness = Spring.StiffnessMedium
-                                ),
-                                label = "tab_icon_scale_${tab.route}"
-                            )
-                            NavigationBarItem(
-                                selected = selected,
-                                onClick = {
-                                    navController.navigate(tab.route) {
-                                        popUpTo(navController.graph.findStartDestination().id) {
-                                            saveState = true
+                    val navigationShape = RoundedCornerShape(30.dp)
+                    Surface(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(horizontal = 16.dp, vertical = 8.dp)
+                            .physicalDepth(navigationShape, depth = 5.dp),
+                        shape = navigationShape,
+                        color = MaterialTheme.colorScheme.surfaceContainerLow,
+                        border = BorderStroke(1.dp, Color.White.copy(alpha = 0.92f))
+                    ) {
+                        Row(
+                            modifier = Modifier.padding(7.dp),
+                            horizontalArrangement = Arrangement.spacedBy(7.dp),
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            TOP_LEVEL_TABS.forEach { tab ->
+                                val selected = currentDestination?.hierarchy?.any {
+                                    it.route == tab.route
+                                } == true
+                                val label = stringResource(tab.labelRes)
+                                val iconScale by animateFloatAsState(
+                                    targetValue = if (selected) 1.10f else 1f,
+                                    animationSpec = spring(
+                                        dampingRatio = 0.55f,
+                                        stiffness = Spring.StiffnessMedium
+                                    ),
+                                    label = "tab_icon_scale_${tab.route}"
+                                )
+                                val itemShape = RoundedCornerShape(24.dp)
+                                Surface(
+                                    onClick = {
+                                        navController.navigate(tab.route) {
+                                            popUpTo(navController.graph.findStartDestination().id) {
+                                                saveState = true
+                                            }
+                                            launchSingleTop = true
+                                            restoreState = true
                                         }
-                                        launchSingleTop = true
-                                        restoreState = true
+                                    },
+                                    modifier = Modifier
+                                        .weight(1f)
+                                        .then(
+                                            if (selected) Modifier.physicalDepth(itemShape, depth = 3.dp)
+                                            else Modifier
+                                        )
+                                        .testTag("nav_tab_${tab.route}"),
+                                    shape = itemShape,
+                                    color = if (selected) Color(0xFFDDF8EF) else Color.Transparent,
+                                    border = if (selected) BorderStroke(1.dp, Color.White.copy(alpha = 0.96f)) else null,
+                                    tonalElevation = 0.dp,
+                                    shadowElevation = 0.dp
+                                ) {
+                                    Column(
+                                        modifier = Modifier.padding(vertical = 8.dp),
+                                        horizontalAlignment = Alignment.CenterHorizontally,
+                                        verticalArrangement = Arrangement.spacedBy(3.dp)
+                                    ) {
+                                        Icon(
+                                            imageVector = if (selected) tab.selectedIcon else tab.unselectedIcon,
+                                            contentDescription = null,
+                                            tint = if (selected) StageRevisionColor else MaterialTheme.colorScheme.onSurfaceVariant,
+                                            modifier = Modifier.graphicsLayer {
+                                                scaleX = iconScale
+                                                scaleY = iconScale
+                                            }
+                                        )
+                                        Text(
+                                            text = label.uppercase(),
+                                            style = MaterialTheme.typography.labelSmall.copy(
+                                                fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
+                                                letterSpacing = 1.25.sp
+                                            ),
+                                            color = if (selected) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurfaceVariant,
+                                            maxLines = 1
+                                        )
                                     }
-                                },
-                                modifier = Modifier.testTag("nav_tab_${tab.route}"),
-                                icon = {
-                                    Icon(
-                                        imageVector = if (selected) tab.selectedIcon else tab.unselectedIcon,
-                                        contentDescription = label,
-                                        modifier = Modifier.graphicsLayer {
-                                            scaleX = iconScale
-                                            scaleY = iconScale
-                                        }
-                                    )
-                                },
-                                label = { Text(label) }
-                            )
+                                }
+                            }
                         }
                     }
                 }
