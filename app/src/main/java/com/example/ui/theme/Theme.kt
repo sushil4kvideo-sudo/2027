@@ -39,6 +39,23 @@ data class AppAppearance(
 
 val LocalAppAppearance = staticCompositionLocalOf { AppAppearance() }
 
+private fun ColorScheme.withNeumorphicLight(): ColorScheme = copy(
+    background = Color(0xFFE9EEFF),
+    onBackground = Color(0xFF29364B),
+    surface = Color(0xFFEDF2FF),
+    onSurface = Color(0xFF29364B),
+    onSurfaceVariant = Color(0xFF66748C),
+    surfaceDim = Color(0xFFDCE5F4),
+    surfaceBright = Color(0xFFF9FBFF),
+    surfaceContainerLowest = Color(0xFFE4EBF8),
+    surfaceContainerLow = Color(0xFFEEF3FF),
+    surfaceContainer = Color(0xFFE8EEF9),
+    surfaceContainerHigh = Color(0xFFE2EAF7),
+    surfaceContainerHighest = Color(0xFFDCE6F5),
+    outline = Color(0xFFB8C6DD),
+    outlineVariant = Color(0xFFD0DBEC)
+)
+
 private fun ColorScheme.withAmoledBlack(): ColorScheme = copy(
     background = Color.Black,
     surface = Color.Black,
@@ -91,7 +108,7 @@ fun JeeTrackerTheme(
     val finalColorScheme = when {
         darkTheme && settings.amoledBlack -> baseColorScheme.withAmoledBlack()
         darkTheme -> baseColorScheme.withStudioDepth()
-        else -> baseColorScheme
+        else -> baseColorScheme.withNeumorphicLight()
     }
 
     val view = LocalView.current
