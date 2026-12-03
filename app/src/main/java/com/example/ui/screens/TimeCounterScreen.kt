@@ -39,6 +39,7 @@ import com.example.ui.SubjectPaceMetric
 import com.example.ui.TimeCounterUiState
 import com.example.ui.components.AnimatedCounterText
 import com.example.ui.components.StaggeredEntrance
+import com.example.ui.components.physicalDepth
 import com.example.ui.components.subjectVisualFor
 import com.example.ui.theme.JetBrainsMonoFontFamily
 import com.example.ui.theme.LocalAppAppearance
@@ -125,6 +126,7 @@ private fun LiveCountdownCard(countdown: CountdownState) {
     Surface(
         modifier = Modifier
             .fillMaxWidth()
+            .physicalDepth(RoundedCornerShape(appearance.cardCornerRadius))
             .testTag("live_countdown_card"),
         shape = RoundedCornerShape(appearance.cardCornerRadius),
         border = BorderStroke(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.25f))
@@ -265,6 +267,7 @@ private fun RequiredPaceHeroCard(
     Surface(
         modifier = Modifier
             .fillMaxWidth()
+            .physicalDepth(RoundedCornerShape(appearance.cardCornerRadius))
             .testTag("required_pace_card"),
         shape = RoundedCornerShape(appearance.cardCornerRadius),
         color = MaterialTheme.colorScheme.surfaceContainerLow,
@@ -323,7 +326,9 @@ private fun ActualVsRequiredCard(overallPace: SubjectPaceMetric) {
     val requiredText = String.format(Locale.US, "%.2f", overallPace.requiredPerDay)
 
     Surface(
-        modifier = Modifier.fillMaxWidth(),
+        modifier = Modifier
+            .fillMaxWidth()
+            .physicalDepth(RoundedCornerShape(appearance.cardCornerRadius)),
         shape = RoundedCornerShape(appearance.cardCornerRadius),
         color = MaterialTheme.colorScheme.surfaceContainerLow,
         border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.55f))
@@ -423,6 +428,7 @@ private fun SubjectPaceCard(metric: SubjectPaceMetric) {
     Surface(
         modifier = Modifier
             .fillMaxWidth()
+            .physicalDepth(RoundedCornerShape(appearance.cardCornerRadius))
             .testTag("pace_card_${metric.subjectId}"),
         shape = RoundedCornerShape(appearance.cardCornerRadius),
         color = MaterialTheme.colorScheme.surfaceContainerLow,
