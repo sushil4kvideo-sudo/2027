@@ -55,18 +55,18 @@ fun buildColorSchemeForPreset(
 
         AccentPreset.COBALT -> if (darkTheme) {
             darkColorScheme(
-                primary = Color(0xFF8ACEFF),
-                onPrimary = Color(0xFF00344E),
-                primaryContainer = Color(0xFF004B70),
-                onPrimaryContainer = Color(0xFFC9E6FF),
-                secondary = Color(0xFFB6C9D8),
-                onSecondary = Color(0xFF21323E),
-                secondaryContainer = Color(0xFF374956),
-                onSecondaryContainer = Color(0xFFD2E5F4),
-                tertiary = Color(0xFFCDC0E9),
-                onTertiary = Color(0xFF342B4B),
-                tertiaryContainer = Color(0xFF4B4163),
-                onTertiaryContainer = Color(0xFFE9DDFF)
+                primary = Color(0xFF39BDF5),
+                onPrimary = Color(0xFF00364B),
+                primaryContainer = Color(0xFF0A4664),
+                onPrimaryContainer = Color(0xFFC5ECFF),
+                secondary = Color(0xFF55D9B0),
+                onSecondary = Color(0xFF00382B),
+                secondaryContainer = Color(0xFF00523C),
+                onSecondaryContainer = Color(0xFFB7F5DA),
+                tertiary = Color(0xFFF5C35B),
+                onTertiary = Color(0xFF402C00),
+                tertiaryContainer = Color(0xFF654500),
+                onTertiaryContainer = Color(0xFFFFE7B0)
             )
         } else {
             lightColorScheme(
