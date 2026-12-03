@@ -62,6 +62,7 @@ import com.example.data.model.ChapterLayout
 import com.example.data.model.ChapterWithProgress
 import com.example.data.model.StudyStage
 import com.example.ui.components.AnimatedCounterText
+import com.example.ui.components.physicalDepth
 import com.example.ui.components.AnimatedProgressRing
 import com.example.ui.components.ChapterHorizontalCard
 import com.example.ui.components.ChapterInspectorOverlay
@@ -306,7 +307,8 @@ private fun SubjectDetailHeader(
                     resizeMode = SharedTransitionScope.ResizeMode.ScaleToBounds()
                 )
                 .fillMaxWidth()
-                .padding(horizontal = 16.dp, vertical = 8.dp),
+                .padding(horizontal = 16.dp, vertical = 8.dp)
+                .physicalDepth(RoundedCornerShape(appearance.cardCornerRadius)),
             shape = RoundedCornerShape(appearance.cardCornerRadius),
             color = MaterialTheme.colorScheme.surfaceContainerLow
         ) {
