@@ -61,6 +61,7 @@ import com.example.data.model.ChapterLayout
 import com.example.data.model.SyllabusData
 import com.example.data.model.ThemeMode
 import com.example.data.model.UserSettings
+import com.example.ui.components.physicalDepth
 import com.example.ui.theme.JetBrainsMonoFontFamily
 import com.example.ui.theme.LocalAppAppearance
 import java.time.Instant
@@ -524,7 +525,9 @@ private fun SettingsGroupCard(
 ) {
     val appearance = LocalAppAppearance.current
     Surface(
-        modifier = Modifier.fillMaxWidth(),
+        modifier = Modifier
+            .fillMaxWidth()
+            .physicalDepth(RoundedCornerShape(appearance.cardCornerRadius)),
         shape = RoundedCornerShape(appearance.cardCornerRadius),
         color = MaterialTheme.colorScheme.surfaceContainerLow,
         border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f))

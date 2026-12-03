@@ -359,6 +359,7 @@ fun ChapterHorizontalCard(
             .then(sharedMod)
             .pressScale(interactionSource)
             .width(if (isCompact) 252.dp else 280.dp)
+            .physicalDepth(RoundedCornerShape(appearance.cardCornerRadius))
             .testTag("chapter_card_${chapter.spec.id}"),
         shape = RoundedCornerShape(appearance.cardCornerRadius),
         colors = CardDefaults.cardColors(containerColor = containerColor),
@@ -515,6 +516,7 @@ fun ChapterVerticalRow(
             .pressScale(interactionSource)
             .fillMaxWidth()
             .height(if (isCompact) 168.dp else 184.dp)
+            .physicalDepth(RoundedCornerShape(appearance.cardCornerRadius))
             .testTag("chapter_card_${chapter.spec.id}"),
         shape = RoundedCornerShape(appearance.cardCornerRadius),
         colors = CardDefaults.cardColors(containerColor = containerColor),

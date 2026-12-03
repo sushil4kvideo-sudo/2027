@@ -50,6 +50,7 @@ import com.example.data.model.SubjectProgressSummary
 import com.example.ui.components.AnimatedCounterText
 import com.example.ui.components.AnimatedProgressRing
 import com.example.ui.components.StaggeredEntrance
+import com.example.ui.components.physicalDepth
 import com.example.ui.components.pressScale
 import com.example.ui.theme.JetBrainsMonoFontFamily
 import com.example.ui.theme.LocalAppAppearance
@@ -144,7 +145,9 @@ private fun OverallHeroCard(
     )
 
     Surface(
-        modifier = Modifier.fillMaxWidth(),
+        modifier = Modifier
+            .fillMaxWidth()
+            .physicalDepth(RoundedCornerShape(appearance.cardCornerRadius)),
         shape = RoundedCornerShape(appearance.cardCornerRadius),
         border = BorderStroke(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.2f))
     ) {
@@ -301,6 +304,7 @@ private fun SubjectLargeCard(
                 )
                 .pressScale(interactionSource)
                 .fillMaxWidth()
+                .physicalDepth(RoundedCornerShape(appearance.cardCornerRadius))
                 .testTag("subject_card_${summary.subjectId}"),
             shape = RoundedCornerShape(appearance.cardCornerRadius),
             colors = CardDefaults.cardColors(
