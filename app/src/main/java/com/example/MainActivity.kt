@@ -1,291 +1,388 @@
 package com.example
 
-import android.annotation.SuppressLint
-import android.content.ContentValues
-import android.content.Context
-import android.graphics.Color
-import android.net.Uri
-import android.os.Build
 import android.os.Bundle
-import android.os.Environment
-import android.provider.MediaStore
-import android.util.Base64
-import android.util.Log
-import android.view.View
-import android.webkit.ValueCallback
-import android.webkit.JavascriptInterface
-import android.webkit.WebChromeClient
-import android.webkit.WebSettings
-import android.webkit.WebView
-import android.webkit.WebViewClient
-import android.widget.FrameLayout
-import android.widget.Toast
-import java.io.File
-import java.io.FileOutputStream
 import androidx.activity.ComponentActivity
-import androidx.activity.OnBackPressedCallback
-import androidx.activity.result.contract.ActivityResultContracts
-import androidx.core.view.ViewCompat
-import androidx.core.view.WindowCompat
-import androidx.core.view.WindowInsetsCompat
-import androidx.core.view.WindowInsetsControllerCompat
-import androidx.core.view.updatePadding
-import java.util.zip.GZIPInputStream
+import androidx.activity.compose.setContent
+import androidx.activity.enableEdgeToEdge
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.AnimatedContentTransitionScope
+import androidx.compose.animation.ExperimentalSharedTransitionApi
+import androidx.compose.animation.SharedTransitionLayout
+import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.spring
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.scaleIn
+import androidx.compose.animation.scaleOut
+import androidx.compose.animation.togetherWith
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.rounded.ArrowBack
+import androidx.compose.material.icons.outlined.AutoAwesome
+import androidx.compose.material.icons.outlined.MenuBook
+import androidx.compose.material.icons.outlined.Settings
+import androidx.compose.material.icons.outlined.Timer
+import androidx.compose.material.icons.rounded.AutoAwesome
+import androidx.compose.material.icons.rounded.MenuBook
+import androidx.compose.material.icons.rounded.Timer
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.NavigationBar
+import androidx.compose.material3.NavigationBarItem
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Text
+import androidx.compose.material3.TopAppBar
+import androidx.compose.material3.TopAppBarDefaults
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.navigation.NavDestination.Companion.hierarchy
+import androidx.navigation.NavGraph.Companion.findStartDestination
+import androidx.navigation.NavType
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
+import androidx.navigation.compose.currentBackStackEntryAsState
+import androidx.navigation.compose.rememberNavController
+import androidx.navigation.navArgument
+import com.example.data.local.AppDatabase
+import com.example.data.local.SettingsDataStore
+import com.example.data.local.SyllabusAssetLoader
+import com.example.data.repository.JeeTrackerRepository
+import com.example.ui.JeeTrackerViewModel
+import com.example.ui.components.MotionTokens
+import com.example.ui.screens.RevisionScreen
+import com.example.ui.screens.SettingsScreen
+import com.example.ui.screens.SubjectDetailScreen
+import com.example.ui.screens.SyllabusScreen
+import com.example.ui.screens.TimeCounterScreen
+import com.example.ui.theme.JeeTrackerTheme
+
+object AppRoutes {
+    const val SYLLABUS = "syllabus"
+    const val REVISION = "revision"
+    const val TIME_COUNTER = "time_counter"
+    const val SUBJECT_DETAIL = "subject_detail/{subjectId}"
+    const val SETTINGS = "settings"
+
+    fun subjectDetail(subjectId: String) = "subject_detail/$subjectId"
+}
+
+private data class TopLevelTab(
+    val route: String,
+    val labelRes: Int,
+    val selectedIcon: ImageVector,
+    val unselectedIcon: ImageVector
+)
+
+private val TOP_LEVEL_TABS = listOf(
+    TopLevelTab(
+        route = AppRoutes.SYLLABUS,
+        labelRes = R.string.nav_syllabus,
+        selectedIcon = Icons.Rounded.MenuBook,
+        unselectedIcon = Icons.Outlined.MenuBook
+    ),
+    TopLevelTab(
+        route = AppRoutes.REVISION,
+        labelRes = R.string.nav_revision,
+        selectedIcon = Icons.Rounded.AutoAwesome,
+        unselectedIcon = Icons.Outlined.AutoAwesome
+    ),
+    TopLevelTab(
+        route = AppRoutes.TIME_COUNTER,
+        labelRes = R.string.nav_time_counter,
+        selectedIcon = Icons.Rounded.Timer,
+        unselectedIcon = Icons.Outlined.Timer
+    )
+)
 
 class MainActivity : ComponentActivity() {
-    private lateinit var webView: WebView
-    private var uploadCallback: ValueCallback<Array<Uri>>? = null
-
-    private val documentPicker =
-        registerForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
-            uploadCallback?.onReceiveValue(uri?.let { arrayOf(it) })
-            uploadCallback = null
-        }
-
-    @SuppressLint("SetJavaScriptEnabled")
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        enableEdgeToEdge()
 
-        window.statusBarColor = Color.rgb(15, 20, 32)
-        window.navigationBarColor = Color.rgb(15, 20, 32)
-        WindowCompat.setDecorFitsSystemWindows(window, false)
-        WindowInsetsControllerCompat(window, window.decorView).apply {
-            isAppearanceLightStatusBars = false
-            isAppearanceLightNavigationBars = false
-        }
-
-        val root = FrameLayout(this).apply {
-            setBackgroundColor(Color.rgb(15, 20, 32))
-        }
-
-        webView = WebView(this).apply {
-            setBackgroundColor(Color.rgb(15, 20, 32))
-            isVerticalScrollBarEnabled = false
-            isHorizontalScrollBarEnabled = false
-            overScrollMode = View.OVER_SCROLL_NEVER
-
-            settings.apply {
-                javaScriptEnabled = true
-                domStorageEnabled = true
-                databaseEnabled = true
-                allowFileAccess = true
-                allowContentAccess = true
-                javaScriptCanOpenWindowsAutomatically = false
-                mediaPlaybackRequiresUserGesture = false
-                cacheMode = WebSettings.LOAD_DEFAULT
-                mixedContentMode = WebSettings.MIXED_CONTENT_NEVER_ALLOW
-                setSupportZoom(false)
-                builtInZoomControls = false
-                displayZoomControls = false
-            }
-
-            addJavascriptInterface(KronosDownloadBridge(this@MainActivity), "KronosAndroid")
-            webViewClient = object : WebViewClient() {
-                override fun onPageFinished(view: WebView, url: String) {
-                    super.onPageFinished(view, url)
-                    installNativeDownloadBridge(view)
-                }
-            }
-            webChromeClient = object : WebChromeClient() {
-                override fun onShowFileChooser(
-                    view: WebView?,
-                    filePathCallback: ValueCallback<Array<Uri>>?,
-                    fileChooserParams: FileChooserParams?
-                ): Boolean {
-                    uploadCallback?.onReceiveValue(null)
-                    uploadCallback = filePathCallback
-                    return try {
-                        documentPicker.launch(arrayOf("application/json", "text/json", "*/*"))
-                        true
-                    } catch (_: Exception) {
-                        uploadCallback = null
-                        false
-                    }
-                }
-            }
-        }
-
-        root.addView(
-            webView,
-            FrameLayout.LayoutParams(
-                FrameLayout.LayoutParams.MATCH_PARENT,
-                FrameLayout.LayoutParams.MATCH_PARENT
-            )
+        val database = AppDatabase.getInstance(applicationContext)
+        val repository = JeeTrackerRepository(
+            syllabusAssetLoader = SyllabusAssetLoader(applicationContext),
+            progressDao = database.chapterProgressDao(),
+            settingsDataStore = SettingsDataStore(applicationContext)
         )
 
-        ViewCompat.setOnApplyWindowInsetsListener(root) { view, insets ->
-            val bars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
-            view.updatePadding(
-                left = bars.left,
-                top = bars.top,
-                right = bars.right,
-                bottom = bars.bottom
+        setContent {
+            val viewModel: JeeTrackerViewModel = viewModel(
+                factory = JeeTrackerViewModel.Factory(repository)
             )
-            WindowInsetsCompat.CONSUMED
-        }
-
-        setContentView(root)
-        ViewCompat.requestApplyInsets(root)
-        loadKronosReferenceUi()
-
-        onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
-            override fun handleOnBackPressed() {
-                if (webView.canGoBack()) {
-                    webView.goBack()
-                } else {
-                    webView.evaluateJavascript(
-                        "(function(){var open=Array.from(document.querySelectorAll('[id]')).some(function(e){" +
-                            "return /modal/i.test(e.id) && e.offsetWidth>0 && e.offsetHeight>0 && " +
-                            "getComputedStyle(e).display!=='none' && getComputedStyle(e).visibility!=='hidden';" +
-                            "});if(open){window.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',bubbles:true}));}return open;})()"
-                    ) { result -> if (result != "true") finish() }
-                }
-            }
-        })
-    }
-
-
-    private fun installNativeDownloadBridge(view: WebView) {
-        // Original Blob-based exports are routed to Android Downloads; the page UI is unchanged.
-        val script = """
-            (function () {
-              if (window.__kronosAndroidDownloadBridgeInstalled) return;
-              window.__kronosAndroidDownloadBridgeInstalled = true;
-              var nativeCreateObjectURL = URL.createObjectURL.bind(URL);
-              var blobsByUrl = new Map();
-              URL.createObjectURL = function (blob) {
-                var url = nativeCreateObjectURL(blob);
-                if (blob instanceof Blob) blobsByUrl.set(url, blob);
-                return url;
-              };
-              var nativeAnchorClick = HTMLAnchorElement.prototype.click;
-              HTMLAnchorElement.prototype.click = function () {
-                var blob = blobsByUrl.get(this.href);
-                var fileName = this.getAttribute('download');
-                if (blob && fileName && window.KronosAndroid && window.KronosAndroid.saveFile) {
-                  var reader = new FileReader();
-                  reader.onloadend = function () {
-                    var dataUrl = String(reader.result || '');
-                    var encoded = dataUrl.substring(dataUrl.indexOf(',') + 1);
-                    window.KronosAndroid.saveFile(fileName, blob.type || 'application/octet-stream', encoded);
-                    blobsByUrl.delete(this.href);
-                  }.bind(this);
-                  reader.readAsDataURL(blob);
-                  return;
-                }
-                return nativeAnchorClick.apply(this, arguments);
-              };
-            })();
-        """.trimIndent()
-        view.evaluateJavascript(script, null)
-    }
-
-    private fun loadKronosReferenceUi() {
-        try {
-            val html = assets.open("www/index.html.gz").use { input ->
-                GZIPInputStream(input).bufferedReader(Charsets.UTF_8).readText()
-            }
-            webView.loadDataWithBaseURL(
-                "file:///android_asset/www/",
-                html,
-                "text/html",
-                "UTF-8",
-                null
-            )
-        } catch (error: Exception) {
-            val safeMessage = error.localizedMessage
-                ?.replace("&", "&amp;")
-                ?.replace("<", "&lt;")
-                ?.replace(">", "&gt;")
-                ?: "Unknown error"
-            val fallback = """
-                <!doctype html>
-                <html><head><meta name="viewport" content="width=device-width, initial-scale=1">
-                <style>body{margin:0;padding:32px;background:#0f1420;color:#f1f5f9;font:16px system-ui}
-                h2{color:#38bdf8}</style></head>
-                <body><h2>KRONOS UI could not be opened</h2><p>$safeMessage</p></body></html>
-            """.trimIndent()
-            webView.loadDataWithBaseURL(
-                "file:///android_asset/www/",
-                fallback,
-                "text/html",
-                "UTF-8",
-                null
-            )
+            JeeTrackerApp(viewModel = viewModel)
         }
     }
+}
 
-    override fun onPause() {
-        webView.onPause()
-        super.onPause()
-    }
+@OptIn(ExperimentalMaterial3Api::class, ExperimentalSharedTransitionApi::class)
+@Composable
+fun JeeTrackerApp(viewModel: JeeTrackerViewModel) {
+    val settings by viewModel.settings.collectAsStateWithLifecycle()
+    val chapters by viewModel.chapters.collectAsStateWithLifecycle()
+    val subjectSummaries by viewModel.subjectSummaries.collectAsStateWithLifecycle()
+    val overallSummary by viewModel.overallSummary.collectAsStateWithLifecycle()
+    val timeCounterState by viewModel.timeCounterState.collectAsStateWithLifecycle()
 
-    override fun onResume() {
-        super.onResume()
-        webView.onResume()
-    }
+    JeeTrackerTheme(settings = settings) {
+        val navController = rememberNavController()
+        val navBackStackEntry by navController.currentBackStackEntryAsState()
+        val currentDestination = navBackStackEntry?.destination
+        val currentRoute = currentDestination?.route
 
-    override fun onDestroy() {
-        if (::webView.isInitialized) {
-            uploadCallback?.onReceiveValue(null)
-            uploadCallback = null
-            webView.stopLoading()
-            webView.loadUrl("about:blank")
-            webView.destroy()
-        }
-        super.onDestroy()
-    }
-    private class KronosDownloadBridge(private val context: Context) {
-        @JavascriptInterface
-        fun saveFile(fileName: String?, mimeType: String?, base64Data: String?) {
-            if (fileName.isNullOrBlank() || base64Data.isNullOrBlank()) return
-            try {
-                if (base64Data.length > MAX_BASE64_LENGTH) {
-                    showToast("Export is too large to save")
-                    return
-                }
-                val bytes = Base64.decode(base64Data, Base64.DEFAULT)
-                val safeName = File(fileName).name
-                    .replace(Regex("[^A-Za-z0-9._-]"), "_")
-                    .ifBlank { "kronos-export.bin" }
-                val mime = mimeType?.takeIf { it.contains('/') } ?: "application/octet-stream"
+        val isTopLevel = currentRoute in setOf(
+            AppRoutes.SYLLABUS,
+            AppRoutes.REVISION,
+            AppRoutes.TIME_COUNTER
+        )
 
-                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-                    val values = ContentValues().apply {
-                        put(MediaStore.MediaColumns.DISPLAY_NAME, safeName)
-                        put(MediaStore.MediaColumns.MIME_TYPE, mime)
-                        put(MediaStore.MediaColumns.RELATIVE_PATH, "${Environment.DIRECTORY_DOWNLOADS}/KRONOS")
-                        put(MediaStore.MediaColumns.IS_PENDING, 1)
+        val topBarTitle = remember(currentRoute, navBackStackEntry) {
+            when {
+                currentRoute == AppRoutes.SETTINGS -> "Settings"
+                currentRoute == AppRoutes.REVISION -> "Revision Queue"
+                currentRoute == AppRoutes.TIME_COUNTER -> "Time Counter"
+                currentRoute == AppRoutes.SUBJECT_DETAIL -> {
+                    when (navBackStackEntry?.arguments?.getString("subjectId")) {
+                        "physics" -> "Physics"
+                        "chemistry" -> "Chemistry"
+                        "maths" -> "Maths"
+                        else -> "Subject"
                     }
-                    val resolver = context.contentResolver
-                    val uri = resolver.insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, values)
-                        ?: throw IllegalStateException("Could not create Downloads entry")
-                    resolver.openOutputStream(uri, "w")?.use { it.write(bytes) }
-                        ?: throw IllegalStateException("Could not open Downloads output")
-                    values.clear()
-                    values.put(MediaStore.MediaColumns.IS_PENDING, 0)
-                    resolver.update(uri, values, null, null)
-                } else {
-                    val directory = context.getExternalFilesDir(Environment.DIRECTORY_DOWNLOADS)
-                        ?: context.filesDir
-                    FileOutputStream(File(directory, safeName)).use { it.write(bytes) }
                 }
-                showToast("Saved to Downloads/KRONOS/$safeName")
-            } catch (error: Exception) {
-                Log.e("KronosFlowStudio", "Could not save exported file", error)
-                showToast("Could not save export: ${error.message ?: "unknown error"}")
+                else -> "JEE Tracker"
             }
         }
 
-        private fun showToast(message: String) {
-            android.os.Handler(context.mainLooper).post {
-                Toast.makeText(context, message, Toast.LENGTH_LONG).show()
+        Scaffold(
+            modifier = Modifier.fillMaxSize(),
+            contentWindowInsets = WindowInsets(0, 0, 0, 0),
+            topBar = {
+                TopAppBar(
+                    title = {
+                        AnimatedContent(
+                            targetState = topBarTitle,
+                            transitionSpec = {
+                                fadeIn(tween(200, easing = MotionTokens.EmphasizedDecelerate)) togetherWith
+                                    fadeOut(tween(150))
+                            },
+                            label = "topbar_title"
+                        ) { title ->
+                            Text(
+                                text = title,
+                                style = MaterialTheme.typography.titleLarge
+                            )
+                        }
+                    },
+                    navigationIcon = {
+                        if (!isTopLevel) {
+                            IconButton(
+                                onClick = { navController.popBackStack() },
+                                modifier = Modifier.testTag("back_button")
+                            ) {
+                                Icon(
+                                    imageVector = Icons.AutoMirrored.Rounded.ArrowBack,
+                                    contentDescription = stringResource(R.string.cd_back)
+                                )
+                            }
+                        }
+                    },
+                    actions = {
+                        if (currentRoute != AppRoutes.SETTINGS) {
+                            IconButton(
+                                onClick = { navController.navigate(AppRoutes.SETTINGS) },
+                                modifier = Modifier.testTag("settings_button")
+                            ) {
+                                Icon(
+                                    imageVector = Icons.Outlined.Settings,
+                                    contentDescription = stringResource(R.string.cd_settings)
+                                )
+                            }
+                        }
+                    },
+                    colors = TopAppBarDefaults.topAppBarColors(
+                        containerColor = MaterialTheme.colorScheme.surface,
+                        titleContentColor = MaterialTheme.colorScheme.onSurface
+                    )
+                )
+            },
+            bottomBar = {
+                if (isTopLevel) {
+                    NavigationBar {
+                        TOP_LEVEL_TABS.forEach { tab ->
+                            val selected = currentDestination?.hierarchy?.any {
+                                it.route == tab.route
+                            } == true
+                            val label = stringResource(tab.labelRes)
+                            val iconScale by animateFloatAsState(
+                                targetValue = if (selected) 1.12f else 1f,
+                                animationSpec = spring(
+                                    dampingRatio = 0.55f,
+                                    stiffness = Spring.StiffnessMedium
+                                ),
+                                label = "tab_icon_scale_${tab.route}"
+                            )
+                            NavigationBarItem(
+                                selected = selected,
+                                onClick = {
+                                    navController.navigate(tab.route) {
+                                        popUpTo(navController.graph.findStartDestination().id) {
+                                            saveState = true
+                                        }
+                                        launchSingleTop = true
+                                        restoreState = true
+                                    }
+                                },
+                                modifier = Modifier.testTag("nav_tab_${tab.route}"),
+                                icon = {
+                                    Icon(
+                                        imageVector = if (selected) tab.selectedIcon else tab.unselectedIcon,
+                                        contentDescription = label,
+                                        modifier = Modifier.graphicsLayer {
+                                            scaleX = iconScale
+                                            scaleY = iconScale
+                                        }
+                                    )
+                                },
+                                label = { Text(label) }
+                            )
+                        }
+                    }
+                }
             }
-        }
+        ) { innerPadding ->
+            SharedTransitionLayout(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .padding(innerPadding)
+            ) {
+                NavHost(
+                    navController = navController,
+                    startDestination = AppRoutes.SYLLABUS,
+                    modifier = Modifier.fillMaxSize(),
+                    enterTransition = {
+                        fadeIn(tween(240, easing = MotionTokens.EmphasizedDecelerate)) +
+                            scaleIn(initialScale = 0.97f, animationSpec = tween(240, easing = MotionTokens.EmphasizedDecelerate))
+                    },
+                    exitTransition = {
+                        fadeOut(tween(180, easing = MotionTokens.EmphasizedAccelerate))
+                    }
+                ) {
+                    composable(AppRoutes.SYLLABUS) {
+                        SyllabusScreen(
+                            overallSummary = overallSummary,
+                            subjectSummaries = subjectSummaries,
+                            syllabusYear = viewModel.syllabusData.syllabusYear,
+                            accentPreset = settings.accentPreset,
+                            sharedTransitionScope = this@SharedTransitionLayout,
+                            animatedVisibilityScope = this,
+                            onSubjectClick = { subjectId ->
+                                navController.navigate(AppRoutes.subjectDetail(subjectId))
+                            }
+                        )
+                    }
 
-        companion object {
-            private const val MAX_BASE64_LENGTH = 32 * 1024 * 1024
+                    composable(
+                        route = AppRoutes.SUBJECT_DETAIL,
+                        arguments = listOf(navArgument("subjectId") { type = NavType.StringType }),
+                        enterTransition = {
+                            fadeIn(tween(280, easing = MotionTokens.EmphasizedDecelerate)) +
+                                slideIntoContainer(
+                                    towards = AnimatedContentTransitionScope.SlideDirection.Start,
+                                    animationSpec = tween(300, easing = MotionTokens.EmphasizedDecelerate),
+                                    initialOffset = { it / 6 }
+                                )
+                        },
+                        exitTransition = {
+                            fadeOut(tween(200, easing = MotionTokens.EmphasizedAccelerate))
+                        },
+                        popEnterTransition = {
+                            fadeIn(tween(240, easing = MotionTokens.EmphasizedDecelerate))
+                        },
+                        popExitTransition = {
+                            fadeOut(tween(220, easing = MotionTokens.EmphasizedAccelerate)) +
+                                slideOutOfContainer(
+                                    towards = AnimatedContentTransitionScope.SlideDirection.End,
+                                    animationSpec = tween(240, easing = MotionTokens.EmphasizedAccelerate),
+                                    targetOffset = { it / 6 }
+                                )
+                        }
+                    ) { backStackEntry ->
+                        val subjectId = backStackEntry.arguments?.getString("subjectId") ?: "physics"
+                        SubjectDetailScreen(
+                            subjectId = subjectId,
+                            allChapters = chapters,
+                            sharedTransitionScope = this@SharedTransitionLayout,
+                            animatedVisibilityScope = this,
+                            onToggleStage = { chapter, stage ->
+                                viewModel.toggleChapterStage(chapter, stage)
+                            }
+                        )
+                    }
+
+                    composable(AppRoutes.REVISION) {
+                        RevisionScreen(
+                            chapters = chapters,
+                            subjectSummaries = subjectSummaries,
+                            onMarkRevisionDone = { chapter, done ->
+                                viewModel.setRevisionDone(chapter, done)
+                            },
+                            onToggleStage = { chapter, stage ->
+                                viewModel.toggleChapterStage(chapter, stage)
+                            }
+                        )
+                    }
+
+                    composable(AppRoutes.TIME_COUNTER) {
+                        TimeCounterScreen(uiState = timeCounterState)
+                    }
+
+                    composable(
+                        route = AppRoutes.SETTINGS,
+                        enterTransition = {
+                            slideIntoContainer(
+                                towards = AnimatedContentTransitionScope.SlideDirection.Start,
+                                animationSpec = tween(280, easing = MotionTokens.EmphasizedDecelerate)
+                            ) + fadeIn(tween(220))
+                        },
+                        popExitTransition = {
+                            slideOutOfContainer(
+                                towards = AnimatedContentTransitionScope.SlideDirection.End,
+                                animationSpec = tween(240, easing = MotionTokens.EmphasizedAccelerate)
+                            ) + fadeOut(tween(180)) + scaleOut(targetScale = 0.96f, animationSpec = tween(200))
+                        }
+                    ) {
+                        SettingsScreen(
+                            settings = settings,
+                            syllabusData = viewModel.syllabusData,
+                            onThemeModeChange = viewModel::setThemeMode,
+                            onAmoledBlackChange = viewModel::setAmoledBlack,
+                            onDynamicColorChange = viewModel::setDynamicColor,
+                            onAccentPresetChange = viewModel::setAccentPreset,
+                            onCornerRadiusChange = viewModel::setCardCornerRadius,
+                            onFontScaleChange = viewModel::setFontScale,
+                            onCardDensityChange = viewModel::setCardDensity,
+                            onChapterLayoutChange = viewModel::setChapterLayout,
+                            onExamDateEpochDayChange = viewModel::setExamDateEpochDay,
+                            onBufferDaysChange = viewModel::setBufferDays,
+                            onResetProgress = viewModel::resetAllProgress
+                        )
+                    }
+                }
+            }
         }
     }
-
 }

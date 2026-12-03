@@ -3,7 +3,6 @@ package com.example
 import android.content.Context
 import androidx.test.core.app.ApplicationProvider
 import com.example.data.local.SyllabusAssetLoader
-import java.util.zip.GZIPInputStream
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -19,13 +18,7 @@ class ExampleRobolectricTest {
   fun `app name and bundled 2027 syllabus with important chapters load correctly`() {
     val context = ApplicationProvider.getApplicationContext<Context>()
     val appName = context.getString(R.string.app_name)
-    assertEquals("KRONOS Flow Studio", appName)
-
-    val originalUi = context.assets.open("www/index.html.gz").use { compressed ->
-      GZIPInputStream(compressed).bufferedReader(Charsets.UTF_8).use { it.readText() }
-    }
-    assertTrue(originalUi.contains("<title>KRONOS // FLOW STUDIO v2.0"))
-    assertTrue(originalUi.contains("kronos_flow_studio_v2_clean"))
+    assertEquals("JEE Tracker", appName)
 
     val syllabus = SyllabusAssetLoader(context).loadSyllabus()
     assertEquals(2027, syllabus.syllabusYear)

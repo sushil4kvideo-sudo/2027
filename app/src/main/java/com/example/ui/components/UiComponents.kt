@@ -24,7 +24,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -244,12 +243,21 @@ fun StagePillIndicator(
     activeColor: Color,
     compact: Boolean = false
 ) {
-    val bgColor = if (done) {
-        activeColor.copy(alpha = 0.16f)
-    } else {
-        MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.45f)
-    }
-    val contentColor = if (done) activeColor else MaterialTheme.colorScheme.onSurfaceVariant
+    val bgColor by animateColorAsState(
+        targetValue = if (done) activeColor.copy(alpha = 0.16f) else MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.45f),
+        animationSpec = tween(220),
+        label = "stage_pill_bg"
+    )
+    val contentColor by animateColorAsState(
+        targetValue = if (done) activeColor else MaterialTheme.colorScheme.onSurfaceVariant,
+        animationSpec = tween(220),
+        label = "stage_pill_fg"
+    )
+    val checkScale by animateFloatAsState(
+        targetValue = if (done) 1f else 0.82f,
+        animationSpec = spring(dampingRatio = 0.55f, stiffness = Spring.StiffnessMedium),
+        label = "stage_check_scale"
+    )
 
     Surface(
         color = bgColor,
@@ -267,11 +275,19 @@ fun StagePillIndicator(
             Box(
                 modifier = Modifier
                     .size(if (compact) 14.dp else 16.dp)
+                    .graphicsLayer {
+                        scaleX = checkScale
+                        scaleY = checkScale
+                    }
                     .clip(CircleShape)
                     .background(if (done) activeColor else MaterialTheme.colorScheme.outline.copy(alpha = 0.25f)),
                 contentAlignment = Alignment.Center
             ) {
-                if (done) {
+                androidx.compose.animation.AnimatedVisibility(
+                    visible = done,
+                    enter = scaleIn(spring(dampingRatio = 0.5f)) + fadeIn(),
+                    exit = scaleOut() + fadeOut()
+                ) {
                     Icon(
                         imageVector = Icons.Rounded.Check,
                         contentDescription = "$label done",
@@ -498,7 +514,7 @@ fun ChapterVerticalRow(
             .then(sharedMod)
             .pressScale(interactionSource)
             .fillMaxWidth()
-            .heightIn(min = if (isCompact) 126.dp else 140.dp)
+            .height(if (isCompact) 168.dp else 184.dp)
             .testTag("chapter_card_${chapter.spec.id}"),
         shape = RoundedCornerShape(appearance.cardCornerRadius),
         colors = CardDefaults.cardColors(containerColor = containerColor),
@@ -506,16 +522,15 @@ fun ChapterVerticalRow(
     ) {
         Column(
             modifier = Modifier
-                .fillMaxWidth()
-                .padding(
-                    horizontal = appearance.cardPadding,
-                    vertical = if (isCompact) 10.dp else 12.dp
-                ),
-            verticalArrangement = Arrangement.spacedBy(if (isCompact) 8.dp else 10.dp)
+                .fillMaxSize()
+                .padding(appearance.cardPadding),
+            verticalArrangement = Arrangement.SpaceBetween
         ) {
             Row(
-                modifier = Modifier.fillMaxWidth(),
-                verticalAlignment = Alignment.Top,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(100.dp),
+                verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(12.dp)
             ) {
                 Surface(
@@ -535,18 +550,22 @@ fun ChapterVerticalRow(
 
                 Column(
                     modifier = Modifier.weight(1f),
-                    verticalArrangement = Arrangement.spacedBy(5.dp)
+                    verticalArrangement = Arrangement.spacedBy(4.dp)
                 ) {
                     Text(
                         text = chapter.spec.name,
                         style = MaterialTheme.typography.titleMedium,
                         color = MaterialTheme.colorScheme.onSurface,
                         maxLines = 2,
-                        overflow = TextOverflow.Ellipsis
+                        overflow = TextOverflow.Ellipsis,
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .height(70.dp)
                     )
-
                     Row(
-                        modifier = Modifier.fillMaxWidth(),
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .height(26.dp),
                         horizontalArrangement = Arrangement.spacedBy(8.dp),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
@@ -580,9 +599,7 @@ fun ChapterVerticalRow(
             }
 
             Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(6.dp),
-                verticalAlignment = Alignment.CenterVertically
+                horizontalArrangement = Arrangement.spacedBy(8.dp)
             ) {
                 StagePillIndicator(
                     label = "Theory",

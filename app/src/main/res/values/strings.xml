@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">KRONOS Flow Studio</string>
+    <string name="app_name">JEE Tracker</string>
     <string name="nav_syllabus">Syllabus</string>
     <string name="nav_revision">Revision</string>
     <string name="nav_time_counter">Time Counter</string>
