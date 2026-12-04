@@ -119,7 +119,7 @@ class JeeTrackerViewModel(
     }.stateIn(
         scope = viewModelScope,
         started = SharingStarted.WhileSubscribed(5000),
-        initialValue = SubjectProgressSummary("all", "Overall", 54, 0, 0, 0, 0, 0, 0)
+        initialValue = SubjectProgressSummary("all", "Overall", 90, 0, 0, 0, 0, 0, 0)
     )
 
     private val tickerFlow = flow {
@@ -224,7 +224,7 @@ class JeeTrackerViewModel(
                 bufferDays = UserSettings.DEFAULT_BUFFER_DAYS,
                 daysUntilTargetFinish = 0
             ),
-            overallPace = SubjectPaceMetric("all", "Overall Syllabus", 54, 0, 54, 0, 0.0, 0.0, PaceStatus.BEHIND),
+            overallPace = SubjectPaceMetric("all", "Overall Syllabus", 90, 0, 90, 0, 0.0, 0.0, PaceStatus.BEHIND),
             subjectPaces = emptyList()
         )
     )
@@ -233,6 +233,7 @@ class JeeTrackerViewModel(
         viewModelScope.launch {
             repository.toggleStage(
                 chapterId = chapter.spec.id,
+                sourceUnitId = chapter.spec.sourceUnitId,
                 subjectId = chapter.subjectId,
                 branchId = chapter.branchId,
                 stage = stage
@@ -244,6 +245,7 @@ class JeeTrackerViewModel(
         viewModelScope.launch {
             repository.setRevisionDone(
                 chapterId = chapter.spec.id,
+                sourceUnitId = chapter.spec.sourceUnitId,
                 subjectId = chapter.subjectId,
                 branchId = chapter.branchId,
                 done = done
