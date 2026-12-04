@@ -224,7 +224,7 @@ fun JeeTrackerApp(viewModel: JeeTrackerViewModel) {
                                 border = BorderStroke(1.dp, Color.White.copy(alpha = 0.92f))
                             ) {
                                 Row(
-                                    modifier = Modifier.padding(horizontal = 13.dp, vertical = 6.dp),
+                                    modifier = Modifier.padding(horizontal = 15.dp, vertical = 8.dp),
                                     verticalAlignment = Alignment.CenterVertically
                                 ) {
                                     Box(
@@ -239,8 +239,8 @@ fun JeeTrackerApp(viewModel: JeeTrackerViewModel) {
                                         text = title.uppercase(),
                                         style = MaterialTheme.typography.titleMedium.copy(
                                             fontWeight = FontWeight.Bold,
-                                            fontSize = 17.sp,
-                                            letterSpacing = 1.25.sp
+                                            fontSize = 18.sp,
+                                            letterSpacing = 1.35.sp
                                         ),
                                         color = MaterialTheme.colorScheme.onSurface,
                                         maxLines = 1
@@ -389,8 +389,8 @@ fun JeeTrackerApp(viewModel: JeeTrackerViewModel) {
                                             text = label.uppercase(),
                                             style = MaterialTheme.typography.labelSmall.copy(
                                                 fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
-                                                letterSpacing = 0.65.sp,
-                                                fontSize = 10.sp
+                                                letterSpacing = 0.45.sp,
+                                                fontSize = 9.sp
                                             ),
                                             color = if (selected) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurfaceVariant,
                                             maxLines = 1
