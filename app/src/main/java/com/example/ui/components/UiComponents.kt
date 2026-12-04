@@ -386,7 +386,11 @@ fun ChapterHorizontalCard(
                         shape = RoundedCornerShape(8.dp)
                     ) {
                         Text(
-                            text = "U${chapter.spec.unitNumber.toString().padStart(2, '0')}",
+                            text = if (chapter.spec.partCount > 1) {
+                                "U${chapter.spec.unitNumber.toString().padStart(2, '0')}·${chapter.spec.partNumber}"
+                            } else {
+                                "U${chapter.spec.unitNumber.toString().padStart(2, '0')}"
+                            },
                             style = MaterialTheme.typography.labelSmall.copy(
                                 fontFamily = JetBrainsMonoFontFamily,
                                 fontWeight = FontWeight.Bold
@@ -541,7 +545,11 @@ fun ChapterVerticalRow(
                     shape = RoundedCornerShape(10.dp)
                 ) {
                     Text(
-                        text = chapter.spec.unitNumber.toString().padStart(2, '0'),
+                        text = if (chapter.spec.partCount > 1) {
+                            "${chapter.spec.unitNumber.toString().padStart(2, '0')}·${chapter.spec.partNumber}"
+                        } else {
+                            chapter.spec.unitNumber.toString().padStart(2, '0')
+                        },
                         style = MaterialTheme.typography.labelLarge.copy(
                             fontFamily = JetBrainsMonoFontFamily,
                             fontWeight = FontWeight.Bold
