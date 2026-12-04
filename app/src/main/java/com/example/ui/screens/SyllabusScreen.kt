@@ -489,7 +489,7 @@ private fun GlassProgressRing(
 ) {
     val animatedProgress by animateFloatAsState(
         targetValue = progress.coerceIn(0f, 1f),
-        animationSpec = spring(dampingRatio = 0.82f, stiffness = Spring.Stiffness.Low),
+        animationSpec = spring(dampingRatio = 0.82f, stiffness = Spring.StiffnessLow),
         label = "glass_ring_progress"
     )
     val label = "${(animatedProgress * 100f).toInt()}%"
