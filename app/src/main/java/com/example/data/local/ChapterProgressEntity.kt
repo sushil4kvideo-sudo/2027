@@ -1,5 +1,6 @@
 package com.example.data.local
 
+import androidx.room.ColumnInfo
 import androidx.room.Entity
 import androidx.room.PrimaryKey
 
@@ -12,5 +13,6 @@ data class ChapterProgressEntity(
     val practiceDone: Boolean = false,
     val revisionDone: Boolean = false,
     val completedAtMillis: Long? = null,
-    val updatedAtMillis: Long = System.currentTimeMillis()
+    val updatedAtMillis: Long = System.currentTimeMillis(),
+    @ColumnInfo(defaultValue = "0") val solvedPyqCount: Int = 0
 )

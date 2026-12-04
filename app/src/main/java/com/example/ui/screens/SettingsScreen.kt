@@ -324,7 +324,7 @@ fun SettingsScreen(
 
             // Exam Schedule & Reset Section
             item(key = "exam_section") {
-                SettingsGroupCard(title = "Exam Schedule & Data") {
+                SettingsGroupCard(title = "Exam Date & PYQ Data") {
                     Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
                         Surface(
                             onClick = { showDatePicker = true },
@@ -363,39 +363,6 @@ fun SettingsScreen(
                                     color = MaterialTheme.colorScheme.primary
                                 )
                             }
-                        }
-
-                        Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                            Row(
-                                modifier = Modifier.fillMaxWidth(),
-                                horizontalArrangement = Arrangement.SpaceBetween
-                            ) {
-                                Text(
-                                    text = "Final Revision Buffer",
-                                    style = MaterialTheme.typography.titleSmall
-                                )
-                                Text(
-                                    text = "${settings.bufferDays} days",
-                                    style = MaterialTheme.typography.labelLarge.copy(
-                                        fontFamily = JetBrainsMonoFontFamily
-                                    ),
-                                    color = MaterialTheme.colorScheme.primary
-                                )
-                            }
-                            Slider(
-                                value = settings.bufferDays.toFloat(),
-                                onValueChange = { onBufferDaysChange(it.roundToInt()) },
-                                valueRange = 0f..90f,
-                                modifier = Modifier.testTag("slider_buffer_days")
-                            )
-                            Text(
-                                text = "Target syllabus finish: ${
-                                    settings.examDate.minusDays(settings.bufferDays.toLong())
-                                        .format(SETTINGS_DATE_FMT)
-                                }",
-                                style = MaterialTheme.typography.bodySmall,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant
-                            )
                         }
 
                         Surface(
@@ -446,7 +413,7 @@ fun SettingsScreen(
                                 modifier = Modifier.size(18.dp)
                             )
                             Spacer(modifier = Modifier.size(8.dp))
-                            Text("Reset All Progress")
+                            Text("Reset PYQ Counts")
                         }
                     }
                 }
@@ -491,9 +458,9 @@ fun SettingsScreen(
     if (showResetDialog) {
         AlertDialog(
             onDismissRequest = { showResetDialog = false },
-            title = { Text("Reset all progress?") },
+            title = { Text("Reset all PYQ counts?") },
             text = {
-                Text("This clears all Theory, Practice, and Revision checkmarks across Physics, Chemistry, and Maths. Your theme and exam settings will be kept.")
+                Text("This clears saved PYQ counts for Physics, Chemistry, and Maths. Your theme and exam date settings will be kept.")
             },
             confirmButton = {
                 TextButton(

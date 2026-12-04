@@ -43,7 +43,8 @@ class JeeTrackerRepository(
                                 practiceDone = entity?.practiceDone ?: false,
                                 revisionDone = entity?.revisionDone ?: false,
                                 completedAtMillis = entity?.completedAtMillis,
-                                updatedAtMillis = entity?.updatedAtMillis ?: 0L
+                                updatedAtMillis = entity?.updatedAtMillis ?: 0L,
+                                solvedPyqCount = entity?.solvedPyqCount ?: 0
                             )
                         )
                     }
@@ -113,6 +114,24 @@ class JeeTrackerRepository(
                 revisionDone = revision,
                 completedAtMillis = completedAt,
                 updatedAtMillis = now
+            )
+        )
+    }
+
+    suspend fun setSolvedPyqCount(chapter: ChapterWithProgress, count: Int) {
+        val current = progressDao.getProgressById(chapter.spec.id)
+            ?: chapter.spec.sourceUnitId.takeIf { it != chapter.spec.id }?.let { progressDao.getProgressById(it) }
+        progressDao.upsertProgress(
+            ChapterProgressEntity(
+                chapterId = chapter.spec.id,
+                subjectId = chapter.subjectId,
+                branchId = chapter.branchId,
+                theoryDone = current?.theoryDone ?: false,
+                practiceDone = current?.practiceDone ?: false,
+                revisionDone = current?.revisionDone ?: false,
+                completedAtMillis = current?.completedAtMillis,
+                updatedAtMillis = System.currentTimeMillis(),
+                solvedPyqCount = count.coerceIn(0, 1000)
             )
         )
     }

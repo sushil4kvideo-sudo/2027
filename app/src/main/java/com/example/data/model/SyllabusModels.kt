@@ -60,7 +60,8 @@ data class ChapterWithProgress(
     val practiceDone: Boolean,
     val revisionDone: Boolean,
     val completedAtMillis: Long?,
-    val updatedAtMillis: Long
+    val updatedAtMillis: Long,
+    val solvedPyqCount: Int = 0
 ) {
     val isComplete: Boolean
         get() = theoryDone && practiceDone && revisionDone
@@ -84,7 +85,8 @@ data class SubjectProgressSummary(
     val practiceDoneCount: Int,
     val revisionDoneCount: Int,
     val importantTotalCount: Int = 0,
-    val importantCompletedCount: Int = 0
+    val importantCompletedCount: Int = 0,
+    val totalPyqsSolved: Int = 0
 ) {
     val progressFraction: Float
         get() = if (totalChapters == 0) 0f else completedChapters.toFloat() / totalChapters.toFloat()

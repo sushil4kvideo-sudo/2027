@@ -81,6 +81,25 @@ class JeeTrackerViewModel(
         initialValue = emptyList()
     )
 
+    /** Smart local ranking based on chapter importance and logged PYQ practice. */
+    val recommendedChapter: StateFlow<ChapterWithProgress?> = chapters.map { allChapters ->
+        allChapters.maxByOrNull { chapter ->
+            val importanceBonus = when (chapter.spec.importanceTier) {
+                com.example.data.model.ImportanceTier.HIGH_WEIGHTAGE -> 90
+                com.example.data.model.ImportanceTier.ONE_SHOT -> 65
+                com.example.data.model.ImportanceTier.KEY_CHAPTER -> 45
+                null -> if (chapter.isImportant) 25 else 0
+            }
+            val solvedPenalty = (chapter.solvedPyqCount / 4).coerceAtMost(120)
+            val untouchedBonus = if (chapter.solvedPyqCount == 0) 55 else 0
+            importanceBonus + untouchedBonus - solvedPenalty
+        }
+    }.stateIn(
+        scope = viewModelScope,
+        started = SharingStarted.WhileSubscribed(5000),
+        initialValue = null
+    )
+
     val subjectSummaries: StateFlow<List<SubjectProgressSummary>> = chapters.map { allChapters ->
         val subjectOrder = listOf("physics", "chemistry", "maths")
         subjectOrder.mapNotNull { subId ->
@@ -95,7 +114,8 @@ class JeeTrackerViewModel(
                 practiceDoneCount = group.count { it.practiceDone },
                 revisionDoneCount = group.count { it.revisionDone },
                 importantTotalCount = group.count { it.isImportant },
-                importantCompletedCount = group.count { it.isImportant && it.isComplete }
+                importantCompletedCount = group.count { it.isImportant && it.isComplete },
+                totalPyqsSolved = group.sumOf { it.solvedPyqCount }
             )
         }
     }.stateIn(
@@ -114,7 +134,8 @@ class JeeTrackerViewModel(
             practiceDoneCount = allChapters.count { it.practiceDone },
             revisionDoneCount = allChapters.count { it.revisionDone },
             importantTotalCount = allChapters.count { it.isImportant },
-            importantCompletedCount = allChapters.count { it.isImportant && it.isComplete }
+            importantCompletedCount = allChapters.count { it.isImportant && it.isComplete },
+            totalPyqsSolved = allChapters.sumOf { it.solvedPyqCount }
         )
     }.stateIn(
         scope = viewModelScope,
@@ -250,6 +271,12 @@ class JeeTrackerViewModel(
                 branchId = chapter.branchId,
                 done = done
             )
+        }
+    }
+
+    fun setSolvedPyqCount(chapter: ChapterWithProgress, count: Int) {
+        viewModelScope.launch {
+            repository.setSolvedPyqCount(chapter, count)
         }
     }
 

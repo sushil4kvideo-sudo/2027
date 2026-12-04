@@ -52,6 +52,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.data.model.AccentPreset
 import com.example.data.model.CardDensity
+import com.example.data.model.ChapterWithProgress
 import com.example.data.model.SubjectProgressSummary
 import com.example.ui.components.StaggeredEntrance
 import com.example.ui.components.physicalDepth
@@ -72,6 +73,8 @@ private val GlassShell = Color(0xFFE8EFFA)
 fun SyllabusScreen(
     overallSummary: SubjectProgressSummary,
     subjectSummaries: List<SubjectProgressSummary>,
+    smartTarget: ChapterWithProgress?,
+    onSmartTargetClick: (ChapterWithProgress) -> Unit,
     syllabusYear: Int,
     accentPreset: AccentPreset,
     sharedTransitionScope: SharedTransitionScope,
@@ -100,8 +103,20 @@ fun SyllabusScreen(
                 StaggeredEntrance(index = 0) {
                     OverallHeroCard(
                         overallSummary = overallSummary,
+                        subjectSummaries = subjectSummaries,
                         syllabusYear = syllabusYear
                     )
+                }
+            }
+
+            if (smartTarget != null) {
+                item(key = "smart_target") {
+                    StaggeredEntrance(index = 1) {
+                        SmartTargetCard(
+                            chapter = smartTarget,
+                            onClick = { onSmartTargetClick(smartTarget) }
+                        )
+                    }
                 }
             }
 
@@ -162,137 +177,42 @@ fun SyllabusScreen(
 @Composable
 private fun OverallHeroCard(
     overallSummary: SubjectProgressSummary,
+    subjectSummaries: List<SubjectProgressSummary>,
     syllabusYear: Int
 ) {
-    val appearance = LocalAppAppearance.current
-    val animatedProgress by animateFloatAsState(
-        targetValue = overallSummary.progressFraction,
-        animationSpec = spring(dampingRatio = 0.82f, stiffness = Spring.StiffnessLow),
-        label = "overall_progress"
-    )
     val outerShape = RoundedCornerShape(28.dp)
     val innerShape = RoundedCornerShape(23.dp)
-
-    Surface(
-        modifier = Modifier
-            .fillMaxWidth()
-            .physicalDepth(outerShape, depth = 5.dp),
-        shape = outerShape,
-        color = GlassShell.copy(alpha = 0.82f),
-        border = BorderStroke(1.2.dp, Color.White.copy(alpha = 0.98f)),
-        tonalElevation = 0.dp,
-        shadowElevation = 0.dp
-    ) {
-        Surface(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(6.dp)
-                .physicalDepth(innerShape, depth = 3.dp),
-            shape = innerShape,
-            color = GlassFace,
-            border = BorderStroke(1.1.dp, Color.White.copy(alpha = 0.98f)),
-            tonalElevation = 0.dp,
-            shadowElevation = 0.dp
-        ) {
-            Column(
-                modifier = Modifier
-                    .background(
-                        Brush.linearGradient(
-                            colors = listOf(
-                                Color(0xFFF1F6FD),
-                                Color(0xFFE4EBF5),
-                                Color(0xFFD5DFED)
-                            )
-                        )
-                    )
-                    .padding(horizontal = 15.dp, vertical = if (appearance.cardDensity == CardDensity.COMPACT) 9.dp else 11.dp),
-                verticalArrangement = Arrangement.spacedBy(8.dp)
-            ) {
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Column(
-                        modifier = Modifier.weight(1f),
-                        verticalArrangement = Arrangement.spacedBy(7.dp)
-                    ) {
-                        Text(
-                            text = "NTA JEE MAIN $syllabusYear",
-                            style = MaterialTheme.typography.labelMedium.copy(
-                                fontWeight = FontWeight.Bold,
-                                fontSize = 12.sp,
-                                letterSpacing = 0.75.sp
-                            ),
-                            color = GlassMuted,
-                            maxLines = 1,
-                            softWrap = false
-                        )
-                        Text(
-                            text = buildAnnotatedString {
-                                withStyle(SpanStyle(color = GlassBlue, fontWeight = FontWeight.ExtraBold)) {
-                                    append("${overallSummary.completedChapters}/${overallSummary.totalChapters}")
-                                }
-                                withStyle(SpanStyle(color = GlassMuted, fontWeight = FontWeight.Bold)) {
-                                    append(" CHAPTERS")
-                                }
-                            },
-                            style = MaterialTheme.typography.headlineSmall.copy(
-                                fontWeight = FontWeight.ExtraBold,
-                                fontSize = 19.sp,
-                                lineHeight = 23.sp,
-                                letterSpacing = 0.45.sp
-                            ),
-                            color = GlassInk,
-                            maxLines = 1,
-                            softWrap = false
-                        )
-                        Text(
-                            text = "COMPLETE",
-                            style = MaterialTheme.typography.headlineSmall.copy(
-                                fontWeight = FontWeight.ExtraBold,
-                                fontSize = 19.sp,
-                                lineHeight = 23.sp,
-                                letterSpacing = 0.75.sp
-                            ),
-                            color = GlassMuted,
-                            maxLines = 1
-                        )
+    Surface(modifier = Modifier.fillMaxWidth().physicalDepth(outerShape, depth = 5.dp), shape = outerShape, color = GlassShell.copy(alpha = 0.82f), border = BorderStroke(1.2.dp, Color.White.copy(alpha = 0.98f)), tonalElevation = 0.dp, shadowElevation = 0.dp) {
+        Surface(modifier = Modifier.fillMaxWidth().padding(6.dp).physicalDepth(innerShape, depth = 3.dp), shape = innerShape, color = GlassFace, border = BorderStroke(1.1.dp, Color.White.copy(alpha = 0.98f)), tonalElevation = 0.dp, shadowElevation = 0.dp) {
+            Column(modifier = Modifier.background(Brush.linearGradient(listOf(Color(0xFFF1F6FD), Color(0xFFE4EBF5), Color(0xFFD5DFED)))).padding(horizontal = 16.dp, vertical = 15.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                Text(text = "NTA JEE MAIN $syllabusYear", style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold, letterSpacing = 0.8.sp), color = GlassMuted)
+                Row(verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(9.dp)) {
+                    Text(text = overallSummary.totalPyqsSolved.toString(), style = MaterialTheme.typography.headlineLarge.copy(fontWeight = FontWeight.ExtraBold, fontSize = 38.sp, letterSpacing = (-1.2).sp), color = GlassBlue)
+                    Column(modifier = Modifier.padding(bottom = 5.dp)) {
+                        Text("PYQs SOLVED", style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.ExtraBold, letterSpacing = 0.8.sp), color = GlassInk)
+                        Text("${overallSummary.totalChapters} chapters across 3 subjects", style = MaterialTheme.typography.bodySmall, color = GlassMuted)
                     }
-
-                    Spacer(modifier = Modifier.width(8.dp))
-                    GlassProgressRing(
-                        progress = overallSummary.progressFraction,
-                        size = 68.dp
-                    )
                 }
-
-                GlassProgressTrack(progress = animatedProgress)
-
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(10.dp)
-                ) {
-                    HeroStatChip(
-                        label = "THEORY",
-                        value = "${overallSummary.theoryDoneCount}/${overallSummary.totalChapters}",
-                        color = StageTheoryColor,
-                        modifier = Modifier.weight(1f)
-                    )
-                    HeroStatChip(
-                        label = "PRACTICE",
-                        value = "${overallSummary.practiceDoneCount}/${overallSummary.totalChapters}",
-                        color = StagePracticeColor,
-                        modifier = Modifier.weight(1f)
-                    )
-                    HeroStatChip(
-                        label = "REVISION",
-                        value = "${overallSummary.revisionDoneCount}/${overallSummary.totalChapters}",
-                        color = StageRevisionColor,
-                        modifier = Modifier.weight(1f)
-                    )
+                Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    subjectSummaries.forEach { summary ->
+                        HeroStatChip(label = summary.subjectName.uppercase(), value = summary.totalPyqsSolved.toString(), color = when (summary.subjectId) { "physics" -> Color(0xFF2563EB); "chemistry" -> Color(0xFF059669); else -> Color(0xFF7C3AED) }, modifier = Modifier.weight(1f))
+                    }
                 }
             }
+        }
+    }
+}
+
+@Composable
+private fun SmartTargetCard(chapter: ChapterWithProgress, onClick: () -> Unit) {
+    val shape = RoundedCornerShape(24.dp)
+    Card(onClick = onClick, modifier = Modifier.fillMaxWidth().physicalDepth(shape, depth = 4.dp).testTag("smart_next_target"), shape = shape, colors = CardDefaults.cardColors(containerColor = Color(0xFFE8F0FF)), border = BorderStroke(1.dp, Color.White.copy(alpha = 0.95f))) {
+        Column(modifier = Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(7.dp)) {
+            Text("✦ SMART NEXT TARGET", style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.ExtraBold, letterSpacing = 1.sp), color = GlassBlue)
+            Text(chapter.spec.name, style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.ExtraBold), color = GlassInk)
+            Text("${chapter.subjectName}  •  Unit ${chapter.spec.unitNumber}", style = MaterialTheme.typography.labelMedium, color = GlassMuted)
+            Text(text = if (chapter.solvedPyqCount == 0) "Not started yet. Start solving this chapter's PYQs." else "Only ${chapter.solvedPyqCount} PYQs tracked here. Build more practice next.", style = MaterialTheme.typography.bodyMedium, color = GlassInk)
+            Text(text = if (chapter.isImportant) "HIGH-PRIORITY CHAPTER  •  TAP TO OPEN" else "RECOMMENDED FROM YOUR PYQ TRACKING  •  TAP TO OPEN", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold, letterSpacing = 0.45.sp), color = GlassBlue)
         }
     }
 }
@@ -353,110 +273,21 @@ private fun SubjectLargeCard(
     onClick: () -> Unit
 ) {
     val interactionSource = remember { MutableInteractionSource() }
-    val animatedProgress by animateFloatAsState(
-        targetValue = summary.progressFraction,
-        animationSpec = spring(dampingRatio = 0.82f, stiffness = Spring.StiffnessLow),
-        label = "subject_bar_${summary.subjectId}"
-    )
     val outerShape = RoundedCornerShape(28.dp)
     val innerShape = RoundedCornerShape(23.dp)
-
+    val accent = when (summary.subjectId) { "physics" -> Color(0xFF2563EB); "chemistry" -> Color(0xFF059669); else -> Color(0xFF7C3AED) }
     with(sharedTransitionScope) {
-        Card(
-            onClick = onClick,
-            interactionSource = interactionSource,
-            modifier = Modifier
-                .sharedBounds(
-                    sharedContentState = rememberSharedContentState(key = "subject_card_${summary.subjectId}"),
-                    animatedVisibilityScope = animatedVisibilityScope,
-                    resizeMode = SharedTransitionScope.ResizeMode.ScaleToBounds()
-                )
-                .pressScale(interactionSource)
-                .fillMaxWidth()
-                .physicalDepth(outerShape, depth = 5.dp)
-                .testTag("subject_card_${summary.subjectId}"),
-            shape = outerShape,
-            colors = CardDefaults.cardColors(
-                containerColor = GlassShell.copy(alpha = 0.82f)
-            ),
-            border = BorderStroke(1.2.dp, Color.White.copy(alpha = 0.99f)),
-            elevation = CardDefaults.cardElevation(defaultElevation = 0.dp)
-        ) {
-            Surface(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(6.dp)
-                    .physicalDepth(innerShape, depth = 3.dp),
-                shape = innerShape,
-                color = GlassFace,
-                border = BorderStroke(1.1.dp, Color.White.copy(alpha = 0.99f)),
-                tonalElevation = 0.dp,
-                shadowElevation = 0.dp
-            ) {
-                Column(
-                    modifier = Modifier
-                        .background(
-                            Brush.linearGradient(
-                                colors = listOf(
-                                    Color(0xFFF1F6FD),
-                                    Color(0xFFE4EBF5),
-                                    Color(0xFFD5DFED)
-                                )
-                            )
-                        )
-                        .padding(horizontal = 15.dp, vertical = 9.dp),
-                    verticalArrangement = Arrangement.spacedBy(8.dp)
-                ) {
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.SpaceBetween,
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        Column(
-                            modifier = Modifier.weight(1f),
-                            verticalArrangement = Arrangement.spacedBy(4.dp)
-                        ) {
-                            Text(
-                                text = summary.subjectName.uppercase(),
-                                style = MaterialTheme.typography.titleLarge.copy(
-                                    fontWeight = FontWeight.ExtraBold,
-                                    fontSize = 18.sp,
-                                    letterSpacing = 1.35.sp
-                                ),
-                                color = GlassInk,
-                                maxLines = 1
-                            )
-                            Text(
-                                text = "${summary.completedChapters} OF ${summary.totalChapters} CHAPTERS COMPLETE",
-                                style = MaterialTheme.typography.bodyMedium.copy(
-                                    fontWeight = FontWeight.SemiBold,
-                                    fontSize = 10.sp,
-                                    letterSpacing = 0.35.sp
-                                ),
-                                color = GlassMuted,
-                                maxLines = 1
-                            )
-                            Spacer(modifier = Modifier.height(3.dp))
-                            Text(
-                                text = "THEORY ${summary.theoryDoneCount}/${summary.totalChapters}  •  PRACTICE ${summary.practiceDoneCount}/${summary.totalChapters}  •  REV ${summary.revisionDoneCount}/${summary.totalChapters}",
-                                style = MaterialTheme.typography.labelMedium.copy(
-                                    fontWeight = FontWeight.Bold,
-                                    fontSize = 9.2.sp,
-                                    letterSpacing = (-0.15).sp
-                                ),
-                                color = Color(0xFF0891B2),
-                                maxLines = 1
-                            )
-                        }
-
-                        Spacer(modifier = Modifier.width(10.dp))
-                        GlassProgressRing(
-                            progress = summary.progressFraction,
-                            size = 60.dp
-                        )
+        Card(onClick = onClick, interactionSource = interactionSource, modifier = Modifier.sharedBounds(sharedContentState = rememberSharedContentState(key = "subject_card_${summary.subjectId}"), animatedVisibilityScope = animatedVisibilityScope, resizeMode = SharedTransitionScope.ResizeMode.ScaleToBounds()).pressScale(interactionSource).fillMaxWidth().physicalDepth(outerShape, depth = 5.dp).testTag("subject_card_${summary.subjectId}"), shape = outerShape, colors = CardDefaults.cardColors(containerColor = GlassShell.copy(alpha = 0.82f)), border = BorderStroke(1.2.dp, Color.White.copy(alpha = 0.99f)), elevation = CardDefaults.cardElevation(defaultElevation = 0.dp)) {
+            Surface(modifier = Modifier.fillMaxWidth().padding(6.dp).physicalDepth(innerShape, depth = 3.dp), shape = innerShape, color = GlassFace, border = BorderStroke(1.1.dp, Color.White.copy(alpha = 0.99f)), tonalElevation = 0.dp, shadowElevation = 0.dp) {
+                Row(modifier = Modifier.background(Brush.linearGradient(listOf(Color(0xFFF1F6FD), Color(0xFFE4EBF5), Color(0xFFD5DFED)))).fillMaxWidth().padding(horizontal = 17.dp, vertical = 17.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceBetween) {
+                    Column(verticalArrangement = Arrangement.spacedBy(5.dp)) {
+                        Text(summary.subjectName.uppercase(), style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.ExtraBold, letterSpacing = 1.25.sp), color = GlassInk)
+                        Text("${summary.totalChapters} CHAPTERS  •  TAP TO TRACK", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold, letterSpacing = 0.4.sp), color = GlassMuted)
                     }
-
-                    GlassProgressTrack(progress = animatedProgress)
+                    Column(horizontalAlignment = Alignment.End, verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                        Text(summary.totalPyqsSolved.toString(), style = MaterialTheme.typography.headlineMedium.copy(fontWeight = FontWeight.ExtraBold, fontSize = 27.sp), color = accent)
+                        Text("PYQs SOLVED", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold, letterSpacing = 0.6.sp), color = GlassMuted)
+                    }
                 }
             }
         }

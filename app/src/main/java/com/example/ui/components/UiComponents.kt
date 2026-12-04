@@ -325,18 +325,14 @@ fun ChapterHorizontalCard(
     val interactionSource = remember { MutableInteractionSource() }
 
     val containerColor by animateColorAsState(
-        targetValue = when {
-            chapter.isComplete -> MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.42f)
-            chapter.isImportant -> MaterialTheme.colorScheme.surfaceContainerLow
-            else -> MaterialTheme.colorScheme.surfaceContainerLow
-        },
+        targetValue = if (chapter.solvedPyqCount > 0) MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.24f) else MaterialTheme.colorScheme.surfaceContainerLow,
         animationSpec = tween(250),
         label = "chapter_card_bg"
     )
     val borderColor by animateColorAsState(
         targetValue = when {
-            chapter.isComplete -> subjectAccent.copy(alpha = 0.6f)
             chapter.isImportant -> PriorityAmber.copy(alpha = 0.55f)
+            chapter.solvedPyqCount > 0 -> subjectAccent.copy(alpha = 0.45f)
             else -> MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f)
         },
         animationSpec = tween(250),
@@ -364,7 +360,7 @@ fun ChapterHorizontalCard(
             .testTag("chapter_card_${chapter.spec.id}"),
         shape = RoundedCornerShape(appearance.cardCornerRadius),
         colors = CardDefaults.cardColors(containerColor = containerColor),
-        border = BorderStroke(if (chapter.isComplete || chapter.isImportant) 1.4.dp else 1.dp, borderColor)
+        border = BorderStroke(if (chapter.solvedPyqCount > 0 || chapter.isImportant) 1.4.dp else 1.dp, borderColor)
     ) {
         Column(
             modifier = Modifier
@@ -408,22 +404,11 @@ fun ChapterHorizontalCard(
                     }
                 }
 
-                if (chapter.isComplete) {
-                    Icon(
-                        imageVector = Icons.Rounded.CheckCircle,
-                        contentDescription = "Chapter complete",
-                        tint = subjectAccent,
-                        modifier = Modifier.size(20.dp)
-                    )
-                } else {
-                    Text(
-                        text = "${chapter.stagesCompletedCount}/3",
-                        style = MaterialTheme.typography.labelMedium.copy(
-                            fontFamily = JetBrainsMonoFontFamily
-                        ),
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
-                    )
-                }
+                Text(
+                    text = "${chapter.solvedPyqCount} PYQs",
+                    style = MaterialTheme.typography.labelMedium.copy(fontFamily = JetBrainsMonoFontFamily, fontWeight = FontWeight.Bold),
+                    color = subjectAccent
+                )
             }
 
             Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
@@ -442,29 +427,11 @@ fun ChapterHorizontalCard(
                 )
             }
 
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(6.dp)
-            ) {
-                StagePillIndicator(
-                    label = "Theory",
-                    done = chapter.theoryDone,
-                    activeColor = StageTheoryColor,
-                    compact = true
-                )
-                StagePillIndicator(
-                    label = "Practice",
-                    done = chapter.practiceDone,
-                    activeColor = StagePracticeColor,
-                    compact = true
-                )
-                StagePillIndicator(
-                    label = "Rev",
-                    done = chapter.revisionDone,
-                    activeColor = StageRevisionColor,
-                    compact = true
-                )
-            }
+            Text(
+                text = "${chapter.solvedPyqCount} PYQs solved",
+                style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
+                color = subjectAccent
+            )
         }
     }
 }
@@ -485,18 +452,14 @@ fun ChapterVerticalRow(
     val interactionSource = remember { MutableInteractionSource() }
 
     val containerColor by animateColorAsState(
-        targetValue = if (chapter.isComplete) {
-            MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.36f)
-        } else {
-            MaterialTheme.colorScheme.surfaceContainerLow
-        },
+        targetValue = if (chapter.solvedPyqCount > 0) MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.24f) else MaterialTheme.colorScheme.surfaceContainerLow,
         animationSpec = tween(250),
         label = "chapter_row_bg"
     )
     val borderColor by animateColorAsState(
         targetValue = when {
-            chapter.isComplete -> subjectAccent.copy(alpha = 0.6f)
             chapter.isImportant -> PriorityAmber.copy(alpha = 0.55f)
+            chapter.solvedPyqCount > 0 -> subjectAccent.copy(alpha = 0.45f)
             else -> MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f)
         },
         animationSpec = tween(250),
@@ -599,38 +562,18 @@ fun ChapterVerticalRow(
                     }
                 }
 
-                if (chapter.isComplete) {
-                    Icon(
-                        imageVector = Icons.Rounded.CheckCircle,
-                        contentDescription = "Complete",
-                        tint = subjectAccent,
-                        modifier = Modifier.size(22.dp)
-                    )
-                }
+                Text(
+                    text = "${chapter.solvedPyqCount} PYQs",
+                    style = MaterialTheme.typography.labelMedium.copy(fontFamily = JetBrainsMonoFontFamily, fontWeight = FontWeight.Bold),
+                    color = subjectAccent
+                )
             }
 
-            Row(
-                horizontalArrangement = Arrangement.spacedBy(8.dp)
-            ) {
-                StagePillIndicator(
-                    label = "Theory",
-                    done = chapter.theoryDone,
-                    activeColor = StageTheoryColor,
-                    compact = isCompact
-                )
-                StagePillIndicator(
-                    label = "Practice",
-                    done = chapter.practiceDone,
-                    activeColor = StagePracticeColor,
-                    compact = isCompact
-                )
-                StagePillIndicator(
-                    label = "Revision",
-                    done = chapter.revisionDone,
-                    activeColor = StageRevisionColor,
-                    compact = isCompact
-                )
-            }
+            Text(
+                text = "${chapter.solvedPyqCount} PYQs solved • Tap to update",
+                style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.SemiBold),
+                color = subjectAccent
+            )
         }
     }
 }

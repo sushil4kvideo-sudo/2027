@@ -37,6 +37,9 @@ import androidx.compose.material.icons.rounded.Star
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.FilterChipDefaults
+import androidx.compose.material3.Button
+import androidx.compose.material3.Slider
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
@@ -47,6 +50,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
@@ -58,9 +62,9 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.window.Dialog
 import com.example.data.model.ChapterLayout
 import com.example.data.model.ChapterWithProgress
-import com.example.data.model.StudyStage
 import com.example.ui.components.AnimatedCounterText
 import com.example.ui.components.physicalDepth
 import com.example.ui.components.AnimatedProgressRing
@@ -74,6 +78,7 @@ import com.example.ui.theme.LocalAppAppearance
 import com.example.ui.theme.PriorityAmber
 import kotlinx.coroutines.launch
 import kotlin.math.absoluteValue
+import kotlin.math.roundToInt
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalSharedTransitionApi::class)
 @Composable
@@ -82,7 +87,8 @@ fun SubjectDetailScreen(
     allChapters: List<ChapterWithProgress>,
     sharedTransitionScope: SharedTransitionScope,
     animatedVisibilityScope: AnimatedVisibilityScope,
-    onToggleStage: (ChapterWithProgress, StudyStage) -> Unit,
+    onSavePyqCount: (ChapterWithProgress, Int) -> Unit,
+    initialChapterId: String? = null,
     modifier: Modifier = Modifier
 ) {
     val subjectChapters = remember(allChapters, subjectId) {
@@ -90,7 +96,7 @@ fun SubjectDetailScreen(
     }
     val visual = subjectVisualFor(subjectId)
     val appearance = LocalAppAppearance.current
-    var selectedChapterId by remember { mutableStateOf<String?>(null) }
+    var selectedChapterId by remember(subjectId, initialChapterId) { mutableStateOf(initialChapterId) }
     var importantOnly by remember { mutableStateOf(false) }
 
     val selectedChapter = remember(subjectChapters, selectedChapterId) {
@@ -109,10 +115,9 @@ fun SubjectDetailScreen(
         }
     }
 
-    val completedCount = subjectChapters.count { it.isComplete }
     val totalCount = subjectChapters.size
     val importantCount = subjectChapters.count { it.isImportant }
-    val subjectFraction = if (totalCount == 0) 0f else completedCount.toFloat() / totalCount.toFloat()
+    val totalPyqsSolved = subjectChapters.sumOf { it.solvedPyqCount }
 
     Box(modifier = modifier.fillMaxSize()) {
         Box(
@@ -128,12 +133,8 @@ fun SubjectDetailScreen(
                     subjectId = subjectId,
                     subjectName = subjectChapters.firstOrNull()?.subjectName
                         ?: subjectId.replaceFirstChar { it.uppercase() },
-                    completedCount = completedCount,
+                    totalPyqsSolved = totalPyqsSolved,
                     totalCount = totalCount,
-                    theoryCount = subjectChapters.count { it.theoryDone },
-                    practiceCount = subjectChapters.count { it.practiceDone },
-                    revisionCount = subjectChapters.count { it.revisionDone },
-                    fraction = subjectFraction,
                     accentColor = visual.accent,
                     sharedTransitionScope = sharedTransitionScope,
                     animatedVisibilityScope = animatedVisibilityScope
@@ -183,7 +184,6 @@ fun SubjectDetailScreen(
                     ) {
                         branches.forEachIndexed { index, (branchId, branchName) ->
                             val branchList = displayedChapters.filter { it.branchId == branchId }
-                            val branchDone = branchList.count { it.isComplete }
                             Tab(
                                 selected = pagerState.currentPage == index,
                                 onClick = {
@@ -192,7 +192,7 @@ fun SubjectDetailScreen(
                                 modifier = Modifier.testTag("chemistry_tab_$branchId"),
                                 text = {
                                     Text(
-                                        text = "$branchName ($branchDone/${branchList.size})",
+                                        text = "$branchName • ${branchList.sumOf { it.solvedPyqCount }} PYQs",
                                         maxLines = 1
                                     )
                                 }
@@ -240,38 +240,15 @@ fun SubjectDetailScreen(
             }
         }
 
-        // Clean spring-animated card open inspector overlay
-        AnimatedVisibility(
-            visible = selectedChapter != null,
-            enter = fadeIn(tween(220, easing = MotionTokens.EmphasizedDecelerate)) +
-                scaleIn(
-                    initialScale = 0.88f,
-                    animationSpec = tween(300, easing = MotionTokens.EmphasizedDecelerate)
-                ) +
-                slideInVertically(
-                    animationSpec = tween(300, easing = MotionTokens.EmphasizedDecelerate),
-                    initialOffsetY = { it / 8 }
-                ),
-            exit = fadeOut(tween(180, easing = MotionTokens.EmphasizedAccelerate)) +
-                scaleOut(
-                    targetScale = 0.90f,
-                    animationSpec = tween(180, easing = MotionTokens.EmphasizedAccelerate)
-                ) +
-                slideOutVertically(
-                    animationSpec = tween(180, easing = MotionTokens.EmphasizedAccelerate),
-                    targetOffsetY = { it / 10 }
-                )
-        ) {
-            if (selectedChapter != null) {
-                ChapterInspectorOverlay(
-                    chapter = selectedChapter,
-                    sharedKey = null,
-                    sharedTransitionScope = null,
-                    animatedVisibilityScope = null,
-                    onToggleStage = { stage -> onToggleStage(selectedChapter, stage) },
-                    onDismiss = { selectedChapterId = null }
-                )
-            }
+        if (selectedChapter != null) {
+            PyqProgressDialog(
+                chapter = selectedChapter,
+                onDismiss = { selectedChapterId = null },
+                onSave = { count ->
+                    onSavePyqCount(selectedChapter, count)
+                    selectedChapterId = null
+                }
+            )
         }
     }
 }
@@ -281,84 +258,56 @@ fun SubjectDetailScreen(
 private fun SubjectDetailHeader(
     subjectId: String,
     subjectName: String,
-    completedCount: Int,
+    totalPyqsSolved: Int,
     totalCount: Int,
-    theoryCount: Int,
-    practiceCount: Int,
-    revisionCount: Int,
-    fraction: Float,
     accentColor: androidx.compose.ui.graphics.Color,
     sharedTransitionScope: SharedTransitionScope,
     animatedVisibilityScope: AnimatedVisibilityScope
 ) {
     val appearance = LocalAppAppearance.current
-    val animatedProgress by animateFloatAsState(
-        targetValue = fraction,
-        animationSpec = spring(dampingRatio = 0.8f, stiffness = Spring.StiffnessLow),
-        label = "detail_header_progress"
-    )
-
     with(sharedTransitionScope) {
         Surface(
-            modifier = Modifier
-                .sharedBounds(
-                    sharedContentState = rememberSharedContentState(key = "subject_card_$subjectId"),
-                    animatedVisibilityScope = animatedVisibilityScope,
-                    resizeMode = SharedTransitionScope.ResizeMode.ScaleToBounds()
-                )
-                .fillMaxWidth()
-                .padding(horizontal = 16.dp, vertical = 8.dp)
-                .physicalDepth(RoundedCornerShape(appearance.cardCornerRadius)),
+            modifier = Modifier.sharedBounds(
+                sharedContentState = rememberSharedContentState(key = "subject_card_$subjectId"),
+                animatedVisibilityScope = animatedVisibilityScope,
+                resizeMode = SharedTransitionScope.ResizeMode.ScaleToBounds()
+            ).fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp).physicalDepth(RoundedCornerShape(appearance.cardCornerRadius)),
             shape = RoundedCornerShape(appearance.cardCornerRadius),
             color = MaterialTheme.colorScheme.surfaceContainerLow
         ) {
-            Column(
-                modifier = Modifier.padding(appearance.cardPadding),
-                verticalArrangement = Arrangement.spacedBy(12.dp)
-            ) {
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Column(modifier = Modifier.weight(1f)) {
-                        Text(
-                            text = "$subjectName Progress",
-                            style = MaterialTheme.typography.titleLarge,
-                            color = MaterialTheme.colorScheme.onSurface
-                        )
-                        AnimatedCounterText(
-                            text = "$completedCount of $totalCount chapters complete",
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
-                        )
-                        Spacer(modifier = Modifier.height(6.dp))
-                        Text(
-                            text = "Theory $theoryCount/$totalCount  •  Practice $practiceCount/$totalCount  •  Rev $revisionCount/$totalCount",
-                            style = MaterialTheme.typography.labelMedium.copy(
-                                fontFamily = JetBrainsMonoFontFamily
-                            ),
-                            color = accentColor
-                        )
-                    }
-
-                    AnimatedProgressRing(
-                        progress = fraction,
-                        accentColor = accentColor,
-                        size = 62.dp
-                    )
+            Row(modifier = Modifier.fillMaxWidth().padding(appearance.cardPadding), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
+                Column(verticalArrangement = Arrangement.spacedBy(5.dp)) {
+                    Text("$subjectName PYQs", style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.onSurface)
+                    Text("$totalCount chapters", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
+                Column(horizontalAlignment = Alignment.End, verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                    Text(totalPyqsSolved.toString(), style = MaterialTheme.typography.headlineMedium.copy(fontWeight = FontWeight.ExtraBold), color = accentColor)
+                    Text("PYQs SOLVED", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold, letterSpacing = 0.7.sp), color = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
+            }
+        }
+    }
+}
 
-                LinearProgressIndicator(
-                    progress = { animatedProgress },
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .height(6.dp)
-                        .clip(RoundedCornerShape(3.dp)),
-                    color = accentColor,
-                    trackColor = MaterialTheme.colorScheme.surfaceVariant,
-                    strokeCap = StrokeCap.Round
-                )
+@Composable
+private fun PyqProgressDialog(chapter: ChapterWithProgress, onDismiss: () -> Unit, onSave: (Int) -> Unit) {
+    var draftCount by remember(chapter.spec.id, chapter.solvedPyqCount) { mutableIntStateOf(chapter.solvedPyqCount) }
+    Dialog(onDismissRequest = onDismiss) {
+        Surface(modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape(26.dp), color = MaterialTheme.colorScheme.surfaceContainerLow) {
+            Column(modifier = Modifier.fillMaxWidth().padding(22.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                Text("PYQs SOLVED", style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.ExtraBold, letterSpacing = 1.sp), color = MaterialTheme.colorScheme.primary)
+                Text(chapter.spec.name, style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold), color = MaterialTheme.colorScheme.onSurface)
+                Text("Set how many questions you have solved in this chapter.", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text(draftCount.toString(), style = MaterialTheme.typography.headlineLarge.copy(fontWeight = FontWeight.ExtraBold), color = MaterialTheme.colorScheme.primary)
+                Slider(value = draftCount.toFloat(), onValueChange = { draftCount = it.roundToInt().coerceIn(0, 1000) }, valueRange = 0f..1000f)
+                Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+                    Text("0", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Text("1000", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
+                Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End, verticalAlignment = Alignment.CenterVertically) {
+                    TextButton(onClick = onDismiss) { Text("CANCEL") }
+                    Button(onClick = { onSave(draftCount) }) { Text("SAVE") }
+                }
             }
         }
     }

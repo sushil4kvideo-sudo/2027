@@ -100,10 +100,10 @@ object AppRoutes {
     const val SYLLABUS = "syllabus"
     const val REVISION = "revision"
     const val TIME_COUNTER = "time_counter"
-    const val SUBJECT_DETAIL = "subject_detail/{subjectId}"
+    const val SUBJECT_DETAIL = "subject_detail/{subjectId}?chapterId={chapterId}"
     const val SETTINGS = "settings"
 
-    fun subjectDetail(subjectId: String) = "subject_detail/$subjectId"
+    fun subjectDetail(subjectId: String, chapterId: String? = null) = if (chapterId == null) "subject_detail/$subjectId" else "subject_detail/$subjectId?chapterId=$chapterId"
 }
 
 private data class TopLevelTab(
@@ -162,6 +162,7 @@ fun JeeTrackerApp(viewModel: JeeTrackerViewModel) {
     val chapters by viewModel.chapters.collectAsStateWithLifecycle()
     val subjectSummaries by viewModel.subjectSummaries.collectAsStateWithLifecycle()
     val overallSummary by viewModel.overallSummary.collectAsStateWithLifecycle()
+    val recommendedChapter by viewModel.recommendedChapter.collectAsStateWithLifecycle()
     val timeCounterState by viewModel.timeCounterState.collectAsStateWithLifecycle()
 
     JeeTrackerTheme(settings = settings) {
@@ -170,11 +171,7 @@ fun JeeTrackerApp(viewModel: JeeTrackerViewModel) {
         val currentDestination = navBackStackEntry?.destination
         val currentRoute = currentDestination?.route
 
-        val isTopLevel = currentRoute in setOf(
-            AppRoutes.SYLLABUS,
-            AppRoutes.REVISION,
-            AppRoutes.TIME_COUNTER
-        )
+        val isTopLevel = currentRoute == AppRoutes.SYLLABUS
 
         val topBarTitle = remember(currentRoute, navBackStackEntry) {
             when {
@@ -319,102 +316,7 @@ fun JeeTrackerApp(viewModel: JeeTrackerViewModel) {
                     }
                 }
             },
-            bottomBar = {
-                if (isTopLevel) {
-                    val navigationShape = RoundedCornerShape(30.dp)
-                    Surface(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .navigationBarsPadding()
-                            .padding(horizontal = 6.dp, vertical = 8.dp)
-                            .physicalDepth(navigationShape, depth = 7.dp),
-                        shape = navigationShape,
-                        color = MaterialTheme.colorScheme.surfaceContainerLow,
-                        border = BorderStroke(1.dp, Color.White.copy(alpha = 0.92f))
-                    ) {
-                        val innerNavigationShape = RoundedCornerShape(25.dp)
-                        Surface(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .padding(7.dp)
-                                .neuInset(innerNavigationShape),
-                            shape = innerNavigationShape,
-                            color = Color(0xFFE4EBF5),
-                            border = BorderStroke(1.dp, Color.White.copy(alpha = 0.98f)),
-                            tonalElevation = 0.dp,
-                            shadowElevation = 0.dp
-                        ) {
-                        Row(
-                            modifier = Modifier.padding(6.dp),
-                            horizontalArrangement = Arrangement.spacedBy(7.dp),
-                            verticalAlignment = Alignment.CenterVertically
-                        ) {
-                            TOP_LEVEL_TABS.forEach { tab ->
-                                val selected = currentDestination?.hierarchy?.any {
-                                    it.route == tab.route
-                                } == true
-                                val label = stringResource(tab.labelRes)
-                                val iconScale by animateFloatAsState(
-                                    targetValue = if (selected) 1.10f else 1f,
-                                    animationSpec = spring(
-                                        dampingRatio = 0.55f,
-                                        stiffness = Spring.StiffnessMedium
-                                    ),
-                                    label = "tab_icon_scale_${tab.route}"
-                                )
-                                val itemShape = RoundedCornerShape(24.dp)
-                                Surface(
-                                    onClick = {
-                                        navController.navigate(tab.route) {
-                                            popUpTo(navController.graph.findStartDestination().id) {
-                                                saveState = true
-                                            }
-                                            launchSingleTop = true
-                                            restoreState = true
-                                        }
-                                    },
-                                    modifier = Modifier
-                                        .weight(1f)
-                                        .physicalDepth(itemShape, depth = if (selected) 4.dp else 2.dp)
-                                        .testTag("nav_tab_${tab.route}"),
-                                    shape = itemShape,
-                                    color = if (selected) Color(0xFFDDF8EF) else Color(0xFFE8EFFA),
-                                    border = BorderStroke(1.dp, Color.White.copy(alpha = if (selected) 0.98f else 0.82f)),
-                                    tonalElevation = 0.dp,
-                                    shadowElevation = 0.dp
-                                ) {
-                                    Column(
-                                        modifier = Modifier.padding(vertical = 8.dp),
-                                        horizontalAlignment = Alignment.CenterHorizontally,
-                                        verticalArrangement = Arrangement.spacedBy(3.dp)
-                                    ) {
-                                        Icon(
-                                            imageVector = if (selected) tab.selectedIcon else tab.unselectedIcon,
-                                            contentDescription = null,
-                                            tint = if (selected) StageRevisionColor else MaterialTheme.colorScheme.onSurfaceVariant,
-                                            modifier = Modifier.graphicsLayer {
-                                                scaleX = iconScale
-                                                scaleY = iconScale
-                                            }
-                                        )
-                                        Text(
-                                            text = label.uppercase(),
-                                            style = MaterialTheme.typography.labelSmall.copy(
-                                                fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
-                                                letterSpacing = 0.45.sp,
-                                                fontSize = 9.sp
-                                            ),
-                                            color = if (selected) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurfaceVariant,
-                                            maxLines = 1
-                                        )
-                                    }
-                                }
-                            }
-                        }
-                        }
-                    }
-                }
-            }
+            bottomBar = { }
         ) { innerPadding ->
             SharedTransitionLayout(
                 modifier = Modifier
@@ -437,6 +339,8 @@ fun JeeTrackerApp(viewModel: JeeTrackerViewModel) {
                         SyllabusScreen(
                             overallSummary = overallSummary,
                             subjectSummaries = subjectSummaries,
+                            smartTarget = recommendedChapter,
+                            onSmartTargetClick = { chapter -> navController.navigate(AppRoutes.subjectDetail(chapter.subjectId, chapter.spec.id)) },
                             syllabusYear = viewModel.syllabusData.syllabusYear,
                             accentPreset = settings.accentPreset,
                             sharedTransitionScope = this@SharedTransitionLayout,
@@ -449,7 +353,10 @@ fun JeeTrackerApp(viewModel: JeeTrackerViewModel) {
 
                     composable(
                         route = AppRoutes.SUBJECT_DETAIL,
-                        arguments = listOf(navArgument("subjectId") { type = NavType.StringType }),
+                        arguments = listOf(
+                            navArgument("subjectId") { type = NavType.StringType },
+                            navArgument("chapterId") { type = NavType.StringType; nullable = true; defaultValue = null }
+                        ),
                         enterTransition = {
                             fadeIn(tween(280, easing = MotionTokens.EmphasizedDecelerate)) +
                                 slideIntoContainer(
@@ -477,6 +384,8 @@ fun JeeTrackerApp(viewModel: JeeTrackerViewModel) {
                         SubjectDetailScreen(
                             subjectId = subjectId,
                             allChapters = chapters,
+                            initialChapterId = backStackEntry.arguments?.getString("chapterId"),
+                            onSavePyqCount = viewModel::setSolvedPyqCount,
                             sharedTransitionScope = this@SharedTransitionLayout,
                             animatedVisibilityScope = this,
                             onToggleStage = { chapter, stage ->
