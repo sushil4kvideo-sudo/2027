@@ -233,7 +233,7 @@ fun JeeTrackerApp(viewModel: JeeTrackerViewModel) {
                                             .width(5.dp)
                                             .height(21.dp)
                                             .clip(CircleShape)
-                                            .background(MaterialTheme.colorScheme.primary)
+                                            .background(Color(0xFF10A8F4))
                                     )
                                     Spacer(modifier = Modifier.width(9.dp))
                                     Text(
@@ -294,7 +294,7 @@ fun JeeTrackerApp(viewModel: JeeTrackerViewModel) {
                                     Icon(
                                         imageVector = Icons.Outlined.Settings,
                                         contentDescription = stringResource(R.string.cd_settings),
-                                        tint = MaterialTheme.colorScheme.primary
+                                        tint = Color(0xFF087FF5)
                                     )
                                 }
                             }
