@@ -237,9 +237,9 @@ private fun OverallHeroCard(
                             },
                             style = MaterialTheme.typography.headlineSmall.copy(
                                 fontWeight = FontWeight.ExtraBold,
-                                fontSize = 21.sp,
-                                lineHeight = 27.sp,
-                                letterSpacing = 1.25.sp
+                                fontSize = 18.sp,
+                                lineHeight = 24.sp,
+                                letterSpacing = 1.0.sp
                             ),
                             color = GlassInk
                         )
@@ -248,7 +248,7 @@ private fun OverallHeroCard(
                     Spacer(modifier = Modifier.width(8.dp))
                     GlassProgressRing(
                         progress = overallSummary.progressFraction,
-                        size = 82.dp
+                        size = 64.dp
                     )
                 }
 
@@ -300,16 +300,16 @@ private fun HeroStatChip(
     ) {
         Column(
             modifier = Modifier
-                .heightIn(min = 61.dp)
-                .padding(horizontal = 13.dp, vertical = 9.dp),
+                .heightIn(min = 54.dp)
+                .padding(horizontal = 8.dp, vertical = 7.dp),
             verticalArrangement = Arrangement.spacedBy(4.dp)
         ) {
             Text(
                 text = label,
                 style = MaterialTheme.typography.labelSmall.copy(
                     fontWeight = FontWeight.Bold,
-                    letterSpacing = 1.65.sp,
-                    fontSize = 9.5.sp
+                    letterSpacing = 0.8.sp,
+                    fontSize = 9.sp
                 ),
                 color = GlassMuted,
                 maxLines = 1
@@ -318,8 +318,8 @@ private fun HeroStatChip(
                 text = value,
                 style = MaterialTheme.typography.titleMedium.copy(
                     fontWeight = FontWeight.ExtraBold,
-                    fontSize = 19.sp,
-                    letterSpacing = (-0.5).sp
+                    fontSize = 17.sp,
+                    letterSpacing = (-0.35).sp
                 ),
                 color = color,
                 maxLines = 1
@@ -405,8 +405,8 @@ private fun SubjectLargeCard(
                                 text = summary.subjectName.uppercase(),
                                 style = MaterialTheme.typography.titleLarge.copy(
                                     fontWeight = FontWeight.ExtraBold,
-                                    fontSize = 18.sp,
-                                    letterSpacing = 1.7.sp
+                                    fontSize = 16.sp,
+                                    letterSpacing = 1.15.sp
                                 ),
                                 color = GlassInk,
                                 maxLines = 1
@@ -415,8 +415,8 @@ private fun SubjectLargeCard(
                                 text = "${summary.completedChapters} OF ${summary.totalChapters} CHAPTERS COMPLETE",
                                 style = MaterialTheme.typography.bodyMedium.copy(
                                     fontWeight = FontWeight.SemiBold,
-                                    fontSize = 10.sp,
-                                    letterSpacing = 0.55.sp
+                                    fontSize = 9.sp,
+                                    letterSpacing = 0.2.sp
                                 ),
                                 color = GlassMuted,
                                 maxLines = 1
@@ -426,8 +426,8 @@ private fun SubjectLargeCard(
                                 text = "THEORY ${summary.theoryDoneCount}/${summary.totalChapters}  •  PRACTICE ${summary.practiceDoneCount}/${summary.totalChapters}  •  REV ${summary.revisionDoneCount}/${summary.totalChapters}",
                                 style = MaterialTheme.typography.labelMedium.copy(
                                     fontWeight = FontWeight.Bold,
-                                    fontSize = 9.sp,
-                                    letterSpacing = (-0.15).sp
+                                    fontSize = 8.2.sp,
+                                    letterSpacing = (-0.3).sp
                                 ),
                                 color = StagePracticeColor,
                                 maxLines = 1
@@ -437,7 +437,7 @@ private fun SubjectLargeCard(
                         Spacer(modifier = Modifier.width(10.dp))
                         GlassProgressRing(
                             progress = summary.progressFraction,
-                            size = 68.dp
+                            size = 56.dp
                         )
                     }
 
