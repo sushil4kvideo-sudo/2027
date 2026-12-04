@@ -15,7 +15,7 @@ import org.robolectric.annotation.Config
 class ExampleRobolectricTest {
 
   @Test
-  fun `app name and bundled 2027 syllabus with important chapters load correctly`() {
+  fun `app name and granular JEE Main 2027 syllabus load correctly`() {
     val context = ApplicationProvider.getApplicationContext<Context>()
     val appName = context.getString(R.string.app_name)
     assertEquals("JEE Tracker", appName)
@@ -27,18 +27,31 @@ class ExampleRobolectricTest {
     val physics = syllabus.subjects.first { it.id == "physics" }.branches.flatMap { it.chapters }
     val chemistry = syllabus.subjects.first { it.id == "chemistry" }.branches.flatMap { it.chapters }
     val maths = syllabus.subjects.first { it.id == "maths" }.branches.flatMap { it.chapters }
+    val all = physics + chemistry + maths
 
-    assertEquals(20, physics.size)
-    assertEquals(20, chemistry.size)
-    assertEquals(14, maths.size)
+    // Chapter-level tracking expands the 54 official NTA units without dropping topics.
+    assertEquals(33, physics.size)
+    assertEquals(31, chemistry.size)
+    assertEquals(26, maths.size)
+    assertEquals(90, all.size)
 
-    // Verify high-weightage important chapters from screenshots
-    assertEquals(15, physics.count { it.isImportant })
-    assertEquals(17, chemistry.count { it.isImportant })
-    assertEquals(12, maths.count { it.isImportant })
+    // Every official NTA unit remains traceable from the smaller study chapters.
+    assertEquals(20, physics.map { it.sourceUnitId }.distinct().size)
+    assertEquals(20, chemistry.map { it.sourceUnitId }.distinct().size)
+    assertEquals(14, maths.map { it.sourceUnitId }.distinct().size)
+    assertEquals(20, physics.map { it.unitNumber }.distinct().size)
+    assertEquals(20, chemistry.map { it.unitNumber }.distinct().size)
+    assertEquals(14, maths.map { it.unitNumber }.distinct().size)
 
-    assertTrue(physics.first { it.id == "phy_16" }.weightageTag == "3 Q/shift")
+    // Legacy progress remains associated with the original NTA unit for split chapters.
+    assertTrue(physics.any { it.id == "phy_02_part1" && it.sourceUnitId == "phy_02" })
+    assertTrue(physics.any { it.id == "phy_02_part2" && it.sourceUnitId == "phy_02" })
+    assertEquals(2, physics.count { it.sourceUnitId == "phy_02" })
+
+    assertEquals(all.size, all.map { it.id }.distinct().size)
+    assertTrue(all.all { it.topics.isNotEmpty() && it.sourceUnitName.isNotBlank() })
+    assertEquals("3 Q/shift", physics.first { it.id == "phy_16_part1" }.weightageTag)
     assertTrue(chemistry.first { it.id == "chem_12" }.isImportant)
-    assertTrue(maths.first { it.id == "math_10" }.weightageTag == "3-4 Q/shift")
+    assertEquals("3-4 Q/shift", maths.first { it.id == "math_10_part1" }.weightageTag)
   }
 }
