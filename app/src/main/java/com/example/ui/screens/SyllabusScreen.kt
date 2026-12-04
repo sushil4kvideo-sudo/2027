@@ -61,11 +61,11 @@ import com.example.ui.theme.StagePracticeColor
 import com.example.ui.theme.StageRevisionColor
 import com.example.ui.theme.StageTheoryColor
 
-private val GlassBlue = Color(0xFF087FF5)
-private val GlassInk = Color(0xFF26354D)
-private val GlassMuted = Color(0xFF697991)
-private val GlassFace = Color(0xFFF0F5FF)
-private val GlassShell = Color(0xFFE6EEFC)
+private val GlassBlue = Color(0xFF2563EB)
+private val GlassInk = Color(0xFF0F172A)
+private val GlassMuted = Color(0xFF64748B)
+private val GlassFace = Color(0xFFE4EBF5)
+private val GlassShell = Color(0xFFE8EFFA)
 
 @OptIn(ExperimentalSharedTransitionApi::class)
 @Composable
@@ -94,7 +94,7 @@ fun SyllabusScreen(
                 horizontal = 10.dp,
                 vertical = if (isCompact) 7.dp else 9.dp
             ),
-            verticalArrangement = Arrangement.spacedBy(if (isCompact) 12.dp else 15.dp)
+            verticalArrangement = Arrangement.spacedBy(if (isCompact) 10.dp else 12.dp)
         ) {
             item(key = "hero_banner") {
                 StaggeredEntrance(index = 0) {
@@ -135,8 +135,8 @@ fun SyllabusScreen(
                             text = "SUBJECTS",
                             style = MaterialTheme.typography.titleLarge.copy(
                                 fontWeight = FontWeight.Bold,
-                                letterSpacing = 3.4.sp,
-                                fontSize = 22.sp
+                                letterSpacing = 2.8.sp,
+                                fontSize = 21.sp
                             ),
                             color = GlassInk
                         )
@@ -170,15 +170,15 @@ private fun OverallHeroCard(
         animationSpec = spring(dampingRatio = 0.82f, stiffness = Spring.StiffnessLow),
         label = "overall_progress"
     )
-    val outerShape = RoundedCornerShape(30.dp)
-    val innerShape = RoundedCornerShape(25.dp)
+    val outerShape = RoundedCornerShape(28.dp)
+    val innerShape = RoundedCornerShape(23.dp)
 
     Surface(
         modifier = Modifier
             .fillMaxWidth()
-            .physicalDepth(outerShape, depth = 8.dp),
+            .physicalDepth(outerShape, depth = 5.dp),
         shape = outerShape,
-        color = GlassShell.copy(alpha = 0.72f),
+        color = GlassShell.copy(alpha = 0.82f),
         border = BorderStroke(1.2.dp, Color.White.copy(alpha = 0.98f)),
         tonalElevation = 0.dp,
         shadowElevation = 0.dp
@@ -186,8 +186,8 @@ private fun OverallHeroCard(
         Surface(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(8.dp)
-                .physicalDepth(innerShape, depth = 4.dp),
+                .padding(6.dp)
+                .physicalDepth(innerShape, depth = 3.dp),
             shape = innerShape,
             color = GlassFace,
             border = BorderStroke(1.1.dp, Color.White.copy(alpha = 0.98f)),
@@ -199,14 +199,14 @@ private fun OverallHeroCard(
                     .background(
                         Brush.linearGradient(
                             colors = listOf(
-                                Color(0xFFF8FAFF).copy(alpha = 0.97f),
-                                Color(0xFFEAF1FD).copy(alpha = 0.96f),
-                                Color(0xFFF0F5FF).copy(alpha = 0.98f)
+                                Color(0xFFF1F6FD),
+                                Color(0xFFE4EBF5),
+                                Color(0xFFD5DFED)
                             )
                         )
                     )
-                    .padding(horizontal = 18.dp, vertical = if (appearance.cardDensity == CardDensity.COMPACT) 11.dp else 13.dp),
-                verticalArrangement = Arrangement.spacedBy(11.dp)
+                    .padding(horizontal = 15.dp, vertical = if (appearance.cardDensity == CardDensity.COMPACT) 9.dp else 11.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp)
             ) {
                 Row(
                     modifier = Modifier.fillMaxWidth(),
@@ -221,10 +221,12 @@ private fun OverallHeroCard(
                             text = "NTA JEE MAIN $syllabusYear",
                             style = MaterialTheme.typography.labelMedium.copy(
                                 fontWeight = FontWeight.Bold,
-                                fontSize = 13.sp,
-                                letterSpacing = 1.35.sp
+                                fontSize = 12.sp,
+                                letterSpacing = 0.75.sp
                             ),
-                            color = GlassMuted
+                            color = GlassMuted,
+                            maxLines = 1,
+                            softWrap = false
                         )
                         Text(
                             text = buildAnnotatedString {
@@ -232,23 +234,36 @@ private fun OverallHeroCard(
                                     append("${overallSummary.completedChapters}/${overallSummary.totalChapters}")
                                 }
                                 withStyle(SpanStyle(color = GlassMuted, fontWeight = FontWeight.Bold)) {
-                                    append(" CHAPTERS\nCOMPLETE")
+                                    append(" CHAPTERS")
                                 }
                             },
                             style = MaterialTheme.typography.headlineSmall.copy(
                                 fontWeight = FontWeight.ExtraBold,
-                                fontSize = 18.sp,
-                                lineHeight = 24.sp,
-                                letterSpacing = 1.0.sp
+                                fontSize = 19.sp,
+                                lineHeight = 23.sp,
+                                letterSpacing = 0.45.sp
                             ),
-                            color = GlassInk
+                            color = GlassInk,
+                            maxLines = 1,
+                            softWrap = false
+                        )
+                        Text(
+                            text = "COMPLETE",
+                            style = MaterialTheme.typography.headlineSmall.copy(
+                                fontWeight = FontWeight.ExtraBold,
+                                fontSize = 19.sp,
+                                lineHeight = 23.sp,
+                                letterSpacing = 0.75.sp
+                            ),
+                            color = GlassMuted,
+                            maxLines = 1
                         )
                     }
 
                     Spacer(modifier = Modifier.width(8.dp))
                     GlassProgressRing(
                         progress = overallSummary.progressFraction,
-                        size = 64.dp
+                        size = 68.dp
                     )
                 }
 
@@ -300,16 +315,16 @@ private fun HeroStatChip(
     ) {
         Column(
             modifier = Modifier
-                .heightIn(min = 54.dp)
-                .padding(horizontal = 8.dp, vertical = 7.dp),
+                .heightIn(min = 52.dp)
+                .padding(horizontal = 10.dp, vertical = 7.dp),
             verticalArrangement = Arrangement.spacedBy(4.dp)
         ) {
             Text(
                 text = label,
                 style = MaterialTheme.typography.labelSmall.copy(
                     fontWeight = FontWeight.Bold,
-                    letterSpacing = 0.8.sp,
-                    fontSize = 9.sp
+                    letterSpacing = 0.95.sp,
+                    fontSize = 9.5.sp
                 ),
                 color = GlassMuted,
                 maxLines = 1
@@ -318,7 +333,7 @@ private fun HeroStatChip(
                 text = value,
                 style = MaterialTheme.typography.titleMedium.copy(
                     fontWeight = FontWeight.ExtraBold,
-                    fontSize = 17.sp,
+                    fontSize = 18.sp,
                     letterSpacing = (-0.35).sp
                 ),
                 color = color,
@@ -343,8 +358,8 @@ private fun SubjectLargeCard(
         animationSpec = spring(dampingRatio = 0.82f, stiffness = Spring.StiffnessLow),
         label = "subject_bar_${summary.subjectId}"
     )
-    val outerShape = RoundedCornerShape(30.dp)
-    val innerShape = RoundedCornerShape(25.dp)
+    val outerShape = RoundedCornerShape(28.dp)
+    val innerShape = RoundedCornerShape(23.dp)
 
     with(sharedTransitionScope) {
         Card(
@@ -358,11 +373,11 @@ private fun SubjectLargeCard(
                 )
                 .pressScale(interactionSource)
                 .fillMaxWidth()
-                .physicalDepth(outerShape, depth = 8.dp)
+                .physicalDepth(outerShape, depth = 5.dp)
                 .testTag("subject_card_${summary.subjectId}"),
             shape = outerShape,
             colors = CardDefaults.cardColors(
-                containerColor = GlassShell.copy(alpha = 0.72f)
+                containerColor = GlassShell.copy(alpha = 0.82f)
             ),
             border = BorderStroke(1.2.dp, Color.White.copy(alpha = 0.99f)),
             elevation = CardDefaults.cardElevation(defaultElevation = 0.dp)
@@ -370,8 +385,8 @@ private fun SubjectLargeCard(
             Surface(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(8.dp)
-                    .physicalDepth(innerShape, depth = 4.dp),
+                    .padding(6.dp)
+                    .physicalDepth(innerShape, depth = 3.dp),
                 shape = innerShape,
                 color = GlassFace,
                 border = BorderStroke(1.1.dp, Color.White.copy(alpha = 0.99f)),
@@ -383,13 +398,13 @@ private fun SubjectLargeCard(
                         .background(
                             Brush.linearGradient(
                                 colors = listOf(
-                                    Color(0xFFF8FAFF).copy(alpha = 0.98f),
-                                    Color(0xFFEAF1FD).copy(alpha = 0.96f),
-                                    Color(0xFFF1F6FF).copy(alpha = 0.98f)
+                                    Color(0xFFF1F6FD),
+                                    Color(0xFFE4EBF5),
+                                    Color(0xFFD5DFED)
                                 )
                             )
                         )
-                        .padding(horizontal = 17.dp, vertical = 11.dp),
+                        .padding(horizontal = 15.dp, vertical = 9.dp),
                     verticalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
                     Row(
@@ -405,8 +420,8 @@ private fun SubjectLargeCard(
                                 text = summary.subjectName.uppercase(),
                                 style = MaterialTheme.typography.titleLarge.copy(
                                     fontWeight = FontWeight.ExtraBold,
-                                    fontSize = 16.sp,
-                                    letterSpacing = 1.15.sp
+                                    fontSize = 18.sp,
+                                    letterSpacing = 1.35.sp
                                 ),
                                 color = GlassInk,
                                 maxLines = 1
@@ -415,8 +430,8 @@ private fun SubjectLargeCard(
                                 text = "${summary.completedChapters} OF ${summary.totalChapters} CHAPTERS COMPLETE",
                                 style = MaterialTheme.typography.bodyMedium.copy(
                                     fontWeight = FontWeight.SemiBold,
-                                    fontSize = 9.sp,
-                                    letterSpacing = 0.2.sp
+                                    fontSize = 10.sp,
+                                    letterSpacing = 0.35.sp
                                 ),
                                 color = GlassMuted,
                                 maxLines = 1
@@ -426,10 +441,10 @@ private fun SubjectLargeCard(
                                 text = "THEORY ${summary.theoryDoneCount}/${summary.totalChapters}  •  PRACTICE ${summary.practiceDoneCount}/${summary.totalChapters}  •  REV ${summary.revisionDoneCount}/${summary.totalChapters}",
                                 style = MaterialTheme.typography.labelMedium.copy(
                                     fontWeight = FontWeight.Bold,
-                                    fontSize = 8.2.sp,
-                                    letterSpacing = (-0.3).sp
+                                    fontSize = 9.2.sp,
+                                    letterSpacing = (-0.15).sp
                                 ),
-                                color = StagePracticeColor,
+                                color = Color(0xFF0891B2),
                                 maxLines = 1
                             )
                         }
@@ -437,7 +452,7 @@ private fun SubjectLargeCard(
                         Spacer(modifier = Modifier.width(10.dp))
                         GlassProgressRing(
                             progress = summary.progressFraction,
-                            size = 56.dp
+                            size = 60.dp
                         )
                     }
 
@@ -496,14 +511,14 @@ private fun GlassProgressRing(
     Box(
         modifier = Modifier
             .size(size)
-            .physicalDepth(CircleShape, depth = 4.dp)
+            .physicalDepth(CircleShape, depth = 3.dp)
             .clip(CircleShape)
             .background(
                 Brush.radialGradient(
                     colors = listOf(
-                        Color(0xFFFFFFFF),
-                        Color(0xFFF0F5FD),
-                        Color(0xFFD7E2F1)
+                        Color(0xFFF1F6FD),
+                        Color(0xFFE4EBF5),
+                        Color(0xFFD5DFED)
                     )
                 )
             )
@@ -539,8 +554,8 @@ private fun GlassProgressRing(
             text = label,
             style = MaterialTheme.typography.titleMedium.copy(
                 fontWeight = FontWeight.ExtraBold,
-                fontSize = 18.sp,
-                letterSpacing = (-0.5).sp
+                fontSize = if (size <= 60.dp) 16.sp else 19.sp,
+                letterSpacing = (-0.45).sp
             ),
             color = GlassInk
         )
