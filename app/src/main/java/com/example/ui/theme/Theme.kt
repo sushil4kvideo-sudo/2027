@@ -40,20 +40,21 @@ data class AppAppearance(
 val LocalAppAppearance = staticCompositionLocalOf { AppAppearance() }
 
 private fun ColorScheme.withNeumorphicLight(): ColorScheme = copy(
-    background = Color(0xFFE9EEFF),
-    onBackground = Color(0xFF29364B),
-    surface = Color(0xFFEDF2FF),
-    onSurface = Color(0xFF29364B),
-    onSurfaceVariant = Color(0xFF66748C),
-    surfaceDim = Color(0xFFDCE5F4),
-    surfaceBright = Color(0xFFF9FBFF),
-    surfaceContainerLowest = Color(0xFFE4EBF8),
-    surfaceContainerLow = Color(0xFFEEF3FF),
-    surfaceContainer = Color(0xFFE8EEF9),
-    surfaceContainerHigh = Color(0xFFE2EAF7),
-    surfaceContainerHighest = Color(0xFFDCE6F5),
-    outline = Color(0xFFB8C6DD),
-    outlineVariant = Color(0xFFD0DBEC)
+    // Kronos Flow Studio Nordic palette.
+    background = Color(0xFFE4EBF5),
+    onBackground = Color(0xFF0F172A),
+    surface = Color(0xFFE4EBF5),
+    onSurface = Color(0xFF0F172A),
+    onSurfaceVariant = Color(0xFF64748B),
+    surfaceDim = Color(0xFFD5DFED),
+    surfaceBright = Color(0xFFF1F6FD),
+    surfaceContainerLowest = Color(0xFFF4F7FC),
+    surfaceContainerLow = Color(0xFFE8EFFA),
+    surfaceContainer = Color(0xFFE4EBF5),
+    surfaceContainerHigh = Color(0xFFDDE6F2),
+    surfaceContainerHighest = Color(0xFFD5DFED),
+    outline = Color(0xFF94A3B8).copy(alpha = 0.35f),
+    outlineVariant = Color(0xFF94A3B8).copy(alpha = 0.24f)
 )
 
 private fun ColorScheme.withAmoledBlack(): ColorScheme = copy(
