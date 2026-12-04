@@ -38,7 +38,11 @@ class SyllabusAssetLoader(private val context: Context) {
                                 add(
                                     ChapterSpec(
                                         id = chapterObj.getString("id"),
+                                        sourceUnitId = chapterObj.optString("sourceUnitId", chapterObj.getString("id")),
+                                        sourceUnitName = chapterObj.optString("sourceUnitName", chapterObj.getString("name")),
                                         unitNumber = chapterObj.getInt("unitNumber"),
+                                        partNumber = chapterObj.optInt("partNumber", 1),
+                                        partCount = chapterObj.optInt("partCount", 1),
                                         name = chapterObj.getString("name"),
                                         topics = topics,
                                         isImportant = chapterObj.optBoolean("isImportant", false),
