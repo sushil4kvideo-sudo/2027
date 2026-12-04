@@ -17,24 +17,45 @@
           "name": "All Units",
           "chapters": [
             {
-              "id": "phy_01",
+              "id": "phy_01_part1",
+              "sourceUnitId": "phy_01",
+              "sourceUnitName": "Physics and Measurement",
               "unitNumber": 1,
-              "name": "Physics and Measurement",
+              "partNumber": 1,
+              "partCount": 2,
+              "name": "Units and Measurements",
               "isImportant": true,
               "importanceTier": "HIGH_WEIGHTAGE",
               "weightageTag": "1-2 Q/shift",
               "topics": [
                 "Units of measurements, System of Units, SI Units",
                 "Fundamental and derived units",
-                "Least count and significant figures",
+                "Least count and significant figures"
+              ]
+            },
+            {
+              "id": "phy_01_part2",
+              "sourceUnitId": "phy_01",
+              "sourceUnitName": "Physics and Measurement",
+              "unitNumber": 1,
+              "partNumber": 2,
+              "partCount": 2,
+              "name": "Errors and Dimensional Analysis",
+              "isImportant": true,
+              "importanceTier": "HIGH_WEIGHTAGE",
+              "topics": [
                 "Errors in measurements",
                 "Dimensions of physical quantities, dimensional analysis and its applications"
               ]
             },
             {
-              "id": "phy_02",
+              "id": "phy_02_part1",
+              "sourceUnitId": "phy_02",
+              "sourceUnitName": "Kinematics",
               "unitNumber": 2,
-              "name": "Kinematics",
+              "partNumber": 1,
+              "partCount": 2,
+              "name": "Motion in a Straight Line",
               "isImportant": true,
               "importanceTier": "HIGH_WEIGHTAGE",
               "weightageTag": "1-2 Q/shift",
@@ -42,14 +63,31 @@
                 "Frame of reference, motion in a straight line",
                 "Position-time graph, speed and velocity",
                 "Uniform and non-uniform motion, average speed and instantaneous velocity",
-                "Uniformly accelerated motion, velocity-time and position-time graphs, relations for uniformly accelerated motion",
+                "Uniformly accelerated motion, velocity-time and position-time graphs, relations for uniformly accelerated motion"
+              ]
+            },
+            {
+              "id": "phy_02_part2",
+              "sourceUnitId": "phy_02",
+              "sourceUnitName": "Kinematics",
+              "unitNumber": 2,
+              "partNumber": 2,
+              "partCount": 2,
+              "name": "Motion in a Plane",
+              "isImportant": true,
+              "importanceTier": "HIGH_WEIGHTAGE",
+              "topics": [
                 "Scalars and vectors, vector addition and subtraction, scalar and vector products, unit vector, resolution of a vector",
                 "Relative velocity, motion in a plane, projectile motion, uniform circular motion"
               ]
             },
             {
               "id": "phy_03",
+              "sourceUnitId": "phy_03",
+              "sourceUnitName": "Laws of Motion",
               "unitNumber": 3,
+              "partNumber": 1,
+              "partCount": 1,
               "name": "Laws of Motion",
               "isImportant": false,
               "topics": [
@@ -63,28 +101,61 @@
               ]
             },
             {
-              "id": "phy_04",
+              "id": "phy_04_part1",
+              "sourceUnitId": "phy_04",
+              "sourceUnitName": "Work, Energy and Power",
               "unitNumber": 4,
+              "partNumber": 1,
+              "partCount": 2,
               "name": "Work, Energy and Power",
               "isImportant": false,
               "topics": [
                 "Work done by a constant force and a variable force",
                 "Kinetic and potential energies, work-energy theorem, power",
                 "Potential energy of a spring, conservation of mechanical energy",
-                "Conservative and non-conservative forces",
+                "Conservative and non-conservative forces"
+              ]
+            },
+            {
+              "id": "phy_04_part2",
+              "sourceUnitId": "phy_04",
+              "sourceUnitName": "Work, Energy and Power",
+              "unitNumber": 4,
+              "partNumber": 2,
+              "partCount": 2,
+              "name": "Circular Motion and Collisions",
+              "isImportant": false,
+              "topics": [
                 "Motion in a vertical circle",
                 "Elastic and inelastic collisions in one and two dimensions"
               ]
             },
             {
-              "id": "phy_05",
+              "id": "phy_05_part1",
+              "sourceUnitId": "phy_05",
+              "sourceUnitName": "Rotational Motion",
               "unitNumber": 5,
-              "name": "Rotational Motion",
+              "partNumber": 1,
+              "partCount": 2,
+              "name": "Centre of Mass and System of Particles",
               "isImportant": true,
               "importanceTier": "HIGH_WEIGHTAGE",
               "weightageTag": "1-2 Q/shift",
               "topics": [
-                "Centre of mass of a two-particle system, centre of mass of a rigid body",
+                "Centre of mass of a two-particle system, centre of mass of a rigid body"
+              ]
+            },
+            {
+              "id": "phy_05_part2",
+              "sourceUnitId": "phy_05",
+              "sourceUnitName": "Rotational Motion",
+              "unitNumber": 5,
+              "partNumber": 2,
+              "partCount": 2,
+              "name": "Rotational Motion",
+              "isImportant": true,
+              "importanceTier": "HIGH_WEIGHTAGE",
+              "topics": [
                 "Basic concepts of rotational motion, moment of a force, torque, angular momentum, conservation of angular momentum and its applications",
                 "Moment of inertia, radius of gyration, values of moments of inertia for simple geometrical objects",
                 "Parallel and perpendicular axes theorems and their applications",
@@ -93,7 +164,11 @@
             },
             {
               "id": "phy_06",
+              "sourceUnitId": "phy_06",
+              "sourceUnitName": "Gravitation",
               "unitNumber": 6,
+              "partNumber": 1,
+              "partCount": 1,
               "name": "Gravitation",
               "isImportant": false,
               "topics": [
@@ -105,24 +180,71 @@
               ]
             },
             {
-              "id": "phy_07",
+              "id": "phy_07_part1",
+              "sourceUnitId": "phy_07",
+              "sourceUnitName": "Properties of Solids and Liquids",
               "unitNumber": 7,
-              "name": "Properties of Solids and Liquids",
+              "partNumber": 1,
+              "partCount": 4,
+              "name": "Elasticity",
               "isImportant": true,
               "importanceTier": "HIGH_WEIGHTAGE",
               "weightageTag": "2 Q/shift",
               "topics": [
-                "Elastic behaviour, stress-strain relationship, Hooke's law, Young's modulus, bulk modulus, modulus of rigidity",
+                "Elastic behaviour, stress-strain relationship, Hooke's law, Young's modulus, bulk modulus, modulus of rigidity"
+              ]
+            },
+            {
+              "id": "phy_07_part2",
+              "sourceUnitId": "phy_07",
+              "sourceUnitName": "Properties of Solids and Liquids",
+              "unitNumber": 7,
+              "partNumber": 2,
+              "partCount": 4,
+              "name": "Fluid Mechanics",
+              "isImportant": true,
+              "importanceTier": "HIGH_WEIGHTAGE",
+              "topics": [
                 "Pressure due to a fluid column, Pascal's law and its applications, effect of gravity on fluid pressure",
-                "Viscosity, Stokes' law, terminal velocity, streamline and turbulent flow, critical velocity, Bernoulli's principle and its applications",
-                "Surface energy and surface tension, angle of contact, excess of pressure across a curved surface, application of surface tension (drops, bubbles, capillary rise)",
+                "Viscosity, Stokes' law, terminal velocity, streamline and turbulent flow, critical velocity, Bernoulli's principle and its applications"
+              ]
+            },
+            {
+              "id": "phy_07_part3",
+              "sourceUnitId": "phy_07",
+              "sourceUnitName": "Properties of Solids and Liquids",
+              "unitNumber": 7,
+              "partNumber": 3,
+              "partCount": 4,
+              "name": "Surface Tension",
+              "isImportant": true,
+              "importanceTier": "HIGH_WEIGHTAGE",
+              "topics": [
+                "Surface energy and surface tension, angle of contact, excess of pressure across a curved surface, application of surface tension (drops, bubbles, capillary rise)"
+              ]
+            },
+            {
+              "id": "phy_07_part4",
+              "sourceUnitId": "phy_07",
+              "sourceUnitName": "Properties of Solids and Liquids",
+              "unitNumber": 7,
+              "partNumber": 4,
+              "partCount": 4,
+              "name": "Thermal Properties of Matter",
+              "isImportant": true,
+              "importanceTier": "HIGH_WEIGHTAGE",
+              "topics": [
                 "Heat, temperature, thermal expansion, specific heat capacity, calorimetry, change of state, latent heat",
                 "Heat transfer: conduction, convection and radiation"
               ]
             },
             {
               "id": "phy_08",
+              "sourceUnitId": "phy_08",
+              "sourceUnitName": "Thermodynamics",
               "unitNumber": 8,
+              "partNumber": 1,
+              "partCount": 1,
               "name": "Thermodynamics",
               "isImportant": true,
               "importanceTier": "HIGH_WEIGHTAGE",
@@ -136,7 +258,11 @@
             },
             {
               "id": "phy_09",
+              "sourceUnitId": "phy_09",
+              "sourceUnitName": "Kinetic Theory of Gases",
               "unitNumber": 9,
+              "partNumber": 1,
+              "partCount": 1,
               "name": "Kinetic Theory of Gases",
               "isImportant": true,
               "importanceTier": "HIGH_WEIGHTAGE",
@@ -150,30 +276,63 @@
               ]
             },
             {
-              "id": "phy_10",
+              "id": "phy_10_part1",
+              "sourceUnitId": "phy_10",
+              "sourceUnitName": "Oscillations and Waves",
               "unitNumber": 10,
-              "name": "Oscillations and Waves",
+              "partNumber": 1,
+              "partCount": 2,
+              "name": "Oscillations and Simple Harmonic Motion",
               "isImportant": false,
               "topics": [
                 "Oscillations and periodic motion: time period, frequency, displacement as a function of time, periodic functions",
                 "Simple harmonic motion (SHM) and its equation, phase, oscillations of a spring, restoring force and force constant, energy in SHM (kinetic and potential)",
-                "Simple pendulum: derivation of expression for its time period",
+                "Simple pendulum: derivation of expression for its time period"
+              ]
+            },
+            {
+              "id": "phy_10_part2",
+              "sourceUnitId": "phy_10",
+              "sourceUnitName": "Oscillations and Waves",
+              "unitNumber": 10,
+              "partNumber": 2,
+              "partCount": 2,
+              "name": "Waves",
+              "isImportant": false,
+              "topics": [
                 "Wave motion: longitudinal and transverse waves, speed of travelling wave, displacement relation for a progressive wave",
                 "Principle of superposition of waves, reflection of waves",
                 "Standing waves in strings and organ pipes, fundamental mode and harmonics, beats"
               ]
             },
             {
-              "id": "phy_11",
+              "id": "phy_11_part1",
+              "sourceUnitId": "phy_11",
+              "sourceUnitName": "Electrostatics",
               "unitNumber": 11,
-              "name": "Electrostatics",
+              "partNumber": 1,
+              "partCount": 2,
+              "name": "Electric Charges and Fields",
               "isImportant": true,
               "importanceTier": "HIGH_WEIGHTAGE",
               "weightageTag": "2 Q/shift",
               "topics": [
                 "Electric charges: conservation of charge, Coulomb's law, forces between multiple charges, superposition principle and continuous charge distribution",
                 "Electric field: electric field due to a point charge, electric field lines, electric dipole, electric field due to a dipole, torque on a dipole in a uniform electric field",
-                "Electric flux, Gauss's law and its applications (uniformly charged straight wire, infinite plane sheet, thin spherical shell)",
+                "Electric flux, Gauss's law and its applications (uniformly charged straight wire, infinite plane sheet, thin spherical shell)"
+              ]
+            },
+            {
+              "id": "phy_11_part2",
+              "sourceUnitId": "phy_11",
+              "sourceUnitName": "Electrostatics",
+              "unitNumber": 11,
+              "partNumber": 2,
+              "partCount": 2,
+              "name": "Electrostatic Potential and Capacitance",
+              "isImportant": true,
+              "importanceTier": "HIGH_WEIGHTAGE",
+              "topics": [
                 "Electric potential and its calculation for a point charge, electric dipole and system of charges, potential difference, equipotential surfaces, electrical potential energy of a system of two point charges and of electric dipole in an electrostatic field",
                 "Conductors and insulators, dielectrics and electric polarization",
                 "Capacitors and capacitance, combination of capacitors in series and parallel, capacitance of a parallel plate capacitor with and without dielectric medium, energy stored in a capacitor"
@@ -181,7 +340,11 @@
             },
             {
               "id": "phy_12",
+              "sourceUnitId": "phy_12",
+              "sourceUnitName": "Current Electricity",
               "unitNumber": 12,
+              "partNumber": 1,
+              "partCount": 1,
               "name": "Current Electricity",
               "isImportant": true,
               "importanceTier": "HIGH_WEIGHTAGE",
@@ -196,9 +359,13 @@
               ]
             },
             {
-              "id": "phy_13",
+              "id": "phy_13_part1",
+              "sourceUnitId": "phy_13",
+              "sourceUnitName": "Magnetic Effects of Current and Magnetism",
               "unitNumber": 13,
-              "name": "Magnetic Effects of Current and Magnetism",
+              "partNumber": 1,
+              "partCount": 2,
+              "name": "Moving Charges and Magnetism",
               "isImportant": true,
               "importanceTier": "HIGH_WEIGHTAGE",
               "weightageTag": "1-2 Q/shift",
@@ -207,23 +374,53 @@
                 "Ampere's law and its applications to infinitely long current carrying straight wire and solenoid",
                 "Force on a moving charge in uniform magnetic and electric fields",
                 "Force on a current-carrying conductor in a uniform magnetic field, force between two parallel current-carrying conductors (definition of ampere)",
-                "Torque experienced by a current loop in a uniform magnetic field, moving coil galvanometer, its sensitivity and conversion to ammeter and voltmeter",
+                "Torque experienced by a current loop in a uniform magnetic field, moving coil galvanometer, its sensitivity and conversion to ammeter and voltmeter"
+              ]
+            },
+            {
+              "id": "phy_13_part2",
+              "sourceUnitId": "phy_13",
+              "sourceUnitName": "Magnetic Effects of Current and Magnetism",
+              "unitNumber": 13,
+              "partNumber": 2,
+              "partCount": 2,
+              "name": "Magnetism and Matter",
+              "isImportant": true,
+              "importanceTier": "HIGH_WEIGHTAGE",
+              "topics": [
                 "Current loop as a magnetic dipole and its magnetic dipole moment",
                 "Bar magnet as an equivalent solenoid, magnetic field lines, magnetic field due to a magnetic dipole along its axis and perpendicular to its axis, torque on a magnetic dipole in a uniform magnetic field",
                 "Para-, dia- and ferro-magnetic substances with examples, effect of temperature on magnetic properties"
               ]
             },
             {
-              "id": "phy_14",
+              "id": "phy_14_part1",
+              "sourceUnitId": "phy_14",
+              "sourceUnitName": "Electromagnetic Induction and Alternating Currents",
               "unitNumber": 14,
-              "name": "Electromagnetic Induction and Alternating Currents",
+              "partNumber": 1,
+              "partCount": 2,
+              "name": "Electromagnetic Induction",
               "isImportant": true,
               "importanceTier": "ONE_SHOT",
               "weightageTag": "One Shot • Easy",
               "topics": [
                 "Electromagnetic induction: Faraday's law, induced emf and current",
                 "Lenz's law, eddy currents",
-                "Self and mutual inductance",
+                "Self and mutual inductance"
+              ]
+            },
+            {
+              "id": "phy_14_part2",
+              "sourceUnitId": "phy_14",
+              "sourceUnitName": "Electromagnetic Induction and Alternating Currents",
+              "unitNumber": 14,
+              "partNumber": 2,
+              "partCount": 2,
+              "name": "Alternating Current",
+              "isImportant": true,
+              "importanceTier": "ONE_SHOT",
+              "topics": [
                 "Alternating currents, peak and RMS value of alternating current/voltage",
                 "Reactance and impedance, LCR series circuit, resonance, power in AC circuits, wattless current",
                 "AC generator and transformer"
@@ -231,7 +428,11 @@
             },
             {
               "id": "phy_15",
+              "sourceUnitId": "phy_15",
+              "sourceUnitName": "Electromagnetic Waves",
               "unitNumber": 15,
+              "partNumber": 1,
+              "partCount": 1,
               "name": "Electromagnetic Waves",
               "isImportant": true,
               "importanceTier": "ONE_SHOT",
@@ -243,9 +444,13 @@
               ]
             },
             {
-              "id": "phy_16",
+              "id": "phy_16_part1",
+              "sourceUnitId": "phy_16",
+              "sourceUnitName": "Optics",
               "unitNumber": 16,
-              "name": "Optics",
+              "partNumber": 1,
+              "partCount": 2,
+              "name": "Ray Optics and Optical Instruments",
               "isImportant": true,
               "importanceTier": "HIGH_WEIGHTAGE",
               "weightageTag": "3 Q/shift",
@@ -255,7 +460,20 @@
                 "Total internal reflection and its applications",
                 "Magnification, power of a lens, combination of thin lenses in contact",
                 "Refraction of light through a prism",
-                "Microscope and astronomical telescope (reflecting and refracting) and their magnifying powers",
+                "Microscope and astronomical telescope (reflecting and refracting) and their magnifying powers"
+              ]
+            },
+            {
+              "id": "phy_16_part2",
+              "sourceUnitId": "phy_16",
+              "sourceUnitName": "Optics",
+              "unitNumber": 16,
+              "partNumber": 2,
+              "partCount": 2,
+              "name": "Wave Optics",
+              "isImportant": true,
+              "importanceTier": "HIGH_WEIGHTAGE",
+              "topics": [
                 "Wave optics: wavefront and Huygens' principle, laws of reflection and refraction using Huygens' principle",
                 "Interference, Young's double-slit experiment and expression for fringe width, coherent sources and sustained interference of light",
                 "Diffraction due to a single slit, width of central maximum",
@@ -264,7 +482,11 @@
             },
             {
               "id": "phy_17",
+              "sourceUnitId": "phy_17",
+              "sourceUnitName": "Dual Nature of Matter and Radiation",
               "unitNumber": 17,
+              "partNumber": 1,
+              "partCount": 1,
               "name": "Dual Nature of Matter and Radiation",
               "isImportant": true,
               "importanceTier": "HIGH_WEIGHTAGE",
@@ -277,15 +499,32 @@
               ]
             },
             {
-              "id": "phy_18",
+              "id": "phy_18_part1",
+              "sourceUnitId": "phy_18",
+              "sourceUnitName": "Atoms and Nuclei",
               "unitNumber": 18,
-              "name": "Atoms and Nuclei",
+              "partNumber": 1,
+              "partCount": 2,
+              "name": "Atoms",
               "isImportant": true,
               "importanceTier": "HIGH_WEIGHTAGE",
               "weightageTag": "2-3 Q/shift",
               "topics": [
                 "Alpha-particle scattering experiment, Rutherford's model of atom",
-                "Bohr model, energy levels, hydrogen spectrum",
+                "Bohr model, energy levels, hydrogen spectrum"
+              ]
+            },
+            {
+              "id": "phy_18_part2",
+              "sourceUnitId": "phy_18",
+              "sourceUnitName": "Atoms and Nuclei",
+              "unitNumber": 18,
+              "partNumber": 2,
+              "partCount": 2,
+              "name": "Nuclei",
+              "isImportant": true,
+              "importanceTier": "HIGH_WEIGHTAGE",
+              "topics": [
                 "Composition and size of nucleus, atomic masses",
                 "Mass-energy relation, mass defect, binding energy per nucleon and its variation with mass number",
                 "Nuclear fission and fusion"
@@ -293,7 +532,11 @@
             },
             {
               "id": "phy_19",
+              "sourceUnitId": "phy_19",
+              "sourceUnitName": "Electronic Devices",
               "unitNumber": 19,
+              "partNumber": 1,
+              "partCount": 1,
               "name": "Electronic Devices",
               "isImportant": true,
               "importanceTier": "ONE_SHOT",
@@ -307,7 +550,11 @@
             },
             {
               "id": "phy_20",
+              "sourceUnitId": "phy_20",
+              "sourceUnitName": "Experimental Skills",
               "unitNumber": 20,
+              "partNumber": 1,
+              "partCount": 1,
               "name": "Experimental Skills",
               "isImportant": false,
               "topics": [
@@ -335,22 +582,43 @@
           "name": "Physical",
           "chapters": [
             {
-              "id": "chem_01",
+              "id": "chem_01_part1",
+              "sourceUnitId": "chem_01",
+              "sourceUnitName": "Some Basic Concepts in Chemistry",
               "unitNumber": 1,
+              "partNumber": 1,
+              "partCount": 2,
               "name": "Some Basic Concepts in Chemistry",
               "isImportant": true,
               "importanceTier": "HIGH_WEIGHTAGE",
               "weightageTag": "2 Q/shift",
               "topics": [
                 "Matter and its nature, Dalton's atomic theory, concept of atom, molecule, element and compound",
-                "Laws of chemical combination",
+                "Laws of chemical combination"
+              ]
+            },
+            {
+              "id": "chem_01_part2",
+              "sourceUnitId": "chem_01",
+              "sourceUnitName": "Some Basic Concepts in Chemistry",
+              "unitNumber": 1,
+              "partNumber": 2,
+              "partCount": 2,
+              "name": "Mole Concept and Stoichiometry",
+              "isImportant": true,
+              "importanceTier": "HIGH_WEIGHTAGE",
+              "topics": [
                 "Atomic and molecular masses, mole concept, molar mass, percentage composition, empirical and molecular formulae",
                 "Chemical equations and stoichiometry"
               ]
             },
             {
               "id": "chem_02",
+              "sourceUnitId": "chem_02",
+              "sourceUnitName": "Atomic Structure",
               "unitNumber": 2,
+              "partNumber": 1,
+              "partCount": 1,
               "name": "Atomic Structure",
               "isImportant": true,
               "importanceTier": "HIGH_WEIGHTAGE",
@@ -365,7 +633,11 @@
             },
             {
               "id": "chem_03",
+              "sourceUnitId": "chem_03",
+              "sourceUnitName": "Chemical Bonding and Molecular Structure",
               "unitNumber": 3,
+              "partNumber": 1,
+              "partCount": 1,
               "name": "Chemical Bonding and Molecular Structure",
               "isImportant": true,
               "importanceTier": "HIGH_WEIGHTAGE",
@@ -381,7 +653,11 @@
             },
             {
               "id": "chem_04",
+              "sourceUnitId": "chem_04",
+              "sourceUnitName": "Chemical Thermodynamics",
               "unitNumber": 4,
+              "partNumber": 1,
+              "partCount": 1,
               "name": "Chemical Thermodynamics",
               "isImportant": true,
               "importanceTier": "HIGH_WEIGHTAGE",
@@ -395,7 +671,11 @@
             },
             {
               "id": "chem_05",
+              "sourceUnitId": "chem_05",
+              "sourceUnitName": "Solutions",
               "unitNumber": 5,
+              "partNumber": 1,
+              "partCount": 1,
               "name": "Solutions",
               "isImportant": true,
               "importanceTier": "HIGH_WEIGHTAGE",
@@ -408,28 +688,61 @@
               ]
             },
             {
-              "id": "chem_06",
+              "id": "chem_06_part1",
+              "sourceUnitId": "chem_06",
+              "sourceUnitName": "Equilibrium",
               "unitNumber": 6,
-              "name": "Equilibrium",
+              "partNumber": 1,
+              "partCount": 2,
+              "name": "Chemical Equilibrium",
               "isImportant": false,
               "topics": [
                 "Meaning of equilibrium, concept of dynamic equilibrium",
                 "Equilibria involving physical processes: solid-liquid, liquid-gas, solid-gas, Henry's law, general characteristics",
                 "Equilibria involving chemical processes: law of chemical equilibrium, equilibrium constants (Kp and Kc) and their significance, ΔG and ΔG° relation",
-                "Factors affecting equilibrium: concentration, pressure, temperature, effect of catalyst, Le Chatelier's principle",
+                "Factors affecting equilibrium: concentration, pressure, temperature, effect of catalyst, Le Chatelier's principle"
+              ]
+            },
+            {
+              "id": "chem_06_part2",
+              "sourceUnitId": "chem_06",
+              "sourceUnitName": "Equilibrium",
+              "unitNumber": 6,
+              "partNumber": 2,
+              "partCount": 2,
+              "name": "Ionic Equilibrium",
+              "isImportant": false,
+              "topics": [
                 "Ionic equilibrium: weak and strong electrolytes, ionization of electrolytes, various concepts of acids and bases (Arrhenius, Bronsted-Lowry, Lewis), ionization constants, pH scale",
                 "Common ion effect, hydrolysis of salts and pH of their solutions, solubility of sparingly soluble salts and solubility product, buffer solutions"
               ]
             },
             {
-              "id": "chem_07",
+              "id": "chem_07_part1",
+              "sourceUnitId": "chem_07",
+              "sourceUnitName": "Redox Reactions and Electrochemistry",
               "unitNumber": 7,
-              "name": "Redox Reactions and Electrochemistry",
+              "partNumber": 1,
+              "partCount": 2,
+              "name": "Redox Reactions",
               "isImportant": true,
               "importanceTier": "HIGH_WEIGHTAGE",
               "weightageTag": "1-2 Q/shift",
               "topics": [
-                "Electronic concepts of oxidation and reduction, redox reactions, oxidation number, rules for assigning oxidation number, balancing of redox reactions",
+                "Electronic concepts of oxidation and reduction, redox reactions, oxidation number, rules for assigning oxidation number, balancing of redox reactions"
+              ]
+            },
+            {
+              "id": "chem_07_part2",
+              "sourceUnitId": "chem_07",
+              "sourceUnitName": "Redox Reactions and Electrochemistry",
+              "unitNumber": 7,
+              "partNumber": 2,
+              "partCount": 2,
+              "name": "Electrochemistry",
+              "isImportant": true,
+              "importanceTier": "HIGH_WEIGHTAGE",
+              "topics": [
                 "Electrolytic and metallic conduction, conductance in electrolytic solutions, molar conductivities and variation with concentration, Kohlrausch's law and its applications",
                 "Electrochemical cells: electrolytic and galvanic cells, different types of electrodes, electrode potentials including standard electrode potential, half-cell and cell reactions",
                 "EMF of a galvanic cell and its measurement, Nernst equation and its applications, relationship between cell potential and Gibbs' energy change",
@@ -438,7 +751,11 @@
             },
             {
               "id": "chem_08",
+              "sourceUnitId": "chem_08",
+              "sourceUnitName": "Chemical Kinetics",
               "unitNumber": 8,
+              "partNumber": 1,
+              "partCount": 1,
               "name": "Chemical Kinetics",
               "isImportant": true,
               "importanceTier": "HIGH_WEIGHTAGE",
@@ -459,7 +776,11 @@
           "chapters": [
             {
               "id": "chem_09",
+              "sourceUnitId": "chem_09",
+              "sourceUnitName": "Classification of Elements and Periodicity in Properties",
               "unitNumber": 9,
+              "partNumber": 1,
+              "partCount": 1,
               "name": "Classification of Elements and Periodicity in Properties",
               "isImportant": true,
               "importanceTier": "ONE_SHOT",
@@ -472,7 +793,11 @@
             },
             {
               "id": "chem_10",
+              "sourceUnitId": "chem_10",
+              "sourceUnitName": "p-Block Elements",
               "unitNumber": 10,
+              "partNumber": 1,
+              "partCount": 1,
               "name": "p-Block Elements",
               "isImportant": false,
               "topics": [
@@ -481,22 +806,43 @@
               ]
             },
             {
-              "id": "chem_11",
+              "id": "chem_11_part1",
+              "sourceUnitId": "chem_11",
+              "sourceUnitName": "d- and f-Block Elements",
               "unitNumber": 11,
-              "name": "d- and f-Block Elements",
+              "partNumber": 1,
+              "partCount": 2,
+              "name": "d-Block Elements",
               "isImportant": true,
               "importanceTier": "HIGH_WEIGHTAGE",
               "weightageTag": "1-2 Q/shift",
               "topics": [
                 "Transition Elements: general introduction, electronic configuration, occurrence and characteristics",
                 "General trends in properties of the first-row transition elements: physical properties, ionization enthalpy, oxidation states, atomic radii, colour, catalytic behaviour, magnetic properties, complex formation, interstitial compounds, alloy formation",
-                "Preparation, properties and uses of K2Cr2O7 and KMnO4",
+                "Preparation, properties and uses of K2Cr2O7 and KMnO4"
+              ]
+            },
+            {
+              "id": "chem_11_part2",
+              "sourceUnitId": "chem_11",
+              "sourceUnitName": "d- and f-Block Elements",
+              "unitNumber": 11,
+              "partNumber": 2,
+              "partCount": 2,
+              "name": "f-Block Elements",
+              "isImportant": true,
+              "importanceTier": "HIGH_WEIGHTAGE",
+              "topics": [
                 "Inner Transition Elements: Lanthanoids (electronic configuration, oxidation states, lanthanoid contraction), Actinoids (electronic configuration and oxidation states)"
               ]
             },
             {
               "id": "chem_12",
+              "sourceUnitId": "chem_12",
+              "sourceUnitName": "Coordination Compounds",
               "unitNumber": 12,
+              "partNumber": 1,
+              "partCount": 1,
               "name": "Coordination Compounds",
               "isImportant": true,
               "importanceTier": "HIGH_WEIGHTAGE",
@@ -516,14 +862,31 @@
           "name": "Organic",
           "chapters": [
             {
-              "id": "chem_13",
+              "id": "chem_13_part1",
+              "sourceUnitId": "chem_13",
+              "sourceUnitName": "Purification and Characterisation of Organic Compounds",
               "unitNumber": 13,
-              "name": "Purification and Characterisation of Organic Compounds",
+              "partNumber": 1,
+              "partCount": 2,
+              "name": "Purification of Organic Compounds",
               "isImportant": true,
               "importanceTier": "ONE_SHOT",
               "weightageTag": "One Shot",
               "topics": [
-                "Purification: crystallization, sublimation, distillation, differential extraction and chromatography (principles and applications)",
+                "Purification: crystallization, sublimation, distillation, differential extraction and chromatography (principles and applications)"
+              ]
+            },
+            {
+              "id": "chem_13_part2",
+              "sourceUnitId": "chem_13",
+              "sourceUnitName": "Purification and Characterisation of Organic Compounds",
+              "unitNumber": 13,
+              "partNumber": 2,
+              "partCount": 2,
+              "name": "Qualitative and Quantitative Analysis",
+              "isImportant": true,
+              "importanceTier": "ONE_SHOT",
+              "topics": [
                 "Qualitative analysis: detection of nitrogen, sulphur, phosphorus and halogens",
                 "Quantitative analysis (basic principles only): estimation of carbon, hydrogen, nitrogen, halogens, sulphur, phosphorus",
                 "Calculations of empirical formulae and molecular formulae, numerical problems in organic quantitative analysis"
@@ -531,7 +894,11 @@
             },
             {
               "id": "chem_14",
+              "sourceUnitId": "chem_14",
+              "sourceUnitName": "Some Basic Principles of Organic Chemistry",
               "unitNumber": 14,
+              "partNumber": 1,
+              "partCount": 1,
               "name": "Some Basic Principles of Organic Chemistry",
               "isImportant": true,
               "importanceTier": "HIGH_WEIGHTAGE",
@@ -547,23 +914,70 @@
               ]
             },
             {
-              "id": "chem_15",
+              "id": "chem_15_part1",
+              "sourceUnitId": "chem_15",
+              "sourceUnitName": "Hydrocarbons",
               "unitNumber": 15,
-              "name": "Hydrocarbons",
+              "partNumber": 1,
+              "partCount": 4,
+              "name": "Hydrocarbons: General Concepts",
               "isImportant": true,
               "importanceTier": "HIGH_WEIGHTAGE",
               "weightageTag": "2 Q/shift",
               "topics": [
-                "Classification, isomerism, IUPAC nomenclature, general methods of preparation, properties and reactions",
-                "Alkanes: conformations (Sawhorse and Newman projections of ethane), mechanism of halogenation of alkanes",
+                "Classification, isomerism, IUPAC nomenclature, general methods of preparation, properties and reactions"
+              ]
+            },
+            {
+              "id": "chem_15_part2",
+              "sourceUnitId": "chem_15",
+              "sourceUnitName": "Hydrocarbons",
+              "unitNumber": 15,
+              "partNumber": 2,
+              "partCount": 4,
+              "name": "Alkanes",
+              "isImportant": true,
+              "importanceTier": "HIGH_WEIGHTAGE",
+              "topics": [
+                "Alkanes: conformations (Sawhorse and Newman projections of ethane), mechanism of halogenation of alkanes"
+              ]
+            },
+            {
+              "id": "chem_15_part3",
+              "sourceUnitId": "chem_15",
+              "sourceUnitName": "Hydrocarbons",
+              "unitNumber": 15,
+              "partNumber": 3,
+              "partCount": 4,
+              "name": "Alkenes and Alkynes",
+              "isImportant": true,
+              "importanceTier": "HIGH_WEIGHTAGE",
+              "topics": [
                 "Alkenes: geometrical isomerism, mechanism of electrophilic addition (addition of hydrogen, halogens, water, hydrogen halides - Markownikoff's and peroxide effect), ozonolysis and polymerization",
-                "Alkynes: acidic character, addition of hydrogen, halogens, water and hydrogen halides, polymerization",
+                "Alkynes: acidic character, addition of hydrogen, halogens, water and hydrogen halides, polymerization"
+              ]
+            },
+            {
+              "id": "chem_15_part4",
+              "sourceUnitId": "chem_15",
+              "sourceUnitName": "Hydrocarbons",
+              "unitNumber": 15,
+              "partNumber": 4,
+              "partCount": 4,
+              "name": "Aromatic Hydrocarbons",
+              "isImportant": true,
+              "importanceTier": "HIGH_WEIGHTAGE",
+              "topics": [
                 "Aromatic hydrocarbons: nomenclature, benzene structure and aromaticity, mechanism of electrophilic substitution (halogenation, nitration, Friedel-Craft's alkylation and acylation), directive influence of functional group in mono-substituted benzene"
               ]
             },
             {
               "id": "chem_16",
+              "sourceUnitId": "chem_16",
+              "sourceUnitName": "Organic Compounds Containing Halogens",
               "unitNumber": 16,
+              "partNumber": 1,
+              "partCount": 1,
               "name": "Organic Compounds Containing Halogens",
               "isImportant": false,
               "topics": [
@@ -574,9 +988,13 @@
               ]
             },
             {
-              "id": "chem_17",
+              "id": "chem_17_part1",
+              "sourceUnitId": "chem_17",
+              "sourceUnitName": "Organic Compounds Containing Oxygen",
               "unitNumber": 17,
-              "name": "Organic Compounds Containing Oxygen",
+              "partNumber": 1,
+              "partCount": 3,
+              "name": "Alcohols, Phenols and Ethers",
               "isImportant": true,
               "importanceTier": "HIGH_WEIGHTAGE",
               "weightageTag": "2 Q/shift",
@@ -584,14 +1002,44 @@
                 "General methods of preparation, properties, reactions and uses",
                 "Alcohols: identification of primary, secondary and tertiary alcohols, mechanism of dehydration",
                 "Phenols: acidic nature, electrophilic substitution reactions (halogenation, nitration, sulphonation), Reimer-Tiemann reaction",
-                "Ethers: structure",
-                "Aldehydes and Ketones: nature of carbonyl group, nucleophilic addition to >C=O group, relative reactivities of aldehydes and ketones, important reactions (nucleophilic addition-elimination with ammonia derivatives, Grignard reagent, oxidation, reduction - Wolff Kishner and Clemmensen, acidity of α-hydrogen, aldol condensation, Cannizzaro reaction, Haloform reaction, chemical tests)",
+                "Ethers: structure"
+              ]
+            },
+            {
+              "id": "chem_17_part2",
+              "sourceUnitId": "chem_17",
+              "sourceUnitName": "Organic Compounds Containing Oxygen",
+              "unitNumber": 17,
+              "partNumber": 2,
+              "partCount": 3,
+              "name": "Aldehydes and Ketones",
+              "isImportant": true,
+              "importanceTier": "HIGH_WEIGHTAGE",
+              "topics": [
+                "Aldehydes and Ketones: nature of carbonyl group, nucleophilic addition to >C=O group, relative reactivities of aldehydes and ketones, important reactions (nucleophilic addition-elimination with ammonia derivatives, Grignard reagent, oxidation, reduction - Wolff Kishner and Clemmensen, acidity of α-hydrogen, aldol condensation, Cannizzaro reaction, Haloform reaction, chemical tests)"
+              ]
+            },
+            {
+              "id": "chem_17_part3",
+              "sourceUnitId": "chem_17",
+              "sourceUnitName": "Organic Compounds Containing Oxygen",
+              "unitNumber": 17,
+              "partNumber": 3,
+              "partCount": 3,
+              "name": "Carboxylic Acids",
+              "isImportant": true,
+              "importanceTier": "HIGH_WEIGHTAGE",
+              "topics": [
                 "Carboxylic Acids: acidic strength and factors affecting it"
               ]
             },
             {
               "id": "chem_18",
+              "sourceUnitId": "chem_18",
+              "sourceUnitName": "Organic Compounds Containing Nitrogen",
               "unitNumber": 18,
+              "partNumber": 1,
+              "partCount": 1,
               "name": "Organic Compounds Containing Nitrogen",
               "isImportant": true,
               "importanceTier": "HIGH_WEIGHTAGE",
@@ -604,7 +1052,11 @@
             },
             {
               "id": "chem_19",
+              "sourceUnitId": "chem_19",
+              "sourceUnitName": "Biomolecules",
               "unitNumber": 19,
+              "partNumber": 1,
+              "partCount": 1,
               "name": "Biomolecules",
               "isImportant": true,
               "importanceTier": "ONE_SHOT",
@@ -619,16 +1071,33 @@
               ]
             },
             {
-              "id": "chem_20",
+              "id": "chem_20_part1",
+              "sourceUnitId": "chem_20",
+              "sourceUnitName": "Principles Related to Practical Chemistry",
               "unitNumber": 20,
-              "name": "Principles Related to Practical Chemistry",
+              "partNumber": 1,
+              "partCount": 2,
+              "name": "Practical Organic and General Chemistry",
               "isImportant": true,
               "importanceTier": "ONE_SHOT",
               "weightageTag": "One Shot",
               "topics": [
                 "Detection of extra elements (Nitrogen, Sulphur, Halogens) in organic compounds",
                 "Detection of functional groups: hydroxyl (alcoholic and phenolic), carbonyl (aldehyde and ketones), carboxyl and amino groups in organic compounds",
-                "Chemistry involved in the preparation of: inorganic compounds (Mohr's salt, potash alum) and organic compounds (acetanilide, p-nitroacetanilide, aniline yellow, iodoform)",
+                "Chemistry involved in the preparation of: inorganic compounds (Mohr's salt, potash alum) and organic compounds (acetanilide, p-nitroacetanilide, aniline yellow, iodoform)"
+              ]
+            },
+            {
+              "id": "chem_20_part2",
+              "sourceUnitId": "chem_20",
+              "sourceUnitName": "Principles Related to Practical Chemistry",
+              "unitNumber": 20,
+              "partNumber": 2,
+              "partCount": 2,
+              "name": "Volumetric Analysis, Salt Analysis and Experiments",
+              "isImportant": true,
+              "importanceTier": "ONE_SHOT",
+              "topics": [
                 "Chemistry involved in titrimetric exercises: acids, bases and use of indicators, oxalic acid vs KMnO4, Mohr's salt vs KMnO4",
                 "Chemical principles involved in qualitative salt analysis: Cations (Pb2+, Cu2+, Al3+, Fe3+, Zn2+, Ni2+, Ca2+, Ba2+, Mg2+, NH4+) and Anions (CO3^2-, S^2-, SO4^2-, NO3-, NO2-, Cl-, Br-, I-)",
                 "Chemical principles involved in experiments: enthalpy of solution of CuSO4, enthalpy of neutralization of strong acid and strong base, preparation of lyophilic and lyophobic sols, kinetic study of reaction of iodide ions with H2O2 at room temperature"
@@ -647,41 +1116,92 @@
           "name": "All Units",
           "chapters": [
             {
-              "id": "math_01",
+              "id": "math_01_part1",
+              "sourceUnitId": "math_01",
+              "sourceUnitName": "Sets, Relations and Functions",
               "unitNumber": 1,
-              "name": "Sets, Relations and Functions",
+              "partNumber": 1,
+              "partCount": 2,
+              "name": "Sets",
               "isImportant": true,
               "importanceTier": "HIGH_WEIGHTAGE",
               "weightageTag": "2 Q/shift",
               "topics": [
-                "Sets and their representation: union, intersection and complement of sets and their algebraic properties, power set",
+                "Sets and their representation: union, intersection and complement of sets and their algebraic properties, power set"
+              ]
+            },
+            {
+              "id": "math_01_part2",
+              "sourceUnitId": "math_01",
+              "sourceUnitName": "Sets, Relations and Functions",
+              "unitNumber": 1,
+              "partNumber": 2,
+              "partCount": 2,
+              "name": "Relations and Functions",
+              "isImportant": true,
+              "importanceTier": "HIGH_WEIGHTAGE",
+              "topics": [
                 "Relations, type of relations, equivalence relations",
                 "Functions: one-one, into and onto functions, composition of functions"
               ]
             },
             {
-              "id": "math_02",
+              "id": "math_02_part1",
+              "sourceUnitId": "math_02",
+              "sourceUnitName": "Complex Numbers and Quadratic Equations",
               "unitNumber": 2,
-              "name": "Complex Numbers and Quadratic Equations",
+              "partNumber": 1,
+              "partCount": 2,
+              "name": "Complex Numbers",
               "isImportant": true,
               "importanceTier": "KEY_CHAPTER",
               "weightageTag": "Must Do",
               "topics": [
                 "Complex numbers as ordered pairs of reals, representation in the form a + ib and in a plane, Argand diagram",
-                "Algebra of complex numbers, modulus and argument (amplitude) of a complex number",
+                "Algebra of complex numbers, modulus and argument (amplitude) of a complex number"
+              ]
+            },
+            {
+              "id": "math_02_part2",
+              "sourceUnitId": "math_02",
+              "sourceUnitName": "Complex Numbers and Quadratic Equations",
+              "unitNumber": 2,
+              "partNumber": 2,
+              "partCount": 2,
+              "name": "Quadratic Equations",
+              "isImportant": true,
+              "importanceTier": "KEY_CHAPTER",
+              "topics": [
                 "Quadratic equations in real and complex number systems and their solutions",
                 "Relations between roots and coefficients, nature of roots, formation of quadratic equations with given roots"
               ]
             },
             {
-              "id": "math_03",
+              "id": "math_03_part1",
+              "sourceUnitId": "math_03",
+              "sourceUnitName": "Matrices and Determinants",
               "unitNumber": 3,
-              "name": "Matrices and Determinants",
+              "partNumber": 1,
+              "partCount": 2,
+              "name": "Matrices",
               "isImportant": true,
               "importanceTier": "HIGH_WEIGHTAGE",
               "weightageTag": "2 Q/shift",
               "topics": [
-                "Matrices, algebra of matrices, type of matrices",
+                "Matrices, algebra of matrices, type of matrices"
+              ]
+            },
+            {
+              "id": "math_03_part2",
+              "sourceUnitId": "math_03",
+              "sourceUnitName": "Matrices and Determinants",
+              "unitNumber": 3,
+              "partNumber": 2,
+              "partCount": 2,
+              "name": "Determinants",
+              "isImportant": true,
+              "importanceTier": "HIGH_WEIGHTAGE",
+              "topics": [
                 "Determinants and matrices of order two and three, evaluation of determinants, area of triangles using determinants",
                 "Adjoint and evaluation of inverse of a square matrix using determinants",
                 "Test of consistency and solution of simultaneous linear equations in two or three variables using matrices"
@@ -689,7 +1209,11 @@
             },
             {
               "id": "math_04",
+              "sourceUnitId": "math_04",
+              "sourceUnitName": "Permutations and Combinations",
               "unitNumber": 4,
+              "partNumber": 1,
+              "partCount": 1,
               "name": "Permutations and Combinations",
               "isImportant": true,
               "importanceTier": "HIGH_WEIGHTAGE",
@@ -702,7 +1226,11 @@
             },
             {
               "id": "math_05",
+              "sourceUnitId": "math_05",
+              "sourceUnitName": "Binomial Theorem and Its Simple Applications",
               "unitNumber": 5,
+              "partNumber": 1,
+              "partCount": 1,
               "name": "Binomial Theorem and Its Simple Applications",
               "isImportant": false,
               "topics": [
@@ -713,7 +1241,11 @@
             },
             {
               "id": "math_06",
+              "sourceUnitId": "math_06",
+              "sourceUnitName": "Sequence and Series",
               "unitNumber": 6,
+              "partNumber": 1,
+              "partCount": 1,
               "name": "Sequence and Series",
               "isImportant": true,
               "importanceTier": "HIGH_WEIGHTAGE",
@@ -725,23 +1257,57 @@
               ]
             },
             {
-              "id": "math_07",
+              "id": "math_07_part1",
+              "sourceUnitId": "math_07",
+              "sourceUnitName": "Limit, Continuity and Differentiability",
               "unitNumber": 7,
-              "name": "Limit, Continuity and Differentiability",
+              "partNumber": 1,
+              "partCount": 3,
+              "name": "Functions, Limits and Continuity",
               "isImportant": true,
               "importanceTier": "KEY_CHAPTER",
               "weightageTag": "Must Do",
               "topics": [
                 "Real-valued functions, algebra of functions, polynomial, rational, trigonometric, logarithmic and exponential functions, inverse functions, graphs of simple functions",
-                "Limits, continuity and differentiability",
-                "Differentiation of sum, difference, product and quotient of two functions, differentiation of trigonometric, inverse trigonometric, logarithmic, exponential, composite and implicit functions, derivatives of order up to two",
+                "Limits, continuity and differentiability"
+              ]
+            },
+            {
+              "id": "math_07_part2",
+              "sourceUnitId": "math_07",
+              "sourceUnitName": "Limit, Continuity and Differentiability",
+              "unitNumber": 7,
+              "partNumber": 2,
+              "partCount": 3,
+              "name": "Differentiation",
+              "isImportant": true,
+              "importanceTier": "KEY_CHAPTER",
+              "topics": [
+                "Differentiation of sum, difference, product and quotient of two functions, differentiation of trigonometric, inverse trigonometric, logarithmic, exponential, composite and implicit functions, derivatives of order up to two"
+              ]
+            },
+            {
+              "id": "math_07_part3",
+              "sourceUnitId": "math_07",
+              "sourceUnitName": "Limit, Continuity and Differentiability",
+              "unitNumber": 7,
+              "partNumber": 3,
+              "partCount": 3,
+              "name": "Applications of Derivatives",
+              "isImportant": true,
+              "importanceTier": "KEY_CHAPTER",
+              "topics": [
                 "Applications of derivatives: rate of change of quantities, monotonic (increasing and decreasing) functions, maxima and minima of functions of one variable"
               ]
             },
             {
-              "id": "math_08",
+              "id": "math_08_part1",
+              "sourceUnitId": "math_08",
+              "sourceUnitName": "Integral Calculus",
               "unitNumber": 8,
-              "name": "Integral Calculus",
+              "partNumber": 1,
+              "partCount": 3,
+              "name": "Indefinite Integration",
               "isImportant": true,
               "importanceTier": "HIGH_WEIGHTAGE",
               "weightageTag": "1 Q/shift",
@@ -749,14 +1315,44 @@
                 "Integral as an anti-derivative",
                 "Fundamental integrals involving algebraic, trigonometric, exponential and logarithmic functions",
                 "Integration by substitution, by parts and by partial fractions, integration using trigonometric identities",
-                "Evaluation of simple standard integrals",
-                "The fundamental theorem of calculus, properties of definite integrals, evaluation of definite integrals",
+                "Evaluation of simple standard integrals"
+              ]
+            },
+            {
+              "id": "math_08_part2",
+              "sourceUnitId": "math_08",
+              "sourceUnitName": "Integral Calculus",
+              "unitNumber": 8,
+              "partNumber": 2,
+              "partCount": 3,
+              "name": "Definite Integration",
+              "isImportant": true,
+              "importanceTier": "HIGH_WEIGHTAGE",
+              "topics": [
+                "The fundamental theorem of calculus, properties of definite integrals, evaluation of definite integrals"
+              ]
+            },
+            {
+              "id": "math_08_part3",
+              "sourceUnitId": "math_08",
+              "sourceUnitName": "Integral Calculus",
+              "unitNumber": 8,
+              "partNumber": 3,
+              "partCount": 3,
+              "name": "Area Under Curves",
+              "isImportant": true,
+              "importanceTier": "HIGH_WEIGHTAGE",
+              "topics": [
                 "Determining areas of the regions bounded by simple curves in standard form"
               ]
             },
             {
               "id": "math_09",
+              "sourceUnitId": "math_09",
+              "sourceUnitName": "Differential Equations",
               "unitNumber": 9,
+              "partNumber": 1,
+              "partCount": 1,
               "name": "Differential Equations",
               "isImportant": true,
               "importanceTier": "HIGH_WEIGHTAGE",
@@ -768,22 +1364,69 @@
               ]
             },
             {
-              "id": "math_10",
+              "id": "math_10_part1",
+              "sourceUnitId": "math_10",
+              "sourceUnitName": "Co-ordinate Geometry",
               "unitNumber": 10,
-              "name": "Co-ordinate Geometry",
+              "partNumber": 1,
+              "partCount": 4,
+              "name": "Coordinate Geometry Basics",
               "isImportant": true,
               "importanceTier": "HIGH_WEIGHTAGE",
               "weightageTag": "3-4 Q/shift",
               "topics": [
-                "Cartesian system of rectangular coordinates in a plane, distance formula, sections formula, locus and its equation, slope of a line, parallel and perpendicular lines, intercepts of a line on the coordinate axes",
-                "Straight line: various forms of equations of a line, intersection of lines, angles between two lines, conditions for concurrence of three lines, distance of a point from a line, coordinate of centroid, orthocentre and circumcentre of a triangle",
-                "Circle, conic sections: standard form of equations of a circle, general form of equation of a circle (radius and centre), equation of a circle when endpoints of a diameter are given, points of intersection of a line and a circle with centre at origin and sections of a cone",
+                "Cartesian system of rectangular coordinates in a plane, distance formula, sections formula, locus and its equation, slope of a line, parallel and perpendicular lines, intercepts of a line on the coordinate axes"
+              ]
+            },
+            {
+              "id": "math_10_part2",
+              "sourceUnitId": "math_10",
+              "sourceUnitName": "Co-ordinate Geometry",
+              "unitNumber": 10,
+              "partNumber": 2,
+              "partCount": 4,
+              "name": "Straight Lines",
+              "isImportant": true,
+              "importanceTier": "HIGH_WEIGHTAGE",
+              "topics": [
+                "Straight line: various forms of equations of a line, intersection of lines, angles between two lines, conditions for concurrence of three lines, distance of a point from a line, coordinate of centroid, orthocentre and circumcentre of a triangle"
+              ]
+            },
+            {
+              "id": "math_10_part3",
+              "sourceUnitId": "math_10",
+              "sourceUnitName": "Co-ordinate Geometry",
+              "unitNumber": 10,
+              "partNumber": 3,
+              "partCount": 4,
+              "name": "Circles",
+              "isImportant": true,
+              "importanceTier": "HIGH_WEIGHTAGE",
+              "topics": [
+                "Circle, conic sections: standard form of equations of a circle, general form of equation of a circle (radius and centre), equation of a circle when endpoints of a diameter are given, points of intersection of a line and a circle with centre at origin and sections of a cone"
+              ]
+            },
+            {
+              "id": "math_10_part4",
+              "sourceUnitId": "math_10",
+              "sourceUnitName": "Co-ordinate Geometry",
+              "unitNumber": 10,
+              "partNumber": 4,
+              "partCount": 4,
+              "name": "Conic Sections",
+              "isImportant": true,
+              "importanceTier": "HIGH_WEIGHTAGE",
+              "topics": [
                 "Equations of conic sections (parabola, ellipse and hyperbola) in standard forms"
               ]
             },
             {
               "id": "math_11",
+              "sourceUnitId": "math_11",
+              "sourceUnitName": "Three-Dimensional Geometry",
               "unitNumber": 11,
+              "partNumber": 1,
+              "partCount": 1,
               "name": "Three-Dimensional Geometry",
               "isImportant": true,
               "importanceTier": "HIGH_WEIGHTAGE",
@@ -797,7 +1440,11 @@
             },
             {
               "id": "math_12",
+              "sourceUnitId": "math_12",
+              "sourceUnitName": "Vector Algebra",
               "unitNumber": 12,
+              "partNumber": 1,
+              "partCount": 1,
               "name": "Vector Algebra",
               "isImportant": true,
               "importanceTier": "HIGH_WEIGHTAGE",
@@ -808,24 +1455,57 @@
               ]
             },
             {
-              "id": "math_13",
+              "id": "math_13_part1",
+              "sourceUnitId": "math_13",
+              "sourceUnitName": "Statistics and Probability",
               "unitNumber": 13,
-              "name": "Statistics and Probability",
+              "partNumber": 1,
+              "partCount": 2,
+              "name": "Statistics",
               "isImportant": true,
               "importanceTier": "HIGH_WEIGHTAGE",
               "weightageTag": "2-3 Q/shift",
               "topics": [
-                "Measures of dispersion: calculation of mean, median, mode of grouped and ungrouped data, calculation of standard deviation, variance and mean deviation for grouped and ungrouped data",
+                "Measures of dispersion: calculation of mean, median, mode of grouped and ungrouped data, calculation of standard deviation, variance and mean deviation for grouped and ungrouped data"
+              ]
+            },
+            {
+              "id": "math_13_part2",
+              "sourceUnitId": "math_13",
+              "sourceUnitName": "Statistics and Probability",
+              "unitNumber": 13,
+              "partNumber": 2,
+              "partCount": 2,
+              "name": "Probability",
+              "isImportant": true,
+              "importanceTier": "HIGH_WEIGHTAGE",
+              "topics": [
                 "Probability: probability of an event, addition and multiplication theorems of probability, Bayes theorem, probability distribution of a random variate"
               ]
             },
             {
-              "id": "math_14",
+              "id": "math_14_part1",
+              "sourceUnitId": "math_14",
+              "sourceUnitName": "Trigonometry",
               "unitNumber": 14,
-              "name": "Trigonometry",
+              "partNumber": 1,
+              "partCount": 2,
+              "name": "Trigonometric Functions",
               "isImportant": false,
               "topics": [
-                "Trigonometrical identities and trigonometrical functions",
+                "Trigonometrical identities and trigonometrical functions"
+              ]
+            },
+            {
+              "id": "math_14_part2",
+              "sourceUnitId": "math_14",
+              "sourceUnitName": "Trigonometry",
+              "unitNumber": 14,
+              "partNumber": 2,
+              "partCount": 2,
+              "name": "Inverse Trigonometric Functions",
+              "isImportant": false,
+              "topics": [
                 "Inverse trigonometrical functions and their properties"
               ]
             }
@@ -833,5 +1513,8 @@
         }
       ]
     }
-  ]
+  ],
+  "officialUnitCount": 54,
+  "studyChapterCount": 90,
+  "chapterGranularity": "Granular study chapters mapped to official NTA syllabus units; no syllabus topics added or removed."
 }
