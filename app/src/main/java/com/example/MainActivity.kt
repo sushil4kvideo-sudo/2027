@@ -207,6 +207,7 @@ fun JeeTrackerApp(viewModel: JeeTrackerViewModel) {
             contentWindowInsets = WindowInsets(0, 0, 0, 0),
             topBar = {
                 TopAppBar(
+                    modifier = Modifier.height(56.dp),
                     title = {
                         AnimatedContent(
                             targetState = topBarTitle,
@@ -218,28 +219,29 @@ fun JeeTrackerApp(viewModel: JeeTrackerViewModel) {
                         ) { title ->
                             val titleShape = RoundedCornerShape(28.dp)
                             Surface(
-                                modifier = Modifier.physicalDepth(titleShape, depth = 3.dp),
+                                modifier = Modifier.physicalDepth(titleShape, depth = 4.dp),
                                 shape = titleShape,
                                 color = MaterialTheme.colorScheme.surfaceBright,
                                 border = BorderStroke(1.dp, Color.White.copy(alpha = 0.92f))
                             ) {
                                 Row(
-                                    modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
+                                    modifier = Modifier.padding(horizontal = 13.dp, vertical = 6.dp),
                                     verticalAlignment = Alignment.CenterVertically
                                 ) {
                                     Box(
                                         modifier = Modifier
                                             .width(5.dp)
-                                            .height(24.dp)
+                                            .height(21.dp)
                                             .clip(CircleShape)
                                             .background(MaterialTheme.colorScheme.primary)
                                     )
-                                    Spacer(modifier = Modifier.width(10.dp))
+                                    Spacer(modifier = Modifier.width(9.dp))
                                     Text(
                                         text = title.uppercase(),
                                         style = MaterialTheme.typography.titleMedium.copy(
                                             fontWeight = FontWeight.Bold,
-                                            letterSpacing = 1.8.sp
+                                            fontSize = 19.sp,
+                                            letterSpacing = 1.55.sp
                                         ),
                                         color = MaterialTheme.colorScheme.onSurface,
                                         maxLines = 1
@@ -254,8 +256,8 @@ fun JeeTrackerApp(viewModel: JeeTrackerViewModel) {
                             Surface(
                                 modifier = Modifier
                                     .padding(start = 8.dp)
-                                    .size(48.dp)
-                                    .physicalDepth(iconShape, depth = 3.dp),
+                                    .size(44.dp)
+                                    .physicalDepth(iconShape, depth = 4.dp),
                                 shape = iconShape,
                                 color = MaterialTheme.colorScheme.surfaceContainerLow,
                                 border = BorderStroke(1.dp, Color.White.copy(alpha = 0.9f))
@@ -279,8 +281,8 @@ fun JeeTrackerApp(viewModel: JeeTrackerViewModel) {
                             Surface(
                                 modifier = Modifier
                                     .padding(end = 8.dp)
-                                    .size(48.dp)
-                                    .physicalDepth(iconShape, depth = 3.dp),
+                                    .size(44.dp)
+                                    .physicalDepth(iconShape, depth = 4.dp),
                                 shape = iconShape,
                                 color = MaterialTheme.colorScheme.surfaceContainerLow,
                                 border = BorderStroke(1.dp, Color.White.copy(alpha = 0.9f))
@@ -313,14 +315,26 @@ fun JeeTrackerApp(viewModel: JeeTrackerViewModel) {
                         modifier = Modifier
                             .fillMaxWidth()
                             .navigationBarsPadding()
-                            .padding(horizontal = 16.dp, vertical = 8.dp)
-                            .physicalDepth(navigationShape, depth = 5.dp),
+                            .padding(horizontal = 6.dp, vertical = 8.dp)
+                            .physicalDepth(navigationShape, depth = 7.dp),
                         shape = navigationShape,
                         color = MaterialTheme.colorScheme.surfaceContainerLow,
                         border = BorderStroke(1.dp, Color.White.copy(alpha = 0.92f))
                     ) {
+                        val innerNavigationShape = RoundedCornerShape(25.dp)
+                        Surface(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(7.dp)
+                                .physicalDepth(innerNavigationShape, depth = 3.dp),
+                            shape = innerNavigationShape,
+                            color = Color(0xFFEDF3FF).copy(alpha = 0.92f),
+                            border = BorderStroke(1.dp, Color.White.copy(alpha = 0.98f)),
+                            tonalElevation = 0.dp,
+                            shadowElevation = 0.dp
+                        ) {
                         Row(
-                            modifier = Modifier.padding(7.dp),
+                            modifier = Modifier.padding(6.dp),
                             horizontalArrangement = Arrangement.spacedBy(7.dp),
                             verticalAlignment = Alignment.CenterVertically
                         ) {
@@ -350,14 +364,11 @@ fun JeeTrackerApp(viewModel: JeeTrackerViewModel) {
                                     },
                                     modifier = Modifier
                                         .weight(1f)
-                                        .then(
-                                            if (selected) Modifier.physicalDepth(itemShape, depth = 3.dp)
-                                            else Modifier
-                                        )
+                                        .physicalDepth(itemShape, depth = if (selected) 4.dp else 2.dp)
                                         .testTag("nav_tab_${tab.route}"),
                                     shape = itemShape,
-                                    color = if (selected) Color(0xFFDDF8EF) else Color.Transparent,
-                                    border = if (selected) BorderStroke(1.dp, Color.White.copy(alpha = 0.96f)) else null,
+                                    color = if (selected) Color(0xFFDDF8EF) else Color(0xFFF7F9FF).copy(alpha = 0.76f),
+                                    border = BorderStroke(1.dp, Color.White.copy(alpha = if (selected) 0.98f else 0.72f)),
                                     tonalElevation = 0.dp,
                                     shadowElevation = 0.dp
                                 ) {
@@ -387,6 +398,7 @@ fun JeeTrackerApp(viewModel: JeeTrackerViewModel) {
                                     }
                                 }
                             }
+                        }
                         }
                     }
                 }
