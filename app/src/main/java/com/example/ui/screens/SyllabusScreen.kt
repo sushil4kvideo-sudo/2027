@@ -7,7 +7,9 @@ import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -18,19 +20,17 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.AutoStories
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.Icon
-import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -44,22 +44,28 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.data.model.AccentPreset
 import com.example.data.model.CardDensity
 import com.example.data.model.SubjectProgressSummary
-import com.example.ui.components.AnimatedCounterText
-import com.example.ui.components.AnimatedProgressRing
 import com.example.ui.components.StaggeredEntrance
 import com.example.ui.components.physicalDepth
 import com.example.ui.components.pressScale
-import com.example.ui.theme.JetBrainsMonoFontFamily
 import com.example.ui.theme.LocalAppAppearance
 import com.example.ui.theme.StagePracticeColor
 import com.example.ui.theme.StageRevisionColor
 import com.example.ui.theme.StageTheoryColor
+
+private val GlassBlue = Color(0xFF087FF5)
+private val GlassInk = Color(0xFF26354D)
+private val GlassMuted = Color(0xFF697991)
+private val GlassFace = Color(0xFFF0F5FF)
+private val GlassShell = Color(0xFFE6EEFC)
 
 @OptIn(ExperimentalSharedTransitionApi::class)
 @Composable
@@ -85,10 +91,10 @@ fun SyllabusScreen(
                 .widthIn(max = 640.dp)
                 .fillMaxSize(),
             contentPadding = PaddingValues(
-                horizontal = 16.dp,
-                vertical = if (isCompact) 10.dp else 16.dp
+                horizontal = 10.dp,
+                vertical = if (isCompact) 7.dp else 9.dp
             ),
-            verticalArrangement = Arrangement.spacedBy(appearance.listSpacing)
+            verticalArrangement = Arrangement.spacedBy(if (isCompact) 12.dp else 15.dp)
         ) {
             item(key = "hero_banner") {
                 StaggeredEntrance(index = 0) {
@@ -104,24 +110,35 @@ fun SyllabusScreen(
                     Row(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .padding(top = 4.dp),
+                            .padding(top = 1.dp),
                         verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(10.dp)
+                        horizontalArrangement = Arrangement.spacedBy(12.dp)
                     ) {
-                        Box(
+                        Surface(
                             modifier = Modifier
-                                .width(5.dp)
-                                .height(22.dp)
-                                .clip(CircleShape)
-                                .background(StageRevisionColor)
-                        )
+                                .size(width = 14.dp, height = 28.dp)
+                                .physicalDepth(RoundedCornerShape(8.dp), depth = 2.dp),
+                            shape = RoundedCornerShape(8.dp),
+                            color = Color(0xFFF4F8FF),
+                            border = BorderStroke(1.dp, Color.White.copy(alpha = 0.96f))
+                        ) {
+                            Box(contentAlignment = Alignment.Center) {
+                                Box(
+                                    modifier = Modifier
+                                        .size(width = 5.dp, height = 17.dp)
+                                        .clip(CircleShape)
+                                        .background(StageRevisionColor)
+                                )
+                            }
+                        }
                         Text(
                             text = "SUBJECTS",
                             style = MaterialTheme.typography.titleLarge.copy(
                                 fontWeight = FontWeight.Bold,
-                                letterSpacing = 3.sp
+                                letterSpacing = 3.4.sp,
+                                fontSize = 22.sp
                             ),
-                            color = MaterialTheme.colorScheme.onBackground
+                            color = GlassInk
                         )
                     }
                 }
@@ -148,91 +165,113 @@ private fun OverallHeroCard(
     syllabusYear: Int
 ) {
     val appearance = LocalAppAppearance.current
-    val isCompact = appearance.cardDensity == CardDensity.COMPACT
     val animatedProgress by animateFloatAsState(
         targetValue = overallSummary.progressFraction,
-        animationSpec = spring(dampingRatio = 0.8f, stiffness = Spring.StiffnessLow),
+        animationSpec = spring(dampingRatio = 0.82f, stiffness = Spring.StiffnessLow),
         label = "overall_progress"
     )
-
-    val gradientBrush = Brush.linearGradient(
-        colors = listOf(
-            MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.9f),
-            MaterialTheme.colorScheme.secondaryContainer.copy(alpha = 0.72f)
-        )
-    )
+    val outerShape = RoundedCornerShape(30.dp)
+    val innerShape = RoundedCornerShape(25.dp)
 
     Surface(
         modifier = Modifier
             .fillMaxWidth()
-            .physicalDepth(RoundedCornerShape(appearance.cardCornerRadius)),
-        shape = RoundedCornerShape(appearance.cardCornerRadius),
-        border = BorderStroke(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.2f))
+            .physicalDepth(outerShape, depth = 8.dp),
+        shape = outerShape,
+        color = GlassShell.copy(alpha = 0.72f),
+        border = BorderStroke(1.2.dp, Color.White.copy(alpha = 0.98f)),
+        tonalElevation = 0.dp,
+        shadowElevation = 0.dp
     ) {
-        Box(
+        Surface(
             modifier = Modifier
                 .fillMaxWidth()
-                .background(gradientBrush)
-                .padding(appearance.cardPadding)
+                .padding(8.dp)
+                .physicalDepth(innerShape, depth = 4.dp),
+            shape = innerShape,
+            color = GlassFace,
+            border = BorderStroke(1.1.dp, Color.White.copy(alpha = 0.98f)),
+            tonalElevation = 0.dp,
+            shadowElevation = 0.dp
         ) {
-            Column(verticalArrangement = Arrangement.spacedBy(if (isCompact) 10.dp else 14.dp)) {
+            Column(
+                modifier = Modifier
+                    .background(
+                        Brush.linearGradient(
+                            colors = listOf(
+                                Color(0xFFF8FAFF).copy(alpha = 0.97f),
+                                Color(0xFFEAF1FD).copy(alpha = 0.96f),
+                                Color(0xFFF0F5FF).copy(alpha = 0.98f)
+                            )
+                        )
+                    )
+                    .padding(horizontal = 18.dp, vertical = if (appearance.cardDensity == CardDensity.COMPACT) 13.dp else 17.dp),
+                verticalArrangement = Arrangement.spacedBy(15.dp)
+            ) {
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.SpaceBetween,
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    Column(modifier = Modifier.weight(1f)) {
+                    Column(
+                        modifier = Modifier.weight(1f),
+                        verticalArrangement = Arrangement.spacedBy(7.dp)
+                    ) {
                         Text(
                             text = "NTA JEE MAIN $syllabusYear",
                             style = MaterialTheme.typography.labelMedium.copy(
-                                fontWeight = FontWeight.Bold
+                                fontWeight = FontWeight.Bold,
+                                fontSize = 15.sp,
+                                letterSpacing = 2.0.sp
                             ),
-                            color = MaterialTheme.colorScheme.onPrimaryContainer
+                            color = GlassMuted
                         )
-                        Spacer(modifier = Modifier.height(5.dp))
-                        AnimatedCounterText(
-                            text = "${overallSummary.completedChapters}/${overallSummary.totalChapters} Chapters Complete",
-                            style = MaterialTheme.typography.headlineSmall,
-                            color = MaterialTheme.colorScheme.onPrimaryContainer
+                        Text(
+                            text = buildAnnotatedString {
+                                withStyle(SpanStyle(color = GlassBlue, fontWeight = FontWeight.ExtraBold)) {
+                                    append("${overallSummary.completedChapters}/${overallSummary.totalChapters}")
+                                }
+                                withStyle(SpanStyle(color = GlassMuted, fontWeight = FontWeight.Bold)) {
+                                    append(" CHAPTERS\nCOMPLETE")
+                                }
+                            },
+                            style = MaterialTheme.typography.headlineSmall.copy(
+                                fontWeight = FontWeight.ExtraBold,
+                                fontSize = 22.sp,
+                                lineHeight = 31.sp,
+                                letterSpacing = 2.1.sp
+                            ),
+                            color = GlassInk
                         )
                     }
 
-                    AnimatedProgressRing(
+                    Spacer(modifier = Modifier.width(8.dp))
+                    GlassProgressRing(
                         progress = overallSummary.progressFraction,
-                        accentColor = MaterialTheme.colorScheme.primary,
-                        size = if (isCompact) 58.dp else 66.dp
+                        size = 82.dp
                     )
                 }
 
-                LinearProgressIndicator(
-                    progress = { animatedProgress },
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .height(7.dp)
-                        .clip(RoundedCornerShape(4.dp)),
-                    color = MaterialTheme.colorScheme.primary,
-                    trackColor = MaterialTheme.colorScheme.surface.copy(alpha = 0.45f),
-                    strokeCap = StrokeCap.Round
-                )
+                GlassProgressTrack(progress = animatedProgress)
 
                 Row(
                     modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                    horizontalArrangement = Arrangement.spacedBy(10.dp)
                 ) {
                     HeroStatChip(
-                        label = "Theory",
+                        label = "THEORY",
                         value = "${overallSummary.theoryDoneCount}/${overallSummary.totalChapters}",
                         color = StageTheoryColor,
                         modifier = Modifier.weight(1f)
                     )
                     HeroStatChip(
-                        label = "Practice",
+                        label = "PRACTICE",
                         value = "${overallSummary.practiceDoneCount}/${overallSummary.totalChapters}",
                         color = StagePracticeColor,
                         modifier = Modifier.weight(1f)
                     )
                     HeroStatChip(
-                        label = "Revision",
+                        label = "REVISION",
                         value = "${overallSummary.revisionDoneCount}/${overallSummary.totalChapters}",
                         color = StageRevisionColor,
                         modifier = Modifier.weight(1f)
@@ -250,46 +289,43 @@ private fun HeroStatChip(
     color: Color,
     modifier: Modifier = Modifier
 ) {
+    val shape = RoundedCornerShape(22.dp)
     Surface(
-        modifier = modifier.physicalDepth(RoundedCornerShape(12.dp), depth = 3.dp),
-        color = MaterialTheme.colorScheme.surfaceBright,
-        shape = RoundedCornerShape(12.dp),
-        border = BorderStroke(1.dp, Color.White.copy(alpha = 0.88f))
+        modifier = modifier.physicalDepth(shape, depth = 4.dp),
+        color = Color(0xFFF8FAFF).copy(alpha = 0.96f),
+        shape = shape,
+        border = BorderStroke(1.15.dp, Color.White.copy(alpha = 0.99f)),
+        tonalElevation = 0.dp,
+        shadowElevation = 0.dp
     ) {
         Column(
-            modifier = Modifier.padding(horizontal = 10.dp, vertical = 8.dp),
-            verticalArrangement = Arrangement.spacedBy(2.dp)
+            modifier = Modifier
+                .heightIn(min = 61.dp)
+                .padding(horizontal = 13.dp, vertical = 9.dp),
+            verticalArrangement = Arrangement.spacedBy(4.dp)
         ) {
             Text(
                 text = label,
-                style = MaterialTheme.typography.labelSmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant
-            )
-            AnimatedCounterText(
-                text = value,
-                style = MaterialTheme.typography.titleSmall.copy(
-                    fontWeight = FontWeight.Bold
+                style = MaterialTheme.typography.labelSmall.copy(
+                    fontWeight = FontWeight.Bold,
+                    letterSpacing = 1.65.sp,
+                    fontSize = 11.sp
                 ),
-                color = color
+                color = GlassMuted,
+                maxLines = 1
+            )
+            Text(
+                text = value,
+                style = MaterialTheme.typography.titleMedium.copy(
+                    fontWeight = FontWeight.ExtraBold,
+                    fontSize = 21.sp,
+                    letterSpacing = (-0.4).sp
+                ),
+                color = color,
+                maxLines = 1
             )
         }
     }
-}
-
-private data class SubjectCardStyle(
-    val accent: Color,
-    val border: Color
-)
-
-@Composable
-private fun subjectCardStyle(accentPreset: AccentPreset): SubjectCardStyle {
-    // All three subject cards share one user-selected accent, matching the
-    // progress-card treatment. The preset remains controlled from Settings.
-    val accent = Color(accentPreset.previewHex)
-    return SubjectCardStyle(
-        accent = accent,
-        border = accent.copy(alpha = 0.38f)
-    )
 }
 
 @OptIn(ExperimentalSharedTransitionApi::class)
@@ -301,15 +337,14 @@ private fun SubjectLargeCard(
     animatedVisibilityScope: AnimatedVisibilityScope,
     onClick: () -> Unit
 ) {
-    val appearance = LocalAppAppearance.current
-    val isCompact = appearance.cardDensity == CardDensity.COMPACT
     val interactionSource = remember { MutableInteractionSource() }
-    val style = subjectCardStyle(accentPreset)
     val animatedProgress by animateFloatAsState(
         targetValue = summary.progressFraction,
-        animationSpec = spring(dampingRatio = 0.8f, stiffness = Spring.StiffnessLow),
+        animationSpec = spring(dampingRatio = 0.82f, stiffness = Spring.StiffnessLow),
         label = "subject_bar_${summary.subjectId}"
     )
+    val outerShape = RoundedCornerShape(30.dp)
+    val innerShape = RoundedCornerShape(25.dp)
 
     with(sharedTransitionScope) {
         Card(
@@ -323,70 +358,191 @@ private fun SubjectLargeCard(
                 )
                 .pressScale(interactionSource)
                 .fillMaxWidth()
-                .physicalDepth(RoundedCornerShape(appearance.cardCornerRadius))
+                .physicalDepth(outerShape, depth = 8.dp)
                 .testTag("subject_card_${summary.subjectId}"),
-            shape = RoundedCornerShape(appearance.cardCornerRadius),
+            shape = outerShape,
             colors = CardDefaults.cardColors(
-                containerColor = MaterialTheme.colorScheme.surfaceContainerLow
+                containerColor = GlassShell.copy(alpha = 0.72f)
             ),
-            border = BorderStroke(1.dp, style.border)
+            border = BorderStroke(1.2.dp, Color.White.copy(alpha = 0.99f)),
+            elevation = CardDefaults.cardElevation(defaultElevation = 0.dp)
         ) {
-            Column(
+            Surface(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(appearance.cardPadding),
-                verticalArrangement = Arrangement.spacedBy(if (isCompact) 8.dp else 10.dp)
+                    .padding(8.dp)
+                    .physicalDepth(innerShape, depth = 4.dp),
+                shape = innerShape,
+                color = GlassFace,
+                border = BorderStroke(1.1.dp, Color.White.copy(alpha = 0.99f)),
+                tonalElevation = 0.dp,
+                shadowElevation = 0.dp
             ) {
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically
+                Column(
+                    modifier = Modifier
+                        .background(
+                            Brush.linearGradient(
+                                colors = listOf(
+                                    Color(0xFFF8FAFF).copy(alpha = 0.98f),
+                                    Color(0xFFEAF1FD).copy(alpha = 0.96f),
+                                    Color(0xFFF1F6FF).copy(alpha = 0.98f)
+                                )
+                            )
+                        )
+                        .padding(horizontal = 17.dp, vertical = 14.dp),
+                    verticalArrangement = Arrangement.spacedBy(12.dp)
                 ) {
-                    Column(
-                        modifier = Modifier.weight(1f),
-                        verticalArrangement = Arrangement.spacedBy(2.dp)
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically
                     ) {
-                        Text(
-                            text = summary.subjectName,
-                            style = MaterialTheme.typography.titleLarge.copy(
-                                fontWeight = FontWeight.Bold
-                            ),
-                            color = MaterialTheme.colorScheme.onSurface
-                        )
-                        AnimatedCounterText(
-                            text = "${summary.completedChapters} of ${summary.totalChapters} chapters complete",
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
-                        )
-                        Spacer(modifier = Modifier.height(4.dp))
-                        Text(
-                            text = "Theory ${summary.theoryDoneCount}/${summary.totalChapters}  •  Practice ${summary.practiceDoneCount}/${summary.totalChapters}  •  Rev ${summary.revisionDoneCount}/${summary.totalChapters}",
-                            style = MaterialTheme.typography.labelMedium.copy(
-                                fontFamily = JetBrainsMonoFontFamily
-                            ),
-                            color = style.accent,
-                            maxLines = 2
+                        Column(
+                            modifier = Modifier.weight(1f),
+                            verticalArrangement = Arrangement.spacedBy(4.dp)
+                        ) {
+                            Text(
+                                text = summary.subjectName.uppercase(),
+                                style = MaterialTheme.typography.titleLarge.copy(
+                                    fontWeight = FontWeight.ExtraBold,
+                                    fontSize = 20.sp,
+                                    letterSpacing = 2.1.sp
+                                ),
+                                color = GlassInk,
+                                maxLines = 1
+                            )
+                            Text(
+                                text = "${summary.completedChapters} OF ${summary.totalChapters} CHAPTERS COMPLETE",
+                                style = MaterialTheme.typography.bodyMedium.copy(
+                                    fontWeight = FontWeight.SemiBold,
+                                    fontSize = 12.sp,
+                                    letterSpacing = 1.25.sp
+                                ),
+                                color = GlassMuted,
+                                maxLines = 1
+                            )
+                            Spacer(modifier = Modifier.height(3.dp))
+                            Text(
+                                text = "THEORY ${summary.theoryDoneCount}/${summary.totalChapters}  •  PRACTICE ${summary.practiceDoneCount}/${summary.totalChapters}  •  REV ${summary.revisionDoneCount}/${summary.totalChapters}",
+                                style = MaterialTheme.typography.labelMedium.copy(
+                                    fontWeight = FontWeight.Bold,
+                                    fontSize = 11.sp,
+                                    letterSpacing = 0.25.sp
+                                ),
+                                color = StagePracticeColor,
+                                maxLines = 1
+                            )
+                        }
+
+                        Spacer(modifier = Modifier.width(10.dp))
+                        GlassProgressRing(
+                            progress = summary.progressFraction,
+                            size = 68.dp
                         )
                     }
 
-                    AnimatedProgressRing(
-                        progress = summary.progressFraction,
-                        accentColor = style.accent,
-                        size = if (isCompact) 58.dp else 62.dp
-                    )
+                    GlassProgressTrack(progress = animatedProgress)
                 }
+            }
+        }
+    }
+}
 
-                LinearProgressIndicator(
-                    progress = { animatedProgress },
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .height(6.dp)
-                        .clip(RoundedCornerShape(3.dp)),
-                    color = style.accent,
-                    trackColor = MaterialTheme.colorScheme.surfaceVariant,
-                    strokeCap = StrokeCap.Round
+@Composable
+private fun GlassProgressTrack(progress: Float) {
+    Box(
+        modifier = Modifier
+            .fillMaxWidth()
+            .height(8.dp)
+            .clip(CircleShape)
+            .background(
+                Brush.horizontalGradient(
+                    colors = listOf(Color(0xFFB9C9DE), Color(0xFFD6E2F0), Color(0xFFCBD9EB))
+                )
+            )
+            .border(0.5.dp, Color.White.copy(alpha = 0.65f), CircleShape)
+    ) {
+        if (progress > 0f) {
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth(progress.coerceIn(0f, 1f))
+                    .height(8.dp)
+                    .clip(CircleShape)
+                    .background(GlassBlue)
+            )
+        }
+        Box(
+            modifier = Modifier
+                .align(Alignment.CenterEnd)
+                .padding(end = 1.dp)
+                .size(5.dp)
+                .clip(CircleShape)
+                .background(GlassBlue)
+        )
+    }
+}
+
+@Composable
+private fun GlassProgressRing(
+    progress: Float,
+    size: androidx.compose.ui.unit.Dp
+) {
+    val animatedProgress by animateFloatAsState(
+        targetValue = progress.coerceIn(0f, 1f),
+        animationSpec = spring(dampingRatio = 0.82f, stiffness = Spring.Stiffness.Low),
+        label = "glass_ring_progress"
+    )
+    val label = "${(animatedProgress * 100f).toInt()}%"
+    Box(
+        modifier = Modifier
+            .size(size)
+            .physicalDepth(CircleShape, depth = 4.dp)
+            .clip(CircleShape)
+            .background(
+                Brush.radialGradient(
+                    colors = listOf(
+                        Color(0xFFFFFFFF),
+                        Color(0xFFF0F5FD),
+                        Color(0xFFD7E2F1)
+                    )
+                )
+            )
+            .border(2.dp, Color.White.copy(alpha = 0.98f), CircleShape),
+        contentAlignment = Alignment.Center
+    ) {
+        Canvas(modifier = Modifier.fillMaxSize()) {
+            val stroke = 4.dp.toPx()
+            val inset = size.width * 0.19f
+            val diameter = size.width - inset * 2f
+            drawCircle(
+                color = Color(0xFFC7D5E9).copy(alpha = 0.88f),
+                radius = diameter * 0.5f,
+                center = center,
+                style = androidx.compose.ui.graphics.drawscope.Stroke(width = stroke)
+            )
+            if (animatedProgress > 0f) {
+                drawArc(
+                    color = GlassBlue,
+                    startAngle = -90f,
+                    sweepAngle = 360f * animatedProgress,
+                    useCenter = false,
+                    topLeft = androidx.compose.ui.geometry.Offset(inset, inset),
+                    size = androidx.compose.ui.geometry.Size(diameter, diameter),
+                    style = androidx.compose.ui.graphics.drawscope.Stroke(
+                        width = stroke,
+                        cap = StrokeCap.Round
+                    )
                 )
             }
         }
+        Text(
+            text = label,
+            style = MaterialTheme.typography.titleMedium.copy(
+                fontWeight = FontWeight.ExtraBold,
+                fontSize = 18.sp,
+                letterSpacing = (-0.5).sp
+            ),
+            color = GlassInk
+        )
     }
 }
