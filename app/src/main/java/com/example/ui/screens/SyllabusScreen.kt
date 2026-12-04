@@ -512,8 +512,8 @@ private fun GlassProgressRing(
     ) {
         Canvas(modifier = Modifier.fillMaxSize()) {
             val stroke = 4.dp.toPx()
-            val inset = size.width * 0.19f
-            val diameter = size.width - inset * 2f
+            val inset = this.size.width * 0.19f
+            val diameter = this.size.width - inset * 2f
             drawCircle(
                 color = Color(0xFFC7D5E9).copy(alpha = 0.88f),
                 radius = diameter * 0.5f,
