@@ -1,6 +1,5 @@
 package com.example.ui.components
 
-import androidx.compose.foundation.layout.padding
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.composed
 import androidx.compose.ui.draw.drawWithContent
@@ -11,112 +10,152 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Outline
 import androidx.compose.ui.graphics.Shape
-import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.drawscope.DrawScope
-import androidx.compose.ui.graphics.drawscope.DrawStyle
 import androidx.compose.ui.graphics.drawscope.Stroke
-import androidx.compose.ui.graphics.drawscope.translate
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 
 /**
- * A three-plane physical card edge tuned for the pale, cool neumorphic UI.
- *
- * The face stays clean while two offset chassis planes create the visible
- * stacked-card edge. A bright upper bevel and a soft lower shadow keep the
- * control looking like a tactile object rather than a flat Material card.
+ * Nordic tactile surface, ported from Kronos Flow Studio's neu-extruded
+ * treatment: 145-degree cool surface, a soft lower-right shadow and a
+ * bright upper-left bevel. Unlike the old stacked chassis implementation,
+ * this does not add artificial layout height to controls.
  */
 @Composable
 fun Modifier.physicalDepth(
     shape: Shape,
     depth: Dp = 6.dp
 ): Modifier {
-    val scheme = MaterialTheme.colorScheme
-    val isLight = scheme.background.luminance() > 0.5f
-    val rearPlane = if (isLight) Color(0xFFB7C5DB).copy(alpha = 0.72f)
-        else Color(0xFF070C18).copy(alpha = 0.92f)
-    val middlePlane = if (isLight) Color(0xFFD2DDEE).copy(alpha = 0.92f)
-        else Color(0xFF26364F).copy(alpha = 0.88f)
+    val isLight = MaterialTheme.colorScheme.background.red > 0.5f
+    val shadowDark = if (isLight) Color(0xFF9AAAC2) else Color.Black
+    val shadowLight = if (isLight) Color.White else Color(0xFF8EA4C4)
+    val shadowElevation = (depth * 0.9f).coerceIn(2.dp, 10.dp)
+
     val bevel = if (isLight) {
         Brush.linearGradient(
             colors = listOf(
                 Color.White.copy(alpha = 0.98f),
-                scheme.surfaceBright.copy(alpha = 0.72f),
-                scheme.outlineVariant.copy(alpha = 0.58f)
+                Color.White.copy(alpha = 0.62f),
+                Color(0xFF94A3B8).copy(alpha = 0.34f)
             )
         )
     } else {
         Brush.linearGradient(
             colors = listOf(
-                Color(0xFF8EA4C4).copy(alpha = 0.34f),
-                Color(0xFF536782).copy(alpha = 0.12f),
-                Color(0xFF050A14).copy(alpha = 0.72f)
+                Color(0xFF8EA4C4).copy(alpha = 0.36f),
+                Color(0xFF536782).copy(alpha = 0.16f),
+                Color.Black.copy(alpha = 0.62f)
             )
         )
     }
 
     return this
+        .shadow(
+            elevation = shadowElevation,
+            shape = shape,
+            clip = false,
+            ambientColor = shadowDark.copy(alpha = if (isLight) 0.34f else 0.42f),
+            spotColor = shadowDark.copy(alpha = if (isLight) 0.42f else 0.56f)
+        )
         .drawWithContent {
-            val depthPx = depth.toPx()
-            val faceHeight = (size.height - depthPx).coerceAtLeast(0f)
-            val faceOutline = shape.createOutline(
-                size = Size(size.width, faceHeight),
+            drawContent()
+            val outline = shape.createOutline(
+                size = size,
                 layoutDirection = layoutDirection,
                 density = this
             )
 
-            translate(top = depthPx) {
-                drawPhysicalOutline(faceOutline, rearPlane)
-            }
-            translate(top = depthPx * 0.48f) {
-                drawPhysicalOutline(faceOutline, middlePlane)
-            }
-
-            drawContent()
-
-            drawPhysicalOutline(
-                faceOutline,
-                bevel,
-                Stroke(width = if (isLight) 1.15.dp.toPx() else 1.dp.toPx())
-            )
-            if (isLight) {
-                drawPhysicalOutline(
-                    faceOutline,
-                    Color.White.copy(alpha = 0.48f),
-                    Stroke(width = 0.55.dp.toPx())
+            // Paired upper-left highlight and lower-right edge, matching
+            // Kronos' -6/-6 and +6/+6 neumorphic shadow directions.
+            drawDepthOutline(
+                outline = outline,
+                color = shadowLight.copy(alpha = if (isLight) 0.30f else 0.12f),
+                style = Stroke(width = (depth * 0.18f).coerceIn(0.6.dp, 1.2.dp).toPx()),
+                offset = Offset(
+                    x = -(depth * 0.10f).toPx(),
+                    y = -(depth * 0.10f).toPx()
                 )
-            }
+            )
+            drawDepthOutline(
+                outline = outline,
+                color = shadowDark.copy(alpha = if (isLight) 0.18f else 0.30f),
+                style = Stroke(width = (depth * 0.18f).coerceIn(0.6.dp, 1.2.dp).toPx()),
+                offset = Offset(
+                    x = (depth * 0.10f).toPx(),
+                    y = (depth * 0.10f).toPx()
+                )
+            )
+            drawDepthOutline(
+                outline = outline,
+                brush = bevel,
+                style = Stroke(width = 1.dp.toPx())
+            )
         }
-        .padding(bottom = depth)
-        .shadow(
-            elevation = if (isLight) 15.dp else 16.dp,
-            shape = shape,
-            clip = false,
-            ambientColor = if (isLight) Color(0xFF9EACC3).copy(alpha = 0.24f)
-                else Color.Black.copy(alpha = 0.32f),
-            spotColor = if (isLight) Color(0xFF8F9FB9).copy(alpha = 0.32f)
-                else Color.Black.copy(alpha = 0.52f)
-        )
 }
 
-private fun DrawScope.drawPhysicalOutline(
+/**
+ * Inset counterpart for recessed trays, matching Kronos' 5px/11px
+ * inner shadows. Directional edge shading is deliberately subtle so text
+ * and icons remain crisp.
+ */
+@Composable
+fun Modifier.neuInset(
+    shape: Shape,
+    strength: Float = 1f
+): Modifier = composed {
+    val isLight = MaterialTheme.colorScheme.background.red > 0.5f
+    val dark = if (isLight) Color(0xFF9AAAC2) else Color.Black
+    val light = if (isLight) Color.White else Color(0xFF8EA4C4)
+    val amount = strength.coerceIn(0.35f, 1.5f)
+
+    drawWithContent {
+        drawContent()
+        val outline = shape.createOutline(
+            size = size,
+            layoutDirection = layoutDirection,
+            density = this
+        )
+        drawDepthOutline(
+            outline = outline,
+            brush = Brush.linearGradient(
+                colors = listOf(
+                    dark.copy(alpha = 0.28f * amount),
+                    dark.copy(alpha = 0.08f * amount),
+                    Color.Transparent,
+                    light.copy(alpha = 0.82f * amount)
+                )
+            ),
+            style = Stroke(width = (5.dp * amount).toPx())
+        )
+        drawDepthOutline(
+            outline = outline,
+            color = light.copy(alpha = 0.72f),
+            style = Stroke(width = 0.65.dp.toPx())
+        )
+    }
+}
+
+private fun DrawScope.drawDepthOutline(
     outline: Outline,
     color: Color,
-    style: DrawStyle = androidx.compose.ui.graphics.drawscope.Fill
+    style: androidx.compose.ui.graphics.drawscope.DrawStyle,
+    offset: Offset = Offset.Zero
 ) {
     when (outline) {
-        is Outline.Generic -> drawPath(outline.path, color, style = style)
+        is Outline.Generic -> translateDepth(offset) {
+            drawPath(outline.path, color, style = style)
+        }
         is Outline.Rectangle -> drawRect(
-            color,
-            topLeft = outline.rect.topLeft,
+            color = color,
+            topLeft = outline.rect.topLeft + offset,
             size = outline.rect.size,
             style = style
         )
         is Outline.Rounded -> drawRoundRect(
-            color,
-            topLeft = Offset(outline.roundRect.left, outline.roundRect.top),
+            color = color,
+            topLeft = Offset(outline.roundRect.left, outline.roundRect.top) + offset,
             size = Size(outline.roundRect.width, outline.roundRect.height),
             cornerRadius = outline.roundRect.topLeftCornerRadius,
             style = style
@@ -124,15 +163,15 @@ private fun DrawScope.drawPhysicalOutline(
     }
 }
 
-private fun DrawScope.drawPhysicalOutline(
+private fun DrawScope.drawDepthOutline(
     outline: Outline,
     brush: Brush,
-    style: DrawStyle
+    style: androidx.compose.ui.graphics.drawscope.DrawStyle
 ) {
     when (outline) {
         is Outline.Generic -> drawPath(outline.path, brush, style = style)
         is Outline.Rectangle -> drawRect(
-            brush,
+            brush = brush,
             topLeft = outline.rect.topLeft,
             size = outline.rect.size,
             style = style
@@ -145,4 +184,13 @@ private fun DrawScope.drawPhysicalOutline(
             style = style
         )
     }
+}
+
+private inline fun DrawScope.translateDepth(
+    offset: Offset,
+    block: DrawScope.() -> Unit
+) {
+    drawContext.transform.translate(offset.x, offset.y)
+    block()
+    drawContext.transform.translate(-offset.x, -offset.y)
 }
