@@ -38,7 +38,11 @@ data class BranchSpec(
 
 data class ChapterSpec(
     val id: String,
+    val sourceUnitId: String,
+    val sourceUnitName: String,
     val unitNumber: Int,
+    val partNumber: Int = 1,
+    val partCount: Int = 1,
     val name: String,
     val topics: List<String>,
     val isImportant: Boolean = false,
