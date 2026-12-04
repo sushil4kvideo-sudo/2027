@@ -10,10 +10,13 @@ An offline-first Material 3 (Material You) Android application built with Kotlin
   - Information Bulletin (Session 1): `https://cdnbbsr.s3waas.gov.in/s3ntaedun/uploads/2026/10/2026-10-24-19.pdf`
 - **Date Fetched:** `2026-11-24`
 - **Default Exam Date:** `2027-01-20` (JEE Main 2027 Session 1 scheduled for January 20–24 & 28, 2027; editable inside Settings).
-- **Total Units:** **54 Official Units**
-  - **Physics:** 20 Units (`phy_01` – `phy_20`)
-  - **Chemistry:** 20 Units (`chem_01` – `chem_20`) grouped into **Physical** (Units 1–8), **Inorganic** (Units 9–12), and **Organic** (Units 13–20)
-  - **Maths:** 14 Units (`math_01` – `math_14`)
+- **Official NTA Units:** **54**
+  - **Physics:** 20 official units, expanded into **33 study chapters**
+  - **Chemistry:** 20 official units, expanded into **31 study chapters** grouped into **Physical**, **Inorganic**, and **Organic**
+  - **Maths:** 14 official units, expanded into **26 study chapters**
+- **Total Study Chapters:** **90**
+
+The tracker separates combined NTA units into smaller study chapters (for example, Coordinate Geometry is split into Coordinate Basics, Straight Lines, Circles, and Conic Sections). This changes the tracking granularity only: every source topic remains attached to exactly one study chapter, and no syllabus content has been added or removed.
 
 ## Updating `assets/syllabus.json`
 
@@ -39,9 +42,13 @@ The syllabus is bundled offline at `app/src/main/assets/syllabus.json` and parse
           "name": "Physical | Organic | Inorganic | All Units",
           "chapters": [
             {
-              "id": "unique_stable_chapter_id",
+              "id": "stable_study_chapter_id",
+              "sourceUnitId": "original_nta_unit_id",
+              "sourceUnitName": "Official NTA Unit Name",
               "unitNumber": 1,
-              "name": "Chapter Name",
+              "partNumber": 1,
+              "partCount": 2,
+              "name": "Study Chapter Name",
               "topics": ["Topic 1", "Topic 2"]
             }
           ]
@@ -53,6 +60,8 @@ The syllabus is bundled offline at `app/src/main/assets/syllabus.json` and parse
 ```
 
 ### Guidelines when editing `syllabus.json`
-1. Keep each chapter's `"id"` stable (`phy_01`, `chem_01`, `math_01`, etc.) so existing Room progress rows stay linked to the same chapter.
-2. For Chemistry, preserve the three branch objects (`"physical"`, `"organic"`, `"inorganic"`) so the 3-tab Chemistry screen stays populated.
-3. Update `"syllabusYear"`, `"sourceUrl"`, and `"fetchedDate"` whenever NTA publishes a newer syllabus revision.
+1. Keep each study chapter's `"id"` stable after release. Split chapters use child IDs and retain the old NTA unit ID in `"sourceUnitId"`; existing Room progress is inherited by each child until that child gets its own record.
+2. Keep `"sourceUnitId"`, `"sourceUnitName"`, `"unitNumber"`, `"partNumber"`, and `"partCount"` so each study chapter remains traceable to the official NTA unit.
+3. For Chemistry, preserve the three branch objects (`"physical"`, `"organic"`, `"inorganic"`) so the 3-tab Chemistry screen stays populated.
+4. Keep every source topic exactly once across the child chapters; do not add topics beyond the official syllabus.
+5. Update `"syllabusYear"`, `"sourceUrl"`, and `"fetchedDate"` whenever NTA publishes a newer syllabus revision.
