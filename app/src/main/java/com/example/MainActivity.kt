@@ -388,9 +388,6 @@ fun JeeTrackerApp(viewModel: JeeTrackerViewModel) {
                             onSavePyqCount = viewModel::setSolvedPyqCount,
                             sharedTransitionScope = this@SharedTransitionLayout,
                             animatedVisibilityScope = this,
-                            onToggleStage = { chapter, stage ->
-                                viewModel.toggleChapterStage(chapter, stage)
-                            }
                         )
                     }
 
