@@ -205,8 +205,8 @@ private fun OverallHeroCard(
                             )
                         )
                     )
-                    .padding(horizontal = 18.dp, vertical = if (appearance.cardDensity == CardDensity.COMPACT) 13.dp else 17.dp),
-                verticalArrangement = Arrangement.spacedBy(15.dp)
+                    .padding(horizontal = 18.dp, vertical = if (appearance.cardDensity == CardDensity.COMPACT) 11.dp else 13.dp),
+                verticalArrangement = Arrangement.spacedBy(11.dp)
             ) {
                 Row(
                     modifier = Modifier.fillMaxWidth(),
@@ -221,8 +221,8 @@ private fun OverallHeroCard(
                             text = "NTA JEE MAIN $syllabusYear",
                             style = MaterialTheme.typography.labelMedium.copy(
                                 fontWeight = FontWeight.Bold,
-                                fontSize = 15.sp,
-                                letterSpacing = 2.0.sp
+                                fontSize = 13.sp,
+                                letterSpacing = 1.35.sp
                             ),
                             color = GlassMuted
                         )
@@ -237,9 +237,9 @@ private fun OverallHeroCard(
                             },
                             style = MaterialTheme.typography.headlineSmall.copy(
                                 fontWeight = FontWeight.ExtraBold,
-                                fontSize = 22.sp,
-                                lineHeight = 31.sp,
-                                letterSpacing = 2.1.sp
+                                fontSize = 21.sp,
+                                lineHeight = 27.sp,
+                                letterSpacing = 1.25.sp
                             ),
                             color = GlassInk
                         )
@@ -309,7 +309,7 @@ private fun HeroStatChip(
                 style = MaterialTheme.typography.labelSmall.copy(
                     fontWeight = FontWeight.Bold,
                     letterSpacing = 1.65.sp,
-                    fontSize = 11.sp
+                    fontSize = 9.5.sp
                 ),
                 color = GlassMuted,
                 maxLines = 1
@@ -318,8 +318,8 @@ private fun HeroStatChip(
                 text = value,
                 style = MaterialTheme.typography.titleMedium.copy(
                     fontWeight = FontWeight.ExtraBold,
-                    fontSize = 21.sp,
-                    letterSpacing = (-0.4).sp
+                    fontSize = 19.sp,
+                    letterSpacing = (-0.5).sp
                 ),
                 color = color,
                 maxLines = 1
@@ -389,8 +389,8 @@ private fun SubjectLargeCard(
                                 )
                             )
                         )
-                        .padding(horizontal = 17.dp, vertical = 14.dp),
-                    verticalArrangement = Arrangement.spacedBy(12.dp)
+                        .padding(horizontal = 17.dp, vertical = 11.dp),
+                    verticalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
                     Row(
                         modifier = Modifier.fillMaxWidth(),
@@ -405,8 +405,8 @@ private fun SubjectLargeCard(
                                 text = summary.subjectName.uppercase(),
                                 style = MaterialTheme.typography.titleLarge.copy(
                                     fontWeight = FontWeight.ExtraBold,
-                                    fontSize = 20.sp,
-                                    letterSpacing = 2.1.sp
+                                    fontSize = 18.sp,
+                                    letterSpacing = 1.7.sp
                                 ),
                                 color = GlassInk,
                                 maxLines = 1
@@ -415,8 +415,8 @@ private fun SubjectLargeCard(
                                 text = "${summary.completedChapters} OF ${summary.totalChapters} CHAPTERS COMPLETE",
                                 style = MaterialTheme.typography.bodyMedium.copy(
                                     fontWeight = FontWeight.SemiBold,
-                                    fontSize = 12.sp,
-                                    letterSpacing = 1.25.sp
+                                    fontSize = 10.sp,
+                                    letterSpacing = 0.55.sp
                                 ),
                                 color = GlassMuted,
                                 maxLines = 1
@@ -426,8 +426,8 @@ private fun SubjectLargeCard(
                                 text = "THEORY ${summary.theoryDoneCount}/${summary.totalChapters}  •  PRACTICE ${summary.practiceDoneCount}/${summary.totalChapters}  •  REV ${summary.revisionDoneCount}/${summary.totalChapters}",
                                 style = MaterialTheme.typography.labelMedium.copy(
                                     fontWeight = FontWeight.Bold,
-                                    fontSize = 11.sp,
-                                    letterSpacing = 0.25.sp
+                                    fontSize = 9.sp,
+                                    letterSpacing = (-0.15).sp
                                 ),
                                 color = StagePracticeColor,
                                 maxLines = 1
