@@ -30,7 +30,8 @@ class JeeTrackerRepository(
             for (subject in syllabusData.subjects) {
                 for (branch in subject.branches) {
                     for (chapter in branch.chapters) {
-                        val entity = progressById[chapter.id]
+                        // Split chapters inherit old unit-level progress until they get their own record.
+                        val entity = progressById[chapter.id] ?: progressById[chapter.sourceUnitId]
                         add(
                             ChapterWithProgress(
                                 spec = chapter,
@@ -51,8 +52,9 @@ class JeeTrackerRepository(
         }
     }
 
-    suspend fun toggleStage(chapterId: String, subjectId: String, branchId: String, stage: StudyStage) {
+    suspend fun toggleStage(chapterId: String, sourceUnitId: String, subjectId: String, branchId: String, stage: StudyStage) {
         val current = progressDao.getProgressById(chapterId)
+            ?: sourceUnitId.takeIf { it != chapterId }?.let { progressDao.getProgressById(it) }
         val theory = current?.theoryDone ?: false
         val practice = current?.practiceDone ?: false
         val revision = current?.revisionDone ?: false
@@ -72,8 +74,9 @@ class JeeTrackerRepository(
         )
     }
 
-    suspend fun setRevisionDone(chapterId: String, subjectId: String, branchId: String, done: Boolean) {
+    suspend fun setRevisionDone(chapterId: String, sourceUnitId: String, subjectId: String, branchId: String, done: Boolean) {
         val current = progressDao.getProgressById(chapterId)
+            ?: sourceUnitId.takeIf { it != chapterId }?.let { progressDao.getProgressById(it) }
         val theory = current?.theoryDone ?: false
         val practice = current?.practiceDone ?: false
         saveProgressState(
