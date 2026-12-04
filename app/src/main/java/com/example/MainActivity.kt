@@ -27,6 +27,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.layout.Arrangement
@@ -86,6 +87,7 @@ import com.example.data.repository.JeeTrackerRepository
 import com.example.ui.JeeTrackerViewModel
 import com.example.ui.components.MotionTokens
 import com.example.ui.components.physicalDepth
+import com.example.ui.components.neuInset
 import com.example.ui.screens.RevisionScreen
 import com.example.ui.screens.SettingsScreen
 import com.example.ui.screens.SubjectDetailScreen
@@ -197,115 +199,125 @@ fun JeeTrackerApp(viewModel: JeeTrackerViewModel) {
                 .background(
                     Brush.linearGradient(
                         colors = listOf(
-                            Color(0xFFE8EEFF),
-                            Color(0xFFE7EDFF),
-                            Color(0xFFF0F3FF)
+                            Color(0xFFF1F6FD),
+                            Color(0xFFE4EBF5),
+                            Color(0xFFE8EFFA)
                         )
                     )
                 ),
             containerColor = Color.Transparent,
             contentWindowInsets = WindowInsets(0, 0, 0, 0),
             topBar = {
-                TopAppBar(
-                    title = {
-                        AnimatedContent(
-                            targetState = topBarTitle,
-                            transitionSpec = {
-                                fadeIn(tween(200, easing = MotionTokens.EmphasizedDecelerate)) togetherWith
-                                    fadeOut(tween(150))
-                            },
-                            label = "topbar_title"
-                        ) { title ->
-                            val titleShape = RoundedCornerShape(28.dp)
-                            Surface(
-                                modifier = Modifier.physicalDepth(titleShape, depth = 4.dp),
-                                shape = titleShape,
-                                color = MaterialTheme.colorScheme.surfaceBright,
-                                border = BorderStroke(1.dp, Color.White.copy(alpha = 0.92f))
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .statusBarsPadding()
+                        .padding(horizontal = 14.dp, vertical = 7.dp),
+                    horizontalArrangement = Arrangement.spacedBy(12.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    if (!isTopLevel) {
+                        val backShape = RoundedCornerShape(16.dp)
+                        Surface(
+                            modifier = Modifier
+                                .size(46.dp)
+                                .physicalDepth(backShape, depth = 3.dp),
+                            shape = backShape,
+                            color = Color(0xFFE8EFFA),
+                            border = BorderStroke(1.dp, Color.White.copy(alpha = 0.92f))
+                        ) {
+                            IconButton(
+                                onClick = { navController.popBackStack() },
+                                modifier = Modifier.testTag("back_button")
                             ) {
-                                Row(
-                                    modifier = Modifier.padding(horizontal = 15.dp, vertical = 8.dp),
-                                    verticalAlignment = Alignment.CenterVertically
-                                ) {
-                                    Box(
-                                        modifier = Modifier
-                                            .width(5.dp)
-                                            .height(21.dp)
-                                            .clip(CircleShape)
-                                            .background(Color(0xFF10A8F4))
-                                    )
-                                    Spacer(modifier = Modifier.width(9.dp))
-                                    Text(
-                                        text = title.uppercase(),
-                                        style = MaterialTheme.typography.titleMedium.copy(
-                                            fontWeight = FontWeight.Bold,
-                                            fontSize = 18.sp,
-                                            letterSpacing = 1.35.sp
-                                        ),
-                                        color = MaterialTheme.colorScheme.onSurface,
-                                        maxLines = 1
-                                    )
-                                }
+                                Icon(
+                                    imageVector = Icons.AutoMirrored.Rounded.ArrowBack,
+                                    contentDescription = stringResource(R.string.cd_back),
+                                    tint = Color(0xFF0F172A)
+                                )
                             }
                         }
-                    },
-                    navigationIcon = {
-                        if (!isTopLevel) {
-                            val iconShape = RoundedCornerShape(16.dp)
-                            Surface(
+                    }
+
+                    val titleShape = RoundedCornerShape(30.dp)
+                    Surface(
+                        modifier = Modifier
+                            .weight(1f)
+                            .height(52.dp)
+                            .physicalDepth(titleShape, depth = 4.dp),
+                        shape = titleShape,
+                        color = Color(0xFFE8EFFA),
+                        border = BorderStroke(1.dp, Color.White.copy(alpha = 0.94f)),
+                        tonalElevation = 0.dp,
+                        shadowElevation = 0.dp
+                    ) {
+                        Box(
+                            modifier = Modifier
+                                .fillMaxSize()
+                                .background(
+                                    Brush.linearGradient(
+                                        colors = listOf(
+                                            Color(0xFFF1F6FD),
+                                            Color(0xFFE4EBF5),
+                                            Color(0xFFD5DFED)
+                                        )
+                                    )
+                                )
+                        ) {
+                            Row(
                                 modifier = Modifier
-                                    .padding(start = 8.dp)
-                                    .size(44.dp)
-                                    .physicalDepth(iconShape, depth = 4.dp),
-                                shape = iconShape,
-                                color = MaterialTheme.colorScheme.surfaceContainerLow,
-                                border = BorderStroke(1.dp, Color.White.copy(alpha = 0.9f))
+                                    .fillMaxSize()
+                                    .padding(horizontal = 15.dp),
+                                verticalAlignment = Alignment.CenterVertically
                             ) {
-                                IconButton(
-                                    onClick = { navController.popBackStack() },
-                                    modifier = Modifier.testTag("back_button")
-                                ) {
-                                    Icon(
-                                        imageVector = Icons.AutoMirrored.Rounded.ArrowBack,
-                                        contentDescription = stringResource(R.string.cd_back),
-                                        tint = MaterialTheme.colorScheme.onSurface
-                                    )
-                                }
+                                Box(
+                                    modifier = Modifier
+                                        .width(5.dp)
+                                        .height(23.dp)
+                                        .clip(CircleShape)
+                                        .background(Color(0xFF2563EB))
+                                )
+                                Spacer(modifier = Modifier.width(10.dp))
+                                Text(
+                                    text = topBarTitle.uppercase(),
+                                    style = MaterialTheme.typography.titleMedium.copy(
+                                        fontWeight = FontWeight.ExtraBold,
+                                        fontSize = 16.sp,
+                                        letterSpacing = 1.15.sp
+                                    ),
+                                    color = Color(0xFF0F172A),
+                                    maxLines = 1,
+                                    overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis
+                                )
                             }
                         }
-                    },
-                    actions = {
-                        if (currentRoute != AppRoutes.SETTINGS) {
-                            val iconShape = RoundedCornerShape(16.dp)
-                            Surface(
-                                modifier = Modifier
-                                    .padding(end = 8.dp)
-                                    .size(44.dp)
-                                    .physicalDepth(iconShape, depth = 4.dp),
-                                shape = iconShape,
-                                color = MaterialTheme.colorScheme.surfaceContainerLow,
-                                border = BorderStroke(1.dp, Color.White.copy(alpha = 0.9f))
+                    }
+
+                    if (currentRoute != AppRoutes.SETTINGS) {
+                        val settingsShape = RoundedCornerShape(17.dp)
+                        Surface(
+                            modifier = Modifier
+                                .size(48.dp)
+                                .physicalDepth(settingsShape, depth = 4.dp),
+                            shape = settingsShape,
+                            color = Color(0xFFE8EFFA),
+                            border = BorderStroke(1.dp, Color.White.copy(alpha = 0.94f)),
+                            tonalElevation = 0.dp,
+                            shadowElevation = 0.dp
+                        ) {
+                            IconButton(
+                                onClick = { navController.navigate(AppRoutes.SETTINGS) },
+                                modifier = Modifier.testTag("settings_button")
                             ) {
-                                IconButton(
-                                    onClick = { navController.navigate(AppRoutes.SETTINGS) },
-                                    modifier = Modifier.testTag("settings_button")
-                                ) {
-                                    Icon(
-                                        imageVector = Icons.Outlined.Settings,
-                                        contentDescription = stringResource(R.string.cd_settings),
-                                        tint = Color(0xFF087FF5)
-                                    )
-                                }
+                                Icon(
+                                    imageVector = Icons.Outlined.Settings,
+                                    contentDescription = stringResource(R.string.cd_settings),
+                                    tint = Color(0xFF2563EB)
+                                )
                             }
                         }
-                    },
-                    colors = TopAppBarDefaults.topAppBarColors(
-                        containerColor = Color.Transparent,
-                        titleContentColor = MaterialTheme.colorScheme.onSurface,
-                        navigationIconContentColor = MaterialTheme.colorScheme.onSurface,
-                        actionIconContentColor = MaterialTheme.colorScheme.primary
-                    )
-                )
+                    }
+                }
             },
             bottomBar = {
                 if (isTopLevel) {
@@ -325,9 +337,9 @@ fun JeeTrackerApp(viewModel: JeeTrackerViewModel) {
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .padding(7.dp)
-                                .physicalDepth(innerNavigationShape, depth = 3.dp),
+                                .neuInset(innerNavigationShape),
                             shape = innerNavigationShape,
-                            color = Color(0xFFEDF3FF).copy(alpha = 0.92f),
+                            color = Color(0xFFE4EBF5),
                             border = BorderStroke(1.dp, Color.White.copy(alpha = 0.98f)),
                             tonalElevation = 0.dp,
                             shadowElevation = 0.dp
@@ -366,8 +378,8 @@ fun JeeTrackerApp(viewModel: JeeTrackerViewModel) {
                                         .physicalDepth(itemShape, depth = if (selected) 4.dp else 2.dp)
                                         .testTag("nav_tab_${tab.route}"),
                                     shape = itemShape,
-                                    color = if (selected) Color(0xFFDDF8EF) else Color(0xFFF7F9FF).copy(alpha = 0.76f),
-                                    border = BorderStroke(1.dp, Color.White.copy(alpha = if (selected) 0.98f else 0.72f)),
+                                    color = if (selected) Color(0xFFDDF8EF) else Color(0xFFE8EFFA),
+                                    border = BorderStroke(1.dp, Color.White.copy(alpha = if (selected) 0.98f else 0.82f)),
                                     tonalElevation = 0.dp,
                                     shadowElevation = 0.dp
                                 ) {
