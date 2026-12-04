@@ -207,7 +207,6 @@ fun JeeTrackerApp(viewModel: JeeTrackerViewModel) {
             contentWindowInsets = WindowInsets(0, 0, 0, 0),
             topBar = {
                 TopAppBar(
-                    modifier = Modifier.height(56.dp),
                     title = {
                         AnimatedContent(
                             targetState = topBarTitle,
@@ -240,8 +239,8 @@ fun JeeTrackerApp(viewModel: JeeTrackerViewModel) {
                                         text = title.uppercase(),
                                         style = MaterialTheme.typography.titleMedium.copy(
                                             fontWeight = FontWeight.Bold,
-                                            fontSize = 19.sp,
-                                            letterSpacing = 1.55.sp
+                                            fontSize = 17.sp,
+                                            letterSpacing = 1.25.sp
                                         ),
                                         color = MaterialTheme.colorScheme.onSurface,
                                         maxLines = 1
@@ -390,7 +389,8 @@ fun JeeTrackerApp(viewModel: JeeTrackerViewModel) {
                                             text = label.uppercase(),
                                             style = MaterialTheme.typography.labelSmall.copy(
                                                 fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
-                                                letterSpacing = 1.25.sp
+                                                letterSpacing = 0.65.sp,
+                                                fontSize = 10.sp
                                             ),
                                             color = if (selected) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurfaceVariant,
                                             maxLines = 1
